@@ -12,6 +12,17 @@ python3 -m http.server 8080
 # → http://localhost:8080
 ```
 
+**Gate (every change, before commit):**
+
+```sh
+node --check globe.js && node smoke.mjs
+```
+
+`smoke.mjs` executes the module under stub globals and asserts real pixel +
+geometry math (plaque centering, ray-cast sampling directions, occlusion
+nodes, hull geometry, flame flick ladder, in-place repaint). Syntax green is
+not enough — the code must run.
+
 ## Logo copies (keep in sync!)
 
 The four `logo-*.svg` in this dir are **copies** of the official masters in
