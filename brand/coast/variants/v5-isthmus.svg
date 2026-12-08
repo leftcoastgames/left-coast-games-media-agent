@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <title>v5 isthmus</title>
-  <g clip-path="url(#clip)">
-    <circle cx="256" cy="256" r="210" fill="#00ffcc"/>
-    <path d="M 315.0 40.0 C 321.3 54.3 342.5 100.9 352.5 126.0 C 362.5 151.1 377.5 169.0 375.0 190.5 C 372.5 212.0 344.5 238.5 337.5 255.0 C 330.5 271.5 326.8 275.1 333.0 289.4 C 339.3 303.7 371.8 310.9 375.0 341.0 C 378.3 371.1 356.3 448.5 352.5 470.0 L 700 470.0 L 700 40.0 Z" fill="#ff8800" transform="rotate(10 256 256)"/>
-  </g>
-  <defs><clipPath id="clip"><circle cx="256" cy="256" r="210"/></clipPath></defs>
-</svg>
