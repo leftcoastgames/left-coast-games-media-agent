@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>s8 hurricane — cyclonic clouds on v8 earthy</title>
+  
+  <defs>
+    <clipPath id="disc8"><circle cx="256" cy="256" r="210"/></clipPath>
+    <radialGradient id="shine8" cx="34%" cy="22%" r="72%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.6"/>
+      <stop offset="22%" stop-color="#dff4ff" stop-opacity="0.33"/>
+      <stop offset="55%" stop-color="#9fdcff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="inner8" cx="50%" cy="50%" r="50%">
+      <stop offset="72%" stop-color="#0a2f6e" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0a2f6e" stop-opacity="0.75"/>
+    </radialGradient>
+    <filter id="softv8" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+    <filter id="ringv8" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="st8_0" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="bands"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.011" numOctaves="3" seed="83" result="wind"/>
+      <feDisplacementMap in="bands" in2="wind" scale="90" xChannelSelector="R" yChannelSelector="G" result="warped"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.014" numOctaves="4" seed="114" result="puff"/>
+      <feColorMatrix in="puff" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.5 0 0 0 -1.2" result="puffA"/>
+      <feComposite in="warped" in2="puffA" operator="arithmetic"
+                   k1="0.55" k2="0.45" k3="0" k4="0" result="textured"/>
+      <feColorMatrix in="textured" type="matrix"
+                     values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.5 0 0 0 -0.25"/>
+    </filter>
+  </defs>
+  <g filter="url(#softv8)">
+    <g clip-path="url(#disc8)">
+      <circle cx="256" cy="256" r="210" fill="#00ffcc"/>
+      <path d="M 345.0 40.0 C 341.3 54.3 328.8 100.9 322.5 126.0 C 316.3 151.1 301.3 170.4 307.5 190.5 C 313.8 210.6 345.0 232.1 360.0 246.4 C 375.0 260.7 395.0 260.7 397.5 276.5 C 400.0 292.3 387.5 319.5 375.0 341.0 C 362.5 362.5 326.3 384.0 322.5 405.5 C 318.8 427.0 347.5 459.3 352.5 470.0 L 700 470.0 L 700 40.0 Z" fill="#ff8800" transform="rotate(-15 256 256)"/>
+      
+      <g filter="url(#st8_0)"><path d="M 197.0 230.0 L 197.2 231.4 L 197.2 233.0 L 196.8 234.5 L 196.1 236.1 L 195.0 237.5 L 193.6 238.8 L 192.0 239.8 L 190.0 240.5 L 187.8 240.9 L 185.5 240.8 L 183.2 240.2 L 180.9 239.1 L 178.7 237.6 L 176.8 235.5 L 175.2 232.9 L 174.2 230.0 L 173.6 226.7 L 173.8 223.3 L 174.6 219.7 L 176.3 216.3 L 178.6 213.0 L 181.8 210.1 L 185.6 207.8 L 190.0 206.2 L 194.9 205.4 L 200.1 205.6 L 205.4 206.9 L 210.7 209.3 L 215.6 212.9 L 219.9 217.6 L 223.4 223.4 L 225.9 230.0 L 227.0 237.4 L 226.7 245.2 L 224.7 253.2 L 221.1 261.1 L 215.7 268.5 L 208.6 275.0 L 200.0 280.3 L 190.0 283.9 L 178.9 285.7 L 167.1 285.2 L 155.1 282.3 L 143.2 276.8 L 132.1 268.7 L 122.3 258.0 L 114.4 245.0 L 108.8 230.0 L 106.2 213.3 L 107.0 195.6 L 111.4 177.5 L 119.6 159.6 L 131.8 142.9 L 147.8 128.2 L 167.4 116.2 L 190.0 107.9 L 215.1 104.0 L 241.7 105.1 L 269.1 111.7 L 295.9 124.1 L 321.0 142.4 L 343.2 166.5 L 361.2 196.0 L 373.7 230.0" fill="none" stroke="#ffffff" stroke-width="55" stroke-linecap="round"/><path d="M 174.2 230.0 L 173.6 226.7 L 173.8 223.3 L 174.6 219.7 L 176.3 216.3 L 178.6 213.0 L 181.8 210.1 L 185.6 207.8 L 190.0 206.2 L 194.9 205.4 L 200.1 205.6 L 205.4 206.9 L 210.7 209.3 L 215.6 212.9 L 219.9 217.6 L 223.4 223.4 L 225.9 230.0 L 227.0 237.4 L 226.7 245.2 L 224.7 253.2 L 221.1 261.1 L 215.7 268.5 L 208.6 275.0 L 200.0 280.3 L 190.0 283.9 L 178.9 285.7 L 167.1 285.2 L 155.1 282.3 L 143.2 276.8 L 132.1 268.7 L 122.3 258.0 L 114.4 245.0 L 108.8 230.0 L 106.2 213.3 L 107.0 195.6 L 111.4 177.5 L 119.6 159.6 L 131.8 142.9 L 147.8 128.2 L 167.4 116.2 L 190.0 107.9 L 215.1 104.0 L 241.7 105.1 L 269.1 111.7 L 295.9 124.1 L 321.0 142.4 L 343.2 166.5 L 361.2 196.0 L 373.7 230.0 L 379.6 267.7 L 377.9 307.8 L 368.0 348.9 L 349.3 389.3 L 321.7 427.1 L 285.5 460.5 L 241.2 487.5 L 190.0 506.3 L 133.3 515.2 L 72.9 512.7 L 11.1 497.8 L -49.7 469.7 L -106.6 428.2 L -156.8 373.6 L -197.4 307.1 L -225.7 230.0" fill="none" stroke="#ffffff" stroke-width="55" stroke-linecap="round"/></g>
+      <circle cx="256" cy="256" r="210" fill="url(#shine8)"/>
+      <circle cx="256" cy="256" r="210" fill="url(#inner8)"/>
+    </g>
+  </g>
+  <circle cx="256" cy="256" r="218" fill="none" stroke="#0a2f6e"
+          stroke-width="16" opacity="0.85" filter="url(#ringv8)"/>
+</svg>
