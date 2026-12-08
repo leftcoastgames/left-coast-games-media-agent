@@ -40,30 +40,50 @@
   <defs
      id="defs4">
     <radialGradient
-       id="orbGrad"
-       cx="0.34999999"
-       cy="0.31999999"
-       r="0.89999998">
+       id="gradBack"
+       cx="0.35"
+       cy="0.3"
+       r="0.9">
       <stop
-         offset="0%"
-         stop-color="#8affef"
-         id="stop1" />
+         offset="0"
+         stop-color="#FF6C11"
+         id="stopB1" />
       <stop
-         offset="45%"
-         stop-color="#00ffcc"
-         id="stop2" />
+         offset="1"
+         stop-color="#F72585"
+         id="stopB2" />
+    </radialGradient>
+    <radialGradient
+       id="gradMid"
+       cx="0.35"
+       cy="0.3"
+       r="0.9">
       <stop
-         offset="82%"
-         stop-color="#0b7d72"
-         id="stop3" />
+         offset="0"
+         stop-color="#2DE1FC"
+         id="stopM1" />
       <stop
-         offset="100%"
-         stop-color="#073f3c"
-         id="stop4" />
+         offset="1"
+         stop-color="#1B4FA0"
+         id="stopM2" />
+    </radialGradient>
+    <radialGradient
+       id="gradFront"
+       cx="0.35"
+       cy="0.3"
+       r="0.9">
+      <stop
+         offset="0"
+         stop-color="#FFD76E"
+         id="stopF1" />
+      <stop
+         offset="1"
+         stop-color="#FF6C11"
+         id="stopF2" />
     </radialGradient>
   </defs>
   <rect
-     style="fill:#ff8800;stroke-width:0.816497"
+     style="fill:url(#gradBack);stroke-width:0.816497"
      id="rect23"
      width="200"
      height="400"
@@ -82,12 +102,12 @@
   </metadata>
   <path
      id="rect24"
-     style="fill:#ff8800;stroke-width:0.816497"
+     style="fill:url(#gradMid);stroke-width:0.816497"
      d="M 0 -50 C 0 -22.3 22.3 0 50 0 L 433.33398 0 L 550 0 L 566.66602 0 C 585.13268 0 600 -14.867318 600 -33.333984 L 600 -50 L 600 -150 L 600 -366.66602 C 600 -385.13268 585.13268 -400 566.66602 -400 L 433.33398 -400 C 414.86732 -400 400 -385.13268 400 -366.66602 L 400 -200 L 50 -200 C 22.3 -200 0 -177.7 0 -150 L 0 -50 z "
      transform="rotate(90)" />
   <path
      id="rect25"
-     style="fill:#ff8800;stroke-width:0.816497"
+     style="fill:url(#gradFront);stroke-width:0.816497"
      d="M 200 -233.33398 C 200 -214.86732 214.86732 -200 233.33398 -200 L 366.66602 -200 C 385.13268 -200 400 -214.86732 400 -233.33398 L 400 -400 L 566.66602 -400 C 585.13268 -400 600 -414.86732 600 -433.33398 L 600 -566.66602 C 600 -585.13268 585.13268 -600 566.66602 -600 L 366.66602 -600 L 233.33398 -600 C 214.86732 -600 200 -585.13268 200 -566.66602 L 200 -433.33398 L 200 -233.33398 z "
      transform="rotate(90)" />
 </svg>
