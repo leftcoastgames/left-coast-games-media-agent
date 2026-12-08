@@ -56,7 +56,7 @@ Uptime Kuma, Listmonk, Vaultwarden.
 - [x] Step 1 (2026-12-08): postgres 18-alpine healthy; DBs `postiz`/`n8n`/`temporal`/`temporal_visibility` created by init script; restart-persistence proven
 - [x] Step 2 (2026-12-08): redis 7-alpine healthy; AOF on (appendonlydir on /mnt/data); SET/GET survived restart
 - [x] Step 3 (2026-12-08): n8n 3.4.5 postgres-backed; owner account + test workflow live; credentials survived restart; editor behind Cloudflare Access (`Me Only`) with webhook-path **Bypass** carve-out; `N8N_PROTOCOL=https`
-- [ ] Step 4: postiz
+- [x] Step 4 (2026-12-08): postiz (canonical v2.12 single-origin, container port 5000) + temporal (shared-postgres, no ES) healthy; owner onboarded; `DISABLE_REGISTRATION=true`; **Bluesky connected** (`@leftcoastgames.bsky.social`); draft post created, nothing published; `/uploads` Bypass + `Me Only` Access apps live
 - [ ] Step 5: backups (restic) wired
 
 Deferred to later roadmap phases: whisper, ffmpeg workers, matcher, caddy,
