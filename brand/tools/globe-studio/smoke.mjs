@@ -6,37 +6,13 @@
  * bugs that syntax checks cannot see. Exits non-zero on the first failure. */
 import fs from 'fs';
 import vm from 'vm';
+import { makeCanvas, makeCtx, StubImage } from './canvas-stub.mjs';
 
-const src = fs.readFileSync(new URL('./globe.js', import.meta.url), 'utf8');
+const src = fs.readFileSync(new URL('./lcg-core.js', import.meta.url), 'utf8');
+const sceneSrc = fs.readFileSync(new URL('./globe.js', import.meta.url), 'utf8');
 
-/* ---- minimal canvas + 2D-context stubs (putImageData records output) ---- */
-function makeCtx() {
-  const grad = { addColorStop() {} };
-  return {
-    fillStyle: '#000', strokeStyle: '#000', lineWidth: 1, globalAlpha: 1,
-    globalCompositeOperation: 'source-over', _img: null,
-    createImageData: (w, h) => ({ width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }),
-    putImageData(img) { this._img = img; },
-    getImageData: (x, y, w, h) => ({ width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }),
-    createRadialGradient: () => grad, createLinearGradient: () => grad,
-    fillRect() {}, clearRect() {}, drawImage() {}, save() {}, restore() {},
-    beginPath() {}, moveTo() {}, lineTo() {}, closePath() {}, stroke() {}, fill() {},
-    arc() {}, fillTriangle() {}, lineBetween() {}, lineStyle() {}, strokePath() {},
-    translate() {}, rotate() {},
-  };
-}
-function makeCanvas(w = 300, h = 150) {
-  const cv = { width: w, height: h, _ctx: null };
-  cv.getContext = () => (cv._ctx ||= makeCtx());
-  return cv;
-}
-class StubImage {
-  constructor() { this.width = 100; this.height = 100; }
-  set src(v) { this._src = v; }
-  get src() { return this._src || ''; }
-}
 const documentStub = {
-  currentScript: { src: 'http://127.0.0.1:8080/globe.js' },
+  currentScript: { src: 'http://127.0.0.1:8080/lcg-core.js' },
   createElement: (tag) => (tag === 'canvas' ? makeCanvas() : {}),
   getElementById: () => null,
 };
@@ -51,7 +27,8 @@ const sandbox = {
   navigator: {},
 };
 vm.createContext(sandbox);
-vm.runInContext(src + '\n;globalThis.__LCG__ = LCG;', sandbox, { filename: 'globe.js' });
+vm.runInContext(src + '\n;globalThis.__LCG__ = LCG;', sandbox, { filename: 'lcg-core.js' });
+vm.runInContext(sceneSrc, sandbox, { filename: 'globe.js' });
 const LCG = sandbox.__LCG__;
 if (!LCG) fail('LCG module missing');
 const px = (img, x, y) => {
@@ -81,21 +58,29 @@ for (let y = 0; y < EH; y++) for (let x = 0; x < EW; x++) {
   eData[i] = x < EW / 2 ? 255 : 0; eData[i + 2] = x < EW / 2 ? 0 : 255; eData[i + 3] = 255;
 }
 const opts = { atmo: 0.5, shine: 0.55, shineDir: -135, tilt: -14 };
-const cv = makeCanvas(200, 200);
+const SZ = 280, C = SZ / 2, R = SZ / 2 - 2;      // room for the glow ring
+const cv = makeCanvas(SZ, SZ);
 LCG.paintFrame(cv, eData, EW, EH, 0, cw.radialpop, opts);
 const img = cv.getContext()._img;
 ok(!!img, 'paintFrame produced an image');
-const C = 100;                       // frame center
-ok(px(img, 4, 4)[3] === 0, 'corner outside sphere is transparent');
+ok(px(img, 4, 4)[3] === 0, 'corner outside glow is transparent');
 const ctr = px(img, C, C);
 ok(ctr[3] === 255, 'center pixel opaque');
 ok(ctr[2] > 200 && ctr[0] < 60, `plaque center faces us at spin 0 (got rgb ${ctr.slice(0, 3)}) — +π fix`);
-const east = px(img, C + Math.round(0.6 * 98), C);
+const east = px(img, C + Math.round(0.6 * R), C);
 ok(east[3] === 255 && east[2] > 200, 'east-of-center samples past the plaque center (blue half)');
-const west = px(img, C - Math.round(0.6 * 98), C);
+const west = px(img, C - Math.round(0.6 * R), C);
 ok(west[0] > 200, 'west-of-center samples the red half (atan2 direction east-increasing)');
-const top = px(img, C, C - Math.round(0.9 * 98));
+const top = px(img, C, C - Math.round(0.9 * R));
 ok(top[3] === 255, 'north point inside the disc');
+/* glow ring: just outside the limb, atmo-colored, partial alpha */
+const glow = px(img, C + R + 1, C);
+ok(glow[3] > 10 && glow[3] < 60, `glow alpha in band (got ${glow[3]})`);
+const atmoRgb = LCG.hexToRgb(cw.radialpop.atmo);
+ok(Math.abs(glow[0] - atmoRgb[0]) < 4 && Math.abs(glow[1] - atmoRgb[1]) < 4 && Math.abs(glow[2] - atmoRgb[2]) < 4,
+  'glow is atmosphere-colored');
+const far = px(img, 4, SZ - 5);
+ok(far[3] === 0, 'far corner beyond 1.16R fully transparent');
 /* re-bake same canvas in place (no throw) */
 LCG.paintFrame(cv, eData, EW, EH, 1.0, cw.radialpop, opts);
 ok(cv.getContext()._img, 'in-place repaint works');
@@ -133,5 +118,18 @@ LCG.hullPoints(1); // sanity
   ctx.closePath(); ctx.stroke();
 })();
 ok(true, 'hull math executes on stub ctx');
+
+/* ---- scene draw twins execute (from the globe.js eval) ---- */
+const GStub = class {
+  lineStyle() {} beginPath() {} moveTo() {} lineTo() {} closePath() {}
+  strokePath() {} lineBetween() {} clear() {}
+};
+const g = new GStub();
+sandbox.drawEngineFlameG(g, 0, 0, 0.3, 1.9, 1, 0.5);
+sandbox.drawHullG(g, 0, 0, 0.3, 1.9, '#33ff33');
+const sctx = makeCtx();
+sandbox.drawEngineFlameC(sctx, 0, 0, 0.3, 1.9, 1, 0.5);
+sandbox.drawHullC(sctx, 0, 0, 0.3, 1.9, '#33ff33');
+ok(true, 'scene hull/flame twins execute on stub Graphics + ctx');
 
 console.log(`\nSMOKE PASS — ${n} assertions green`);

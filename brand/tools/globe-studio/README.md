@@ -4,7 +4,28 @@ The LCG monogram as a rotating planet, with the SPACE_VECTOR chevron in a
 tidally-locked orbit — passes in front, disappears behind, reappears.
 One rotation = one orbit = one perfect loop.
 
-## Run
+## Looping animations (headless)
+
+The canonical loops render headless from `brand/globe-recipe.json` — no browser:
+
+```sh
+cd brand/tools/globe-studio
+node render-loop.mjs                # 1024px, 60 frames/loop, all colorways
+```
+
+Pipeline per colorway: inkscape rasterizes the logo SVG → pure-Node PNG decode
+(zlib, no deps) → equirect buffer → `LCG.paintFrame` (identical math to the
+browser, glow in-buffer) → pure-Node PNG encode → ffmpeg assembles:
+
+- `brand/animations/globe-<colorway>.webm` — 1024², VP9 **with alpha**, ~0.6 MB
+- `brand/animations/globe-<colorway>-512.webp` — 512² animated WebP with alpha
+  (README/site embeds), ~0.6 MB
+
+The loop is seamless by construction (tidal lock; frame 60 ≡ frame 0), 3.00s
+at 20 fps. Tune via flags: `--size 2048 --frames 120 --apng-size 512`.
+The colorway set can be narrowed by adding `"only": "<name>"` to the recipe.
+
+## Run (interactive studio)
 
 ```sh
 cd brand/tools/globe-studio
