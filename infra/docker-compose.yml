@@ -166,6 +166,9 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/postiz
       REDIS_URL: redis://redis:6379
       TEMPORAL_ADDRESS: temporal:7233
+      # provider API keys — set in .env, pass through here (docs: providers/overview)
+      YOUTUBE_CLIENT_ID: ${YOUTUBE_CLIENT_ID}
+      YOUTUBE_CLIENT_SECRET: ${YOUTUBE_CLIENT_SECRET}
       IS_GENERAL: "true"
       RUN_CRON: "true"                          # scheduled-post workers
       DISABLE_REGISTRATION: ${POSTIZ_DISABLE_REGISTRATION}
