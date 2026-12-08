@@ -1,0 +1,126 @@
+# LCG media agent — home-lab service stack (STRATEGY.md §9)
+# Source of truth: ~/left_coast_games_media_agent (pushed to gitea + github).
+# Deploy target:   server:~/opt/web/media/  (rsync infra/ there; real .env only on server).
+#
+# Conventions (match ~/opt/web/{web,mail,box}):
+#   * join the EXTERNAL `web` network so the token-managed cloudflared tunnel
+#     reaches services by name (http://postiz:4007, http://n8n:5678)
+#   * restart: unless-stopped, plain container_name
+#   * ports bound to 127.0.0.1 only — testing via `ssh -L`, public via tunnel
+#
+# BRING-UP ORDER (docs/runbook.md — one service at a time, gate between each):
+#   1. postgres   2. redis   3. n8n   4. postiz (+ its Temporal services)
+
+networks:
+  web:
+    external: true
+    name: web
+
+services:
+  # ── step 1 ──────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:18-alpine
+    container_name: postgres
+    restart: unless-stopped
+    networks: [web]
+    expose: ["5432"]
+    ports:
+      - "127.0.0.1:5432:5432"   # localhost-only: psql/pg_dump + ssh -L testing
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - ${LCG_DATA_ROOT}/postgres:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── step 2 ──────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine       # matches postiz docs' redis major
+    container_name: redis
+    restart: unless-stopped
+    networks: [web]
+    expose: ["6379"]
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - ${LCG_DATA_ROOT}/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── step 3 ──────────────────────────────────────────────────────────────
+  n8n:
+    # pinned to the stable documented 2026-12-08; re-check docs.n8n.io at bring-up
+    image: n8nio/n8n:3.4.5
+    container_name: n8n
+    restart: unless-stopped
+    networks: [web]
+    expose: ["5678"]
+    ports:
+      - "127.0.0.1:5678:5678"   # ssh -L 5678 pre-tunnel; tunnel target http://n8n:5678
+    environment:
+      - GENERIC_TIMEZONE=${TZ}
+      - TZ=${TZ}
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+      - DB_TYPE=postgresdb
+      - DB_POSTGRESDB_HOST=postgres
+      - DB_POSTGRESDB_PORT=5432
+      - DB_POSTGRESDB_DATABASE=n8n
+      - DB_POSTGRESDB_SCHEMA=public
+      - DB_POSTGRESDB_USER=${POSTGRES_USER}
+      - DB_POSTGRESDB_PASSWORD=${POSTGRES_PASSWORD}
+      - N8N_HOST=${N8N_HOST}
+      - N8N_PROTOCOL=${N8N_PROTOCOL}
+      - WEBHOOK_URL=https://${N8N_HOST}/
+    volumes:
+      # corey is uid 1000 on the server == container's `node` user; perms just work
+      - ${LCG_DATA_ROOT}/n8n:/home/node/.n8n
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # ── step 4 ──────────────────────────────────────────────────────────────
+  postiz:
+    # ADAPTED from the canonical https://github.com/gitroomhq/postiz-docker-compose
+    # — v2.12.0+ also ships Temporal services + a dynamicconfig/ dir; the docs
+    # say never hand-copy a snapshot: clone the canonical file at bring-up and
+    # merge the temporal bits into THIS file (temporal+temporal_visibility DBs
+    # are already pre-created by postgres/init/). Port has drifted across
+    # releases (3000/4200 → 5000 → 4007): verify against the canonical file.
+    image: ghcr.io/gitroomhq/postiz-app:latest
+    container_name: postiz
+    restart: unless-stopped
+    networks: [web]
+    expose: ["4007"]
+    ports:
+      - "127.0.0.1:4007:4007"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/postiz
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${POSTIZ_JWT_SECRET}          # set once, never rotate
+      FRONTEND_URL: https://${POSTIZ_HOST}      # same parent domain as backend (gotcha: split domains break OAuth state)
+      NEXT_PUBLIC_BACKEND_URL: https://${POSTIZ_HOST}
+      BACKEND_INTERNAL_URL: http://localhost:4007
+      MAIN_URL: https://${POSTIZ_HOST}
+      STORAGE_PROVIDER: local                   # no MinIO/R2 needed (single instance)
+      UPLOAD_DIRECTORY: /uploads
+      NEXT_PUBLIC_UPLOAD_STATIC_DIRECTORY: /uploads
+      ENCRYPTION_PROVIDER: local
+      ENCRYPTION_KEY: ${POSTIZ_ENCRYPTION_KEY}
+      IS_GENERAL: "true"                        # required for now (postiz .env.example)
+      TZ: ${TZ}
+    volumes:
+      - ${LCG_DATA_ROOT}/postiz-uploads:/uploads
+      - ${LCG_DATA_ROOT}/postiz-config:/config
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
