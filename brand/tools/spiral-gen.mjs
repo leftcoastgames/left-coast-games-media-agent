@@ -30,7 +30,9 @@ function spiralPath(st, arm) {
   return d.trim();
 }
 
-// the storm's own filter: soften bands → warp by wind → texture → white+alpha
+// the storm's own filter: bands → wind warp → clump multiply → grain feather
+// → translucent alpha cap. The arm is a DENSITY FIELD, not a paint stroke:
+// k2 stays tiny so the solid band never survives the texture multiply.
 function stormFilter(v, si) {
   const id = `st${v.n}_${si}`;
   return `
@@ -38,12 +40,14 @@ function stormFilter(v, si) {
       <feGaussianBlur in="SourceGraphic" stdDeviation="${stormAt(v, si).blur}" result="bands"/>
       <feTurbulence type="fractalNoise" baseFrequency="${stormAt(v, si).wfx} ${stormAt(v, si).wfy}" numOctaves="3" seed="${v.seed + si * 13}" result="wind"/>
       <feDisplacementMap in="bands" in2="wind" scale="${stormAt(v, si).warp}" xChannelSelector="R" yChannelSelector="G" result="warped"/>
-      <feTurbulence type="fractalNoise" baseFrequency="${v.tfx} ${v.tfy}" numOctaves="4" seed="${v.seed + 31}" result="puff"/>
-      <feColorMatrix in="puff" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  ${v.tgain} 0 0 0 ${v.tOff}" result="puffA"/>
-      <feComposite in="warped" in2="puffA" operator="arithmetic"
-                   k1="${v.texMix}" k2="${(1 - v.texMix).toFixed(2)}" k3="0" k4="0" result="textured"/>
+      <feTurbulence type="fractalNoise" baseFrequency="${v.clumpfx} ${v.clumpfy}" numOctaves="3" seed="${v.seed + 31}" result="clump"/>
+      <feColorMatrix in="clump" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  ${v.clumpGain} 0 0 0 ${v.clumpOff}" result="clumpA"/>
+      <feComposite in="warped" in2="clumpA" operator="arithmetic" k1="1" k2="0.1" result="clumped"/>
+      <feTurbulence type="fractalNoise" baseFrequency="${v.grainfx} ${v.grainfy}" numOctaves="2" seed="${v.seed + 59}" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  ${v.grainGain} 0 0 0 ${v.grainOff}" result="grainA"/>
+      <feComposite in="clumped" in2="grainA" operator="arithmetic" k1="0.85" k2="0.15" result="textured"/>
       <feColorMatrix in="textured" type="matrix"
-                     values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  ${v.gain} 0 0 0 ${v.cutOff}"/>
+                     values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  ${v.alphaGain} 0 0 0 ${v.alphaOff}"/>
     </filter>`;
 }
 
@@ -95,6 +99,9 @@ function variantInner(v) {
     </filter>
     <filter id="ringv${v.n}" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="${EARTHY.ringBlur}"/>
+    </filter>
+    <filter id="halo${v.n}" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="${v.haloBlur}"/>
     </filter>${hazeFilter(v)}${filterDefs}
   </defs>
   <g filter="url(#softv${v.n})">
@@ -102,7 +109,8 @@ function variantInner(v) {
       <circle cx="${CX}" cy="${CY}" r="${R}" fill="${CYAN}"/>
       <path d="${land}" fill="${ORANGE}" transform="${`rotate(${BASE.rot} ${CX} ${CY})`}"/>
       ${hazeRect(v)}
-      ${stormGroups}
+      <g opacity="${v.haloOp}" filter="url(#halo${v.n})">${stormPaths(v)}</g>
+      <g opacity="${v.gOp}">${stormGroups}</g>
       <circle cx="${CX}" cy="${CY}" r="${R}" fill="url(#shine${v.n})"/>
       <circle cx="${CX}" cy="${CY}" r="${R}" fill="url(#inner${v.n})"/>
     </g>
@@ -119,30 +127,32 @@ mkdirSync(new URL('../atmosphere/storms/', import.meta.url).pathname, { recursiv
 
 // 12 storm systems — every entry overrides the earthy defaults it needs
 const VARIANTS = [
-  { n:1,  name:'single-cyclone', storms:[{cx:165,cy:165,r0:9,b:0.20,turns:1.9,rot:0,width:44,blur:10,warp:70,arms:2,wfx:0.012,wfy:0.012}], seed:5 },
-  { n:2,  name:'double-cyclone', storms:[
-      {cx:165,cy:155,r0:9, b:0.20,turns:1.8,rot:0,  width:44,blur:10,warp:70,arms:2,wfx:0.012,wfy:0.012},
-      {cx:330,cy:385,r0:6, b:0.22,turns:1.5,rot:40, width:34,blur:8, warp:55,arms:1,wfx:0.013,wfy:0.013}], seed:17 },
-  { n:3,  name:'triple-arm',     storms:[{cx:175,cy:195,r0:8, b:0.14,turns:2.4,rot:0,  width:40,blur:9, warp:60,arms:3,wfx:0.010,wfy:0.010}], seed:29 },
-  { n:4,  name:'bands-swirl',    bands:[{y:170,w:42,op:0.15},{y:330,w:36,op:0.13}],
-          storms:[{cx:170,cy:240,r0:9, b:0.18,turns:1.8,rot:0,  width:44,blur:10,warp:70,arms:2,wfx:0.011,wfy:0.011}], seed:41 },
-  { n:5,  name:'eye',            storms:[{cx:170,cy:180,r0:34,b:0.24,turns:1.6,rot:0,  width:38,blur:11,warp:75,arms:2,wfx:0.012,wfy:0.012}], seed:53 },
-  { n:6,  name:'long-sweep',     storms:[{cx:150,cy:190,r0:6, b:0.10,turns:3.1,rot:0,  width:50,blur:10,warp:80,arms:1,wfx:0.011,wfy:0.011}], seed:61 },
-  { n:7,  name:'twins',          storms:[
-      {cx:150,cy:150,r0:7, b:0.20,turns:1.6,rot:0,   width:38,blur:9, warp:60,arms:2,wfx:0.012,wfy:0.012},
-      {cx:320,cy:390,r0:6, b:0.20,turns:1.5,rot:120,width:34,blur:9, warp:55,arms:2,wfx:0.012,wfy:0.012}], seed:71 },
-  { n:8,  name:'hurricane',      blue:'#0a2f6e', innerOp:0.75, ringW:16, ringBlur:12, ringOp:0.85,
-          storms:[{cx:190,cy:230,r0:7, b:0.26,turns:2.0,rot:0,  width:55,blur:12,warp:90,arms:2,wfx:0.011,wfy:0.011}], seed:83 },
-  { n:9,  name:'loose-swirl',    storms:[{cx:165,cy:185,r0:10,b:0.12,turns:1.5,rot:0,  width:48,blur:8, warp:45,arms:1,wfx:0.010,wfy:0.010}], seed:97 },
-  { n:10, name:'storm-front',    tail:'M 300 430 C 380 400 450 360 540 330',
-          storms:[{cx:160,cy:170,r0:9, b:0.20,turns:1.8,rot:0,  width:44,blur:10,warp:70,arms:2,wfx:0.012,wfy:0.012}], seed:103 },
-  { n:11, name:'great-spot',     storms:[{cx:210,cy:310,r0:26,b:0.30,turns:2.2,rot:90,width:36,blur:13,warp:60,arms:1,wfx:0.011,wfy:0.011}], seed:113 },
-  { n:12, name:'global-swirl',   storms:[{cx:256,cy:240,r0:6, b:0.16,turns:2.6,rot:0,  width:60,blur:11,warp:70,arms:3,wfx:0.010,wfy:0.010}], seed:127 },
+  { n:1,  name:'single-cyclone', gOp:0.65, haloOp:0.20, storms:[{cx:165,cy:165,r0:9,b:0.20,turns:1.9,rot:0,width:36,blur:22,warp:80,arms:2,wfx:0.012,wfy:0.012}], seed:5 },
+  { n:2,  name:'double-cyclone', gOp:0.70, haloOp:0.18, storms:[
+      {cx:165,cy:155,r0:9,b:0.20,turns:1.8,rot:0,width:32,blur:20,warp:80,arms:2,wfx:0.012,wfy:0.012},
+      {cx:330,cy:385,r0:6,b:0.22,turns:1.5,rot:40,width:26,blur:16,warp:60,arms:1,wfx:0.013,wfy:0.013}], seed:17 },
+  { n:3,  name:'triple-arm',     gOp:0.60, haloOp:0.20, storms:[{cx:175,cy:195,r0:8,b:0.14,turns:2.4,rot:0,width:30,blur:19,warp:70,arms:3,wfx:0.010,wfy:0.010}], seed:29 },
+  { n:4,  name:'bands-swirl',    gOp:0.60, haloOp:0.22, bands:[{y:170,w:42,op:0.15},{y:330,w:36,op:0.13}],
+          storms:[{cx:170,cy:240,r0:9,b:0.18,turns:1.8,rot:0,width:36,blur:20,warp:80,arms:2,wfx:0.011,wfy:0.011}], seed:41 },
+  { n:5,  name:'eye',            gOp:0.60, haloOp:0.22, storms:[{cx:170,cy:180,r0:34,b:0.24,turns:1.6,rot:0,width:32,blur:24,warp:85,arms:2,wfx:0.012,wfy:0.012}], seed:53 },
+  { n:6,  name:'long-sweep',     gOp:0.70, haloOp:0.25, storms:[{cx:150,cy:190,r0:6,b:0.10,turns:3.1,rot:0,width:42,blur:26,warp:90,arms:1,wfx:0.011,wfy:0.011}], seed:61 },
+  { n:7,  name:'twins',          gOp:0.75, haloOp:0.16, storms:[
+      {cx:150,cy:150,r0:7,b:0.20,turns:1.6,rot:0,width:28,blur:18,warp:70,arms:2,wfx:0.012,wfy:0.012},
+      {cx:320,cy:390,r0:6,b:0.20,turns:1.5,rot:120,width:26,blur:16,warp:60,arms:2,wfx:0.012,wfy:0.012}], seed:71 },
+  { n:8,  name:'hurricane',      blue:'#0a2f6e', innerOp:0.75, ringW:16, ringBlur:12, ringOp:0.85, gOp:0.70, haloOp:0.30,
+          storms:[{cx:190,cy:230,r0:7,b:0.26,turns:2.0,rot:0,width:46,blur:26,warp:100,arms:2,wfx:0.011,wfy:0.011}], seed:83 },
+  { n:9,  name:'loose-swirl',    gOp:0.70, haloOp:0.15, storms:[{cx:165,cy:185,r0:10,b:0.12,turns:1.5,rot:0,width:38,blur:16,warp:50,arms:1,wfx:0.010,wfy:0.010}], seed:97 },
+  { n:10, name:'storm-front',    tail:'M 300 430 C 380 400 450 360 540 330', gOp:0.65, haloOp:0.20,
+          storms:[{cx:160,cy:170,r0:9,b:0.20,turns:1.8,rot:0,width:36,blur:20,warp:80,arms:2,wfx:0.012,wfy:0.012}], seed:103 },
+  { n:11, name:'great-spot',     gOp:0.60, haloOp:0.24, storms:[{cx:210,cy:310,r0:26,b:0.30,turns:2.2,rot:90,width:30,blur:23,warp:70,arms:1,wfx:0.011,wfy:0.011}], seed:113 },
+  { n:12, name:'global-swirl',   gOp:0.65, haloOp:0.28, storms:[{cx:256,cy:240,r0:6,b:0.16,turns:2.6,rot:0,width:52,blur:22,warp:80,arms:3,wfx:0.010,wfy:0.010}], seed:127 },
 ];
-// every variant inherits the v8 earthy shell; entries override what they need
+// every variant inherits the v8 earthy shell + material defaults; entries override
 const V = VARIANTS.map((v) => ({ ringW:13, ringBlur:9, ringOp:0.7, smudge:1.4, sx:34, sy:22,
-  shineOp:0.6, innerOp:0.6, blue:'#1b4fa0', op:0.85, texMix:0.55, tgain:1.5, tOff:-1.2,
-  gain:2.5, cutOff:-0.25, tfx:0.014, tfy:0.014, ...v }));
+  shineOp:0.6, innerOp:0.6, blue:'#1b4fa0', op:0.85, tfx:0.014, tfy:0.014,
+  clumpfx:0.018, clumpfy:0.030, clumpGain:3.0, clumpOff:-0.90,
+  grainfx:0.050, grainfy:0.090, grainGain:2.6, grainOff:-1.00,
+  alphaGain:1.3, alphaOff:-0.05, haloBlur:34, haloOp:0.20, gOp:0.65, ...v }));
 
 const sheet = `<svg xmlns="http://www.w3.org/2000/svg" width="1288" height="1012" viewBox="0 0 1288 1012">
 <rect width="1288" height="1012" fill="#1c2430"/>
