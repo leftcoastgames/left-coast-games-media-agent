@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Globe Studio — Left Coast Games</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#050a10; color:#c9d1d9; font:13px/1.5 system-ui,sans-serif; min-height:100vh; }
+  #wrap { display:flex; flex-direction:column; align-items:center; padding:16px 16px 16px 16px; }
+  h1 { font-size:14px; font-weight:600; color:#00ffcc; margin-bottom:8px; letter-spacing:1px; }
+  #stage { position:relative; width:min(720px, calc(100vw - 24px)); aspect-ratio:1; }
+  canvas { width:100% !important; height:100% !important; }
+  #baking { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+            background:#050a10; color:#00ffcc; font-size:15px; letter-spacing:1px; z-index:5; }
+  /* fixed tuner panel — never pushed around by the canvas */
+  #panel { position:fixed; top:12px; right:12px; width:300px; max-height:calc(100vh - 24px);
+           overflow-y:auto; background:#0a1420ee; border:1px solid #1e3a4a; border-radius:8px; padding:12px; z-index:10; }
+  #panel h2 { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:#ff8800; margin:10px 0 4px; }
+  #panel h2:first-child { margin-top:0; }
+  .row { display:flex; align-items:center; justify-content:space-between; margin:3px 0; gap:8px; }
+  .row label { flex:0 0 auto; color:#8aa; font-size:12px; }
+  .row input[type=range] { flex:1 1 auto; width:110px; accent-color:#00ffcc; }
+  .row input[type=color] { width:40px; height:20px; border:none; background:none; padding:0; }
+  .row .val { width:52px; text-align:right; color:#0ff; font-size:11px; font-variant-numeric:tabular-nums; }
+  select { background:#0f2233; color:#c9d1d9; border:1px solid #1e3a4a; border-radius:4px; padding:2px 6px; width:100%; }
+  button { background:#0f2233; color:#00ffcc; border:1px solid #1e3a4a; border-radius:4px;
+           padding:4px 8px; cursor:pointer; font-size:12px; }
+  button:hover { background:#1e3a4a; }
+  #trow { display:flex; align-items:center; gap:6px; margin-top:8px; }
+  #tbar { flex:1; accent-color:#ff8800; }
+  #tread { color:#ff8800; font-variant-numeric:tabular-nums; font-size:12px; width:64px; text-align:right; }
+  .btns { display:flex; gap:4px; flex-wrap:wrap; margin-top:8px; }
+  #toast { position:fixed; left:12px; bottom:12px; background:#0a1420ee; border:1px solid #1e3a4a;
+           color:#00ffcc; padding:6px 10px; border-radius:6px; display:none; z-index:20; font-size:12px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1>GLOBE STUDIO — LCG MONOGRAM</h1>
+  <div id="stage"><div id="baking">BAKING SPHERE FRAMES…</div></div>
+</div>
+<div id="panel">
+  <h2>colorway</h2>
+  <div class="row"><select id="c_colorway">
+    <option value="radialpop">Radial Pop (standard)</option>
+    <option value="vaporwave">Vaporwave (retro)</option>
+    <option value="goldfoil">Gold Foil (rainy day)</option>
+    <option value="gameboy">Gameboy (rainy day)</option>
+  </select></div>
+  <h2>planet</h2>
+  <div class="row"><label>spin s/rev</label><input id="c_spin" type="range" min="2" max="12" step="0.25" value="4"><span class="val" id="v_spin"></span></div>
+  <div class="row"><label>atmo</label><input id="c_atmo" type="range" min="0" max="1" step="0.05" value="0.5"><span class="val" id="v_atmo"></span></div>
+  <div class="row"><label>shine</label><input id="c_shine" type="range" min="0" max="1" step="0.05" value="0.55"><span class="val" id="v_shine"></span></div>
+  <div class="row"><label>shine dir</label><input id="c_shinedir" type="range" min="-180" max="180" step="5" value="-135"><span class="val" id="v_shinedir"></span></div>
+  <div class="row"><label>tilt</label><input id="c_tilt" type="range" min="-30" max="30" step="1" value="-14"><span class="val" id="v_tilt"></span></div>
+  <h2>ship</h2>
+  <div class="row"><label>show ship</label><input id="c_ship" type="checkbox" checked></div>
+  <div class="row"><label>orbit rx</label><input id="c_orbx" type="range" min="380" max="620" step="10" value="470"><span class="val" id="v_orbx"></span></div>
+  <div class="row"><label>orbit ry</label><input id="c_orby" type="range" min="90" max="300" step="10" value="160"><span class="val" id="v_orby"></span></div>
+  <div class="row"><label>orbit tilt</label><input id="c_otilt" type="range" min="-35" max="35" step="1" value="-18"><span class="val" id="v_otilt"></span></div>
+  <div class="row"><label>ship scale</label><input id="c_sscale" type="range" min="0.6" max="3" step="0.1" value="1.6"><span class="val" id="v_sscale"></span></div>
+  <div class="row"><label>ship color</label><input id="c_scolor" type="color" value="#ff8800"></div>
+  <div class="row"><label>flare</label><input id="c_flare" type="range" min="0" max="2" step="0.1" value="1"><span class="val" id="v_flare"></span></div>
+  <h2>scene</h2>
+  <div class="row"><label>stars</label><input id="c_stars" type="checkbox" checked></div>
+  <h2>time</h2>
+  <div class="row"><label>speed ×</label><input id="c_speed" type="range" min="0.1" max="3" step="0.1" value="1"><span class="val" id="v_speed"></span></div>
+  <div id="trow">
+    <button id="b_pause">⏸</button>
+    <input id="tbar" type="range" min="0" max="2000" step="1" value="0">
+    <span id="tread">T 0.00</span>
+  </div>
+  <div class="row" style="margin-top:6px"><label>frame step</label>
+    <button id="b_back">−0.05</button><button id="b_fwd">+0.05</button>
+  </div>
+  <h2>export</h2>
+  <div class="row"><select id="c_exsize">
+    <option value="512">512 px</option>
+    <option value="1024" selected>1024 px</option>
+    <option value="2048">2048 px</option>
+  </select></div>
+  <div class="btns">
+    <button id="b_png">Export PNG (transparent)</button>
+    <button id="b_json">Copy settings JSON</button>
+  </div>
+</div>
+<div id="toast"></div>
+<script src="phaser4.min.js"></script>
+<script src="globe.js"></script>
+</body>
+</html>
