@@ -76,7 +76,7 @@ After any daemon restart, verify the fast three: dunaway.io, git, mail.
   postgres init a fresh cluster. `findmnt /mnt/data` first.
 - n8n's container user (`node`) is uid 1000 = corey → bind-mount perms work.
 
-## Session outcomes (2026-12-08 — step 0 + step 1 done)
+## Session outcomes (2026-12-08 — steps 0–2 done)
 - Both roots moved and verified: `DockerRootDir=/srv/docker`, containerd root
   `/srv/containerd`; `portainer_data` resolves under `/srv/docker/volumes/`;
   tunnel answered on all four checked hostnames after the restart
@@ -91,6 +91,11 @@ After any daemon restart, verify the fast three: dunaway.io, git, mail.
   `/var/lib/postgresql` (cluster lives in `18/docker` under the mount) — a
   pre-18 `/var/lib/postgresql/data` mount crash-loops the container; alpine
   images have no bash → init scripts must be POSIX `#!/bin/sh`.
+- redis (step 2): 7-alpine, AOF on, `expose`-only (no host port) — reachable
+  from future services as `redis://redis:6379` on the `web` network. AOF
+  multi-part files at `<media-mount>/services/redis/appendonlydir/`.
+  Deliberate: no maxmemory limit (unbounded is right for a single-user queue;
+  eviction could silently drop scheduled-post jobs).
 - Secrets live in `~/opt/web/media/.env` (mode 600): postgres password (hex,
   URL-safe for Postiz's DATABASE_URL), Postiz JWT_SECRET + ENCRYPTION_KEY —
   all generated on-box. **Record them in the Vaultwarden LCG collection once
