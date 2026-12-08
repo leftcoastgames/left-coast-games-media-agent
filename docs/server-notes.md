@@ -42,6 +42,40 @@ roundcube, bj21-web, cloudflared, dovecot, box, portainer, gitea
 - Adding a service = dashboard action pointing at `http://<container-name>:<port>`
   (works because everything joins the `web` network)
 
+## Docker internals (verified 2026-12-08, pre-move)
+- Containerd snapshotter in use: `docker info` → `driver-type:
+  io.containerd.snapshotter.v1`; system containerd (not dockerd-spawned) at
+  `/run/containerd/containerd.sock`; shims run in namespace `moby`
+- Image + snapshot content therefore lives in **`/var/lib/containerd`**
+  (`/etc/containerd/config.toml` exists — stock Docker file, `root` commented;
+  step 0 flips it to `/srv/containerd`)
+- `/etc/docker/daemon.json` did not exist (created clean in step 0)
+- Live-restore OFF · `rsync` installed · systemd units containerd/docker/
+  docker.socket all enabled+active
+
+## Portainer (verified 2026-12-08)
+- Pure socket client: mounts `/var/run/docker.sock` + named volume
+  `portainer_data`; `restart: always`; published 8000/9443
+- Its bolt DB lives in `portainer_data` → carried by the data-root move (named
+  volumes re-resolve by name at the new root)
+- NO Portainer-managed stacks (only its own image carries `io.portainer.*`
+  labels); the three compose projects are CLI-deployed, gitea/portainer are
+  `docker run` → nothing hidden inside the volume that other services need
+- No container bind-mounts anything under `/var/lib/{docker,containerd}`
+
+## Tunnel ingress map (from cloudflared logs, config v36)
+`dunaway.io`→hub-web · `git`→gitea:3000 · `admin`→portainer:9443
+(noTLSVerify) · `box`→box:8000 · `mail`→roundcube · `phix`→phix-web ·
+`pdef`→pointdefense-web · `bj21`→bj21-web · `lunp`→lunp-web · `cola`→cola-web
+· `rego`→rego-web · `hist`→hist-web · catch-all `http_status:404`.
+After any daemon restart, verify the fast three: dunaway.io, git, mail.
+
+## Edge cases
+- If `/mnt/data` ever looks empty/wrong after boot (failed unlock): DON'T
+  `docker compose up` anything that binds into it — a missing mount would let
+  postgres init a fresh cluster. `findmnt /mnt/data` first.
+- n8n's container user (`node`) is uid 1000 = corey → bind-mount perms work.
+
 ## Verified doc facts (fetched 2026-12-08)
 - **Postiz**: canonical compose = github.com/gitroomhq/postiz-docker-compose — v2.12.0+
   ships a **Temporal** service (+ `dynamicconfig/` dir); docs say pull the canonical
