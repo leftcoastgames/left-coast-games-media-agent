@@ -88,41 +88,110 @@ services:
       postgres:
         condition: service_healthy
 
-  # ── step 4 ──────────────────────────────────────────────────────────────
+  # ── step 4a: temporal (workflow engine; postiz schedules through it) ────
+  # Adapted from canonical gitroomhq/postiz-docker-compose (auto-setup:1.28.1).
+  # Deviations (deliberate): persistence = OUR shared postgres (ENABLE_ES=false →
+  # SQL visibility in the temporal/temporal_visibility DBs), NOT canonical's
+  # dedicated pg16+elasticsearch pair — one stateful store per strategy §9;
+  # joins `web` instead of a separate network; admin-tools skipped (CLI ships
+  # inside the auto-setup image; `docker exec temporal temporal operator …`).
+  temporal:
+    image: temporalio/auto-setup:1.28.1
+    container_name: temporal
+    restart: unless-stopped
+    networks: [web]
+    expose: ["7233"]
+    ports:
+      - "127.0.0.1:7233:7233"
+    environment:
+      - DB=postgres12
+      - DB_PORT=5432
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PWD=${POSTGRES_PASSWORD}
+      - POSTGRES_SEEDS=postgres
+      - DYNAMIC_CONFIG_FILE_PATH=config/dynamicconfig/development-sql.yaml
+      - ENABLE_ES=false
+      - TEMPORAL_NAMESPACE=default
+    volumes:
+      - ./postiz/dynamicconfig:/etc/temporal/config/dynamicconfig:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "temporal", "operator", "cluster", "health", "--address", "localhost:7233"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  temporal-ui:
+    image: temporalio/ui:2.34.0
+    container_name: temporal-ui
+    restart: unless-stopped
+    networks: [web]
+    expose: ["8080"]
+    ports:
+      - "127.0.0.1:8080:8080"   # debug only; never tunnel this
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+    depends_on:
+      temporal:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # ── step 4b: postiz (scheduler UI — the ONLY component that talks to social APIs)
+  # Adapted from canonical (single-origin /api design; container listens on 5000,
+  # host binds 4007 for parity with the docs). Our deviations: shared pg+redis,
+  # restart policy convention, production single-hostname URLs, token encryption
+  # enabled, registration gated by .env so the door closes after owner signup.
   postiz:
-    # ADAPTED from the canonical https://github.com/gitroomhq/postiz-docker-compose
-    # — v2.12.0+ also ships Temporal services + a dynamicconfig/ dir; the docs
-    # say never hand-copy a snapshot: clone the canonical file at bring-up and
-    # merge the temporal bits into THIS file (temporal+temporal_visibility DBs
-    # are already pre-created by postgres/init/). Port has drifted across
-    # releases (3000/4200 → 5000 → 4007): verify against the canonical file.
     image: ghcr.io/gitroomhq/postiz-app:latest
     container_name: postiz
     restart: unless-stopped
     networks: [web]
-    expose: ["4007"]
+    expose: ["5000"]            # tunnel target is http://postiz:5000
     ports:
-      - "127.0.0.1:4007:4007"
+      - "127.0.0.1:4007:5000"
     environment:
+      MAIN_URL: https://${POSTIZ_HOST}
+      FRONTEND_URL: https://${POSTIZ_HOST}
+      NEXT_PUBLIC_BACKEND_URL: https://${POSTIZ_HOST}/api
+      BACKEND_INTERNAL_URL: http://localhost:3000
+      JWT_SECRET: ${POSTIZ_JWT_SECRET}          # set once, never rotate
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/postiz
       REDIS_URL: redis://redis:6379
-      JWT_SECRET: ${POSTIZ_JWT_SECRET}          # set once, never rotate
-      FRONTEND_URL: https://${POSTIZ_HOST}      # same parent domain as backend (gotcha: split domains break OAuth state)
-      NEXT_PUBLIC_BACKEND_URL: https://${POSTIZ_HOST}
-      BACKEND_INTERNAL_URL: http://localhost:4007
-      MAIN_URL: https://${POSTIZ_HOST}
-      STORAGE_PROVIDER: local                   # no MinIO/R2 needed (single instance)
+      TEMPORAL_ADDRESS: temporal:7233
+      IS_GENERAL: "true"
+      RUN_CRON: "true"                          # scheduled-post workers
+      DISABLE_REGISTRATION: ${POSTIZ_DISABLE_REGISTRATION}
+      STORAGE_PROVIDER: local
       UPLOAD_DIRECTORY: /uploads
-      NEXT_PUBLIC_UPLOAD_STATIC_DIRECTORY: /uploads
+      NEXT_PUBLIC_UPLOAD_DIRECTORY: /uploads
       ENCRYPTION_PROVIDER: local
       ENCRYPTION_KEY: ${POSTIZ_ENCRYPTION_KEY}
-      IS_GENERAL: "true"                        # required for now (postiz .env.example)
       TZ: ${TZ}
+      NX_ADD_PLUGINS: "false"
+      API_LIMIT: "30"
+      MASTODON_URL: https://mastodon.social
     volumes:
-      - ${LCG_DATA_ROOT}/postiz-uploads:/uploads
       - ${LCG_DATA_ROOT}/postiz-config:/config
+      - ${LCG_DATA_ROOT}/postiz-uploads:/uploads
+    healthcheck:
+      test: ["CMD", "node", "-e", "const r=require('http').get('http://localhost:5000/',res=>process.exit(res.statusCode<500?0:1));r.on('error',()=>process.exit(1));r.setTimeout(4000,()=>{r.destroy();process.exit(1)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
+      temporal:
+        condition: service_healthy
+
