@@ -52,15 +52,22 @@
   <div class="row"><label>atmo</label><input id="c_atmo" type="range" min="0" max="1" step="0.05" value="0.5"><span class="val" id="v_atmo"></span></div>
   <div class="row"><label>shine</label><input id="c_shine" type="range" min="0" max="1" step="0.05" value="0.55"><span class="val" id="v_shine"></span></div>
   <div class="row"><label>shine dir</label><input id="c_shinedir" type="range" min="-180" max="180" step="5" value="-135"><span class="val" id="v_shinedir"></span></div>
-  <div class="row"><label>tilt</label><input id="c_tilt" type="range" min="-30" max="30" step="1" value="-14"><span class="val" id="v_tilt"></span></div>
-  <h2>ship</h2>
+  <div class="row"><label>axial tilt</label><input id="c_tilt" type="range" min="-30" max="30" step="1" value="-14"><span class="val" id="v_tilt"></span></div>
+  <h2>logo plaque</h2>
+  <div class="row"><label>logo size</label><input id="c_logow" type="range" min="0.20" max="0.60" step="0.02" value="0.36"><span class="val" id="v_logow"></span></div>
+  <div class="row"><label>lat offset</label><input id="c_latoff" type="range" min="-0.25" max="0.25" step="0.01" value="0"><span class="val" id="v_latoff"></span></div>
+  <div class="row"><label>lon offset</label><input id="c_lonoff" type="range" min="-0.30" max="0.30" step="0.01" value="0"><span class="val" id="v_lonoff"></span></div>
+  <div class="row"><label>2nd copy (wrap)</label><input id="c_wrap" type="checkbox" checked></div>
+  <h2>ship — hub chevron</h2>
   <div class="row"><label>show ship</label><input id="c_ship" type="checkbox" checked></div>
-  <div class="row"><label>orbit rx</label><input id="c_orbx" type="range" min="380" max="620" step="10" value="470"><span class="val" id="v_orbx"></span></div>
-  <div class="row"><label>orbit ry</label><input id="c_orby" type="range" min="90" max="300" step="10" value="160"><span class="val" id="v_orby"></span></div>
-  <div class="row"><label>orbit tilt</label><input id="c_otilt" type="range" min="-35" max="35" step="1" value="-18"><span class="val" id="v_otilt"></span></div>
+  <div class="row"><label>ship color</label><input id="c_scolor" type="color" value="#33ff33"></div>
   <div class="row"><label>ship scale</label><input id="c_sscale" type="range" min="0.6" max="3" step="0.1" value="1.6"><span class="val" id="v_sscale"></span></div>
-  <div class="row"><label>ship color</label><input id="c_scolor" type="color" value="#ff8800"></div>
-  <div class="row"><label>flare</label><input id="c_flare" type="range" min="0" max="2" step="0.1" value="1"><span class="val" id="v_flare"></span></div>
+  <div class="row"><label>thrust (spool)</label><input id="c_flare" type="range" min="0" max="2" step="0.1" value="1"><span class="val" id="v_flare"></span></div>
+  <h2>orbit</h2>
+  <div class="row"><label>zoom</label><input id="c_zoom" type="range" min="0.4" max="1.1" step="0.02" value="0.6"><span class="val" id="v_zoom"></span></div>
+  <div class="row"><label>orbit rx</label><input id="c_orbx" type="range" min="380" max="700" step="10" value="560"><span class="val" id="v_orbx"></span></div>
+  <div class="row"><label>orbit ry</label><input id="c_orby" type="range" min="90" max="300" step="10" value="210"><span class="val" id="v_orby"></span></div>
+  <div class="row"><label>orbit tilt</label><input id="c_otilt" type="range" min="-60" max="60" step="1" value="-32"><span class="val" id="v_otilt"></span></div>
   <h2>scene</h2>
   <div class="row"><label>stars</label><input id="c_stars" type="checkbox" checked></div>
   <h2>time</h2>
