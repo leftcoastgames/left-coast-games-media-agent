@@ -111,6 +111,34 @@ After any daemon restart, verify the fast three: dunaway.io, git, mail.
   transient/regenerable — prune after publish; masters and curated captures
   are the permanent set. Step 5 backup set = masters + curated captures +
   pg_dumps + the n8n config file; `/uploads` and `derivatives/` excluded.
+
+## Postiz + Temporal (2026-12-08 — steps 4 done)
+- Tunnel: `postiz.dunaway.io` → **`http://postiz:5000`** — the CONTAINER port
+  (canonical maps `4007:5000`; the `127.0.0.1:4007` bind is host-side debug
+  only). Access: `Me Only` on the host + **Bypass** on `/uploads` (TikTok
+  pulls media by public URL at publish time).
+- Temporal: auto-setup:1.28.1 on OUR shared postgres, `ENABLE_ES=false` → SQL
+  visibility; stateless (schemas live in `temporal`/`temporal_visibility` DBs).
+  Healthcheck must dial `temporal:7233` — the frontend does NOT bind loopback,
+  `localhost` always refuses.
+- **Gotcha that cost us the 502:** SQL-visibility caps Text search attributes
+  at 3; temporal auto-setup pre-burns 2 (`CustomTextField`, `CustomStringField`)
+  → postiz's init threw "cannot have more than 3 search attribute of type Text"
+  in TemporalRegister.onModuleInit, never bound `:3000`, nginx `/api` → CF 502.
+  Fix: `temporal operator search-attribute remove --name <attr>` (pipe `y` via
+  `docker exec -i`), then restart postiz. **If the temporal cluster is ever
+  rebuilt from scratch, remove those two again BEFORE first postiz boot.**
+- `DISABLE_REGISTRATION=true` (owner onboarded 2026-12-08). Verified closed:
+  POST /api/auth/register → "Registration is disabled". Do not flip back.
+- Google SSO button on the login page is a no-op (no `GOOGLE_CLIENT_ID`/`SECRET`
+  configured) — email/password is the supported path.
+- First channel live: **Bluesky** (`@leftcoastgames.bsky.social`, app password).
+  Draft test post created — nothing published (strategy §1 approval rule).
+- n8n community license activated via email link (2026-12-08); n8n restarted.
+- Secrets in server `~/opt/web/media/.env` (mode 600): postgres password,
+  `POSTIZ_JWT_SECRET` (never rotate — invalidates all sessions), `POSTIZ_ENCRYPTION_KEY`,
+  `POSTIZ_DISABLE_REGISTRATION`. Record all in Vaultwarden LCG collection when
+  it exists (strategy §3).
 - Secrets live in `~/opt/web/media/.env` (mode 600): postgres password (hex,
   URL-safe for Postiz's DATABASE_URL), Postiz JWT_SECRET + ENCRYPTION_KEY —
   all generated on-box. **Record them in the Vaultwarden LCG collection once
