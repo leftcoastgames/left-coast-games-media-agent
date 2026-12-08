@@ -11,13 +11,18 @@
 'use strict';
 const LCG = (() => {
 
+  /* Asset URLs resolve against THIS SCRIPT's location (not the page's), so
+   * the studio works with the server rooted anywhere. */
+  const SCRIPT_BASE = (document.currentScript && document.currentScript.src) || location.href;
+  function resolveAsset(rel) { return new URL(rel, SCRIPT_BASE).href; }
+
   /* ---------- colorways: each IS a master SVG + atmosphere + ground ------- */
   function makeColorways() {
     return {
-      radialpop: { svg: '../../logo-master.svg',    atmo: '#2DE1FC', ground: '#101c2e' },
-      vaporwave: { svg: '../../logo-vaporwave.svg', atmo: '#F72585', ground: '#161030' },
-      goldfoil:  { svg: '../../logo-goldfoil.svg',  atmo: '#FFD76E', ground: '#2a1018' },
-      gameboy:   { svg: '../../logo-gameboy.svg',   atmo: '#9bbc0f', ground: '#0a140a' },
+      radialpop: { svg: resolveAsset('../../logo-master.svg'),    atmo: '#2DE1FC', ground: '#101c2e' },
+      vaporwave: { svg: resolveAsset('../../logo-vaporwave.svg'), atmo: '#F72585', ground: '#161030' },
+      goldfoil:  { svg: resolveAsset('../../logo-goldfoil.svg'),  atmo: '#FFD76E', ground: '#2a1018' },
+      gameboy:   { svg: resolveAsset('../../logo-gameboy.svg'),   atmo: '#9bbc0f', ground: '#0a140a' },
     };
   }
 
@@ -43,7 +48,7 @@ const LCG = (() => {
     const p = new Promise((res, rej) => {
       const img = new Image();
       img.onload = () => res(img);
-      img.onerror = () => rej(new Error('failed to load ' + url));
+      img.onerror = () => rej(new Error('failed to load ' + img.src + ' (server rooted where?)'));
       img.src = url;
     });
     _logoCache.set(url, p);
