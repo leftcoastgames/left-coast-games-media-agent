@@ -67,14 +67,14 @@ function sph(latDeg, lonDeg) {
 let gameRef, scene;
 let starsG, glowG, landG, planetImg;
 let puffImgs = [], puffsCreated = false;
-let pendingPlanetKey = null, planetKeyN = 0;
 let scrubbing = false;
 let exportSize = 1024;
 let tVal, scrubEl;
 const EARTHY = { blue: '#1b4fa0', ringW: 13, ringBlur: 9, ringOp: 0.7 };
 
-// ---------------- texture painting (DOM canvas → dataURL → Phaser) ----------
-function planetDataURL() {
+// ---------------- texture painting (DOM canvas → canvas texture) ----------
+// painted synchronously into Phaser canvas textures — no async decode, no polling
+function makePlanetCanvas() {
   const cv = document.createElement('canvas'); cv.width = cv.height = 1024;
   const g = cv.getContext('2d');
   const lx = CXp + (P.shineX - 0.5) * 2 * R * 0.55, ly = CYp + (P.shineY - 0.5) * 2 * R * 0.55;
@@ -85,9 +85,9 @@ function planetDataURL() {
   grd.addColorStop(1, mixc(P.ocean, '#041b24', 0.6 + P.limbDark * 0.35));
   g.fillStyle = grd;
   g.beginPath(); g.arc(CXp, CYp, R, 0, Math.PI * 2); g.fill();
-  return cv.toDataURL('image/png');
+  return cv;
 }
-function puffDataURL() {
+function makePuffCanvas() {
   const cv = document.createElement('canvas'); cv.width = cv.height = 256;
   const g = cv.getContext('2d');
   const grd = g.createRadialGradient(128, 128, 10, 128, 128, 128);
@@ -97,7 +97,14 @@ function puffDataURL() {
   grd.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = grd;
   g.beginPath(); g.arc(128, 128, 128, 0, Math.PI * 2); g.fill();
-  return cv.toDataURL('image/png');
+  return cv;
+}
+function repaintPlanetNow() {
+  const tex = scene.textures.get('planet');
+  const ctx = tex.getContext();
+  ctx.clearRect(0, 0, 1024, 1024);
+  ctx.drawImage(makePlanetCanvas(), 0, 0);
+  tex.refresh();
 }
 
 // ---------------- land (surface-pinned blob, true sphere projection) --------
@@ -193,21 +200,22 @@ function create() {
   }
   glowG = this.add.graphics().setDepth(-20);
   landG = this.add.graphics().setDepth(0);
+  this.cameras.main.setBackgroundColor('#050a10');
   this.cameras.main.setZoom(exportSize / DESIGN);
-  this.textures.addBase64('puff', puffDataURL());
-  pendingPlanetKey = 'planet0';
-  this.textures.addBase64('planet0', planetDataURL());
+  // synchronous canvas textures — planet repaints in place via refresh()
+  const planetTex = this.textures.createCanvas('planet', 1024, 1024);
+  planetTex.getContext().drawImage(makePlanetCanvas(), 0, 0);
+  planetTex.refresh();
+  const puffTex = this.textures.createCanvas('puff', 256, 256);
+  puffTex.getContext().drawImage(makePuffCanvas(), 0, 0);
+  puffTex.refresh();
+  planetImg = this.add.image(CXp, CYp, 'planet').setOrigin(0.5).setDepth(-10);
 }
 
 function update(time, delta) {
   if (P.playing) P.t += (delta / 1000) * P.timeScale;
   ensurePuffs();
-  if (planetDirty) { pendingPlanetKey = 'planet' + (++planetKeyN); this.textures.addBase64(pendingPlanetKey, planetDataURL()); }
-  if (pendingPlanetKey && this.textures.exists(pendingPlanetKey)) {
-    if (!planetImg) planetImg = this.add.image(CXp, CYp, pendingPlanetKey).setOrigin(0.5).setDepth(-10);
-    else { const old = planetImg.texture.key; planetImg.setTexture(pendingPlanetKey); if (old.startsWith('planet')) this.textures.remove(old); }
-    pendingPlanetKey = null;
-  }
+  if (planetDirty) repaintPlanetNow();
   drawGlow(glowG);
   drawLand(landG, P.t);
   updatePuffs(P.t);
@@ -304,15 +312,19 @@ function wireButtons() {
     gameRef.cameras.main.setZoom(exportSize / DESIGN);
   });
   document.getElementById('bExport').addEventListener('click', () => {
-    const size = exportSize, prevW = game.scale.width;
+    const size = exportSize, prevW = game.scale.width, wasStars = starsG.visible;
+    starsG.setVisible(false);
+    scene.cameras.main.setBackgroundColor('rgba(0,0,0,0)');   // transparent capture
     game.scale.setGameSize(size, size);
     gameRef.cameras.main.setZoom(size / DESIGN);
     setTimeout(() => {
       const url = game.canvas.toDataURL('image/png');
       const a = document.createElement('a');
-      a.href = url; a.download = `hero-t${P.t.toFixed(2)}s-${size}px.png`; a.click();
+      a.href = url; a.download = `hero-t${P.t.toFixed(2)}s-${size}px-transparent.png`; a.click();
       game.scale.setGameSize(prevW, prevW);
       gameRef.cameras.main.setZoom(prevW / DESIGN);
+      starsG.setVisible(wasStars);
+      scene.cameras.main.setBackgroundColor('#050a10');
     }, 250);
   });
   document.getElementById('bCopy').addEventListener('click', () => {
