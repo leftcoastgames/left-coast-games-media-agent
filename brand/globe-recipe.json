@@ -1,0 +1,23 @@
+{
+  "colorway": "radialpop",
+  "spinP": 3,
+  "atmo": 0.5,
+  "shine": 0.5,
+  "shineDir": -135,
+  "tilt": -20,
+  "logoW": 0.46,
+  "latOff": 0,
+  "lonOff": 0,
+  "wrap": true,
+  "shipOn": false,
+  "zoom": 1.1,
+  "orbx": 700,
+  "orby": 140,
+  "otilt": -30,
+  "sscale": 1,
+  "scolor": "#33ff33",
+  "flare": 0,
+  "stars": true,
+  "speed": 0.7,
+  "T": 1.486
+}
