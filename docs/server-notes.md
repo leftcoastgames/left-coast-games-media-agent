@@ -76,6 +76,26 @@ After any daemon restart, verify the fast three: dunaway.io, git, mail.
   postgres init a fresh cluster. `findmnt /mnt/data` first.
 - n8n's container user (`node`) is uid 1000 = corey → bind-mount perms work.
 
+## Session outcomes (2026-12-08 — step 0 + step 1 done)
+- Both roots moved and verified: `DockerRootDir=/srv/docker`, containerd root
+  `/srv/containerd`; `portainer_data` resolves under `/srv/docker/volumes/`;
+  tunnel answered on all four checked hostnames after the restart
+- **Cleanup pending:** `/var/lib/docker` + `/var/lib/containerd` are the
+  rollback copies — DELETE them (sudo `rm -rf`) after a day of confidence
+  (2026-12-09). `/var` stays at 3.2G used until then.
+- `bj21-web` was running with restart policy `no` (only container that stayed
+  down after the daemon restart) → `docker update --restart unless-stopped
+  bj21-web`, restarted, `bj21.dunaway.io` verified. All 15 containers now have
+  a restart policy.
+- postgres gotchas learned: 18+ images REQUIRE the mount at
+  `/var/lib/postgresql` (cluster lives in `18/docker` under the mount) — a
+  pre-18 `/var/lib/postgresql/data` mount crash-loops the container; alpine
+  images have no bash → init scripts must be POSIX `#!/bin/sh`.
+- Secrets live in `~/opt/web/media/.env` (mode 600): postgres password (hex,
+  URL-safe for Postiz's DATABASE_URL), Postiz JWT_SECRET + ENCRYPTION_KEY —
+  all generated on-box. **Record them in the Vaultwarden LCG collection once
+  it exists (strategy §3).**
+
 ## Verified doc facts (fetched 2026-12-08)
 - **Postiz**: canonical compose = github.com/gitroomhq/postiz-docker-compose — v2.12.0+
   ships a **Temporal** service (+ `dynamicconfig/` dir); docs say pull the canonical
