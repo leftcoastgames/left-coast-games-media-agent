@@ -25,13 +25,22 @@ python3 -m http.server 8080
 
 - **Tidal lock:** planet spin period = ship orbit period (`spin s/rev`), so the
   loop is seamless by construction
+- **The logo is a plaque:** the actual master SVG (`logo-master.svg` for Radial
+  Pop, etc.) is rasterized once and drawn onto the sphere's face — ground fill
+  + logo square, with size/lat/lon/wrap tuners. It rotates into and out of
+  view like a continent shaped like the mark
+- **Ship = verbatim hub port** (`hub/render.ts drawShip`): stroked chevron,
+  engine flare is a single line from the rear point along −heading,
+  `len = 10 + spool·16·flick`, flicker **steps at 30Hz** via the hub's
+  sin-hash, flare is always orange `0xff8800` (hub rule) while the chevron
+  takes any color (default: vector-monitor green `#33ff33`). The `thrust`
+  slider drives the hub's `spool` parameter
 - **Occlusion:** the ship hides only when behind the planet *and* inside its
-  silhouette — it stays visible past the limb
-- Ship geometry is the exact hub chevron (`hub/render.ts drawShip`):
-  `[[14,0],[-11,-8],[-7,0],[-11,8]]`, stroked, `#ff8800`, flickering engine flare
-- Planet renders by ray-casting each pixel against the sphere and sampling a
-  logo-banded equirectangular texture (back shape = ground wrap, C = north band,
-  L = west meridian + south band) — true foreshortening, seam-free wrap
+  silhouette — visible past the limb; zoom-independent by geometry
+- **Zoom** scales planet + orbit together so the whole ellipse fits the frame
+- Planet renders by ray-casting each pixel against the sphere and sampling the
+  plaque equirect — true foreshortening, seam-free wrap
+- Rebakes repaint the same 32 canvases in place (never destroy in-use textures)
 
 ## SPACE_VECTOR contract
 
@@ -39,10 +48,10 @@ python3 -m http.server 8080
 
 | Export | Purpose |
 |---|---|
-| `LCG.makeColorways()` | palette table — swap/extend for your own |
-| `LCG.paintEquirect(w, h, spec)` | spec → 2:1 canvas texture |
-| `LCG.bakeSphere(size, equirect, cw, opts)` | rotation frames (orthographic ray-cast) |
-| `LCG.shipPoints(scale)` / `LCG.shipPose(t, P, orb)` | chevron geometry + orbital pose |
+| `LCG.makeColorways()` | palette table (SVG file + atmosphere + ground) — swap/extend for your own |
+| `LCG.loadLogo(url)` / `LCG.paintPlaqueEquirect(img, cw, params)` | logo plaque → 2:1 equirect canvas |
+| `LCG.paintFrame(cv, eData, ew, eh, spin, cw, opts)` | one rotation frame painted into an existing canvas (ray-cast) |
+| `LCG.shipPoints(scale)` / `LCG.shipPose(t, P, orb)` / `LCG.hash(n)` | chevron geometry + orbital pose + hub flicker hash |
 
 The Phaser scene in this file is a thin consumer. To use as the SPACE_VECTOR
 loading animation: import the module, pass your own palette/ship code, drive
