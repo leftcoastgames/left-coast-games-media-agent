@@ -31,7 +31,9 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
-      - ${LCG_DATA_ROOT}/postgres:/var/lib/postgresql/data
+      # postgres 18+ images use a version-subdirectory layout (PGDATA lands in
+      # <mount>/18/docker) — mount the PARENT /var/lib/postgresql, not /data
+      - ${LCG_DATA_ROOT}/postgres:/var/lib/postgresql
       - ./postgres/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
