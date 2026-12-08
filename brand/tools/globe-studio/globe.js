@@ -50,7 +50,10 @@ const LCG = (() => {
     const p = new Promise((res, rej) => {
       const img = new Image();
       img.onload = () => res(img);
-      img.onerror = () => rej(new Error('failed to load ' + img.src + ' (server rooted where?)'));
+      img.onerror = () => {
+        _logoCache.delete(url);   // never cache a rejection — allow retry
+        rej(new Error('failed to load ' + img.src));
+      };
       img.src = url;
     });
     _logoCache.set(url, p);
@@ -76,7 +79,7 @@ const LCG = (() => {
     if (p.wrap) spots.push(cx + W / 2);
     for (const base of spots)
       for (let off = -W; off <= W; off += W)
-        ctx.drawImage(img, base + off - S / 2, cy - S / 2, S, S);
+        ctx.drawImage(logoImg, base + off - S / 2, cy - S / 2, S, S);
     return cv;
   }
   /* ---------- in-place sphere frame painter ----------
@@ -111,7 +114,7 @@ const LCG = (() => {
         const z = Math.sqrt(1 - r2);
         const Y = -dy;                                   // +y screen up = north
         const lat2 = Math.asin(Math.max(-1, Math.min(1, Y)));
-        let lon = Math.atan2(dx, z) + spin;
+        let lon = Math.atan2(dx, z) + spin + Math.PI;   // +π: plaque center faces us at spin 0
         lon = ((lon % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
         const u = Math.min(ew - 1, (lon / (2 * Math.PI)) * ew) | 0;
         const v = Math.min(eh - 1, ((Math.PI / 2 - lat2) / Math.PI) * eh) | 0;
@@ -351,15 +354,17 @@ function exportPNG() {
   const P = PARAMS.spinP;
   const tLoc = ((state.T % P) + P) % P;
   const cw = LCG.makeColorways()[PARAMS.colorway];
+  // planet occupies the same fraction of the export frame as of the view
+  const pSize = Math.max(8, Math.round(size * (2 * PLANET_R * PARAMS.zoom) / VIEW));
   const baked = document.createElement('canvas');
-  baked.width = size; baked.height = size;
+  baked.width = pSize; baked.height = pSize;
   LCG.paintFrame(baked, state.eData, state.ew, state.eh,
     (tLoc / P) * Math.PI * 2, cw,
     { atmo: PARAMS.atmo, shine: PARAMS.shine, shineDir: PARAMS.shineDir, tilt: PARAMS.tilt });
   const cv = document.createElement('canvas');
   cv.width = size; cv.height = size;
   const ctx = cv.getContext('2d');
-  ctx.drawImage(baked, 0, 0);
+  ctx.drawImage(baked, (size - pSize) / 2, (size - pSize) / 2);
   if (PARAMS.shipOn) {
     const pose = LCG.shipPose(tLoc, P, { rx: PARAMS.orbx, ry: PARAMS.orby, tilt: PARAMS.otilt });
     const k = (size / VIEW) * PARAMS.zoom;
