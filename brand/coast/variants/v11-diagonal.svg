@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>v11 diagonal</title>
+  <g clip-path="url(#clip)">
+    <circle cx="256" cy="256" r="210" fill="#00ffcc"/>
+    <path d="M 247.5 40.0 C 238.8 57.9 198.5 115.3 195.0 147.5 C 191.5 179.8 230.0 204.8 226.5 233.5 C 223.0 262.2 177.5 280.1 174.0 319.5 C 170.5 358.9 200.3 444.9 205.5 470.0 L 700 470.0 L 700 40.0 Z" fill="#ff8800" transform="rotate(-25 256 256)"/>
+  </g>
+  <defs><clipPath id="clip"><circle cx="256" cy="256" r="210"/></clipPath></defs>
+</svg>

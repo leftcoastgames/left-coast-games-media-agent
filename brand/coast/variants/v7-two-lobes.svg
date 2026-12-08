@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>v7 two-lobes</title>
+  <g clip-path="url(#clip)">
+    <circle cx="256" cy="256" r="210" fill="#00ffcc"/>
+    <path d="M 226.5 40.0 C 217.8 50.8 170.5 79.4 174.0 104.5 C 177.5 129.6 231.8 169.0 247.5 190.5 C 263.3 212.0 279.0 215.6 268.5 233.5 C 258.0 251.4 203.8 278.6 184.5 298.0 C 165.3 317.4 144.3 320.9 153.0 349.6 C 161.8 378.3 223.0 449.9 237.0 470.0 L 700 470.0 L 700 40.0 Z" fill="#ff8800" transform="rotate(4 256 256)"/>
+  </g>
+  <defs><clipPath id="clip"><circle cx="256" cy="256" r="210"/></clipPath></defs>
+</svg>
