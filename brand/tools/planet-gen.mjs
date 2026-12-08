@@ -9,13 +9,10 @@
 //         brand/coast/variants/vN-name.svg     (clean standalone files)
 
 import { writeFileSync, mkdirSync } from 'node:fs';
+import { mapPt, coastPath } from './planet-shape.mjs';
 
 const CX = 256, CY = 256, R = 210;          // planet
 const CYAN = '#00ffcc', ORANGE = '#ff8800', BG = '#0f0e17';
-
-// anchor space: x 0..100 (0=west/ocean edge, 100=east/inland), y 0..100 (top→bottom)
-// mapped into: x 90..300, y 40..470 — the coast corridor west of disc center
-const mapPt = ([ax, ay]) => [90 + ax * 2.1, 40 + ay * 4.3];
 
 const VARIANTS = [
   { n: 1,  name: 'sweep',      rot: -8,  pts: [[55,0],[30,25],[45,50],[28,75],[50,100]] },
@@ -31,21 +28,6 @@ const VARIANTS = [
   { n: 11, name: 'diagonal',   rot: -25, pts: [[75,0],[50,25],[65,45],[40,65],[55,100]] },
   { n: 12, name: 'hook',       rot: 12,  pts: [[40,0],[65,18],[80,30],[45,45],[25,55],[50,72],[80,85],[55,100]] },
 ];
-
-// Catmull-Rom (open) → cubic bezier path, then closed east of the disc
-function coastPath(anchors) {
-  const pts = anchors.map(mapPt);
-  let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)} `;
-  for (let i = 0; i + 1 < pts.length; i++) {
-    const p0 = pts[Math.max(i - 1, 0)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(i + 2, pts.length - 1)];
-    const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
-    const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
-    d += `C ${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)} `;
-  }
-  const last = pts[pts.length - 1], first = pts[0];
-  d += `L 700 ${last[1].toFixed(1)} L 700 ${first[1].toFixed(1)} Z`;
-  return d;
-}
 
 const cell = (v) => `
   <g transform="translate(${(Math.ceil(v.n / 3) - 1) * 320 + 4} ${((v.n - 1) % 3) * 336 + 4})">
