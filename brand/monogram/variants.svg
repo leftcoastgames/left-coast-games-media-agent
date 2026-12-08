@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1288" height="1012" viewBox="0 0 1288 1012">
+<rect width="1288" height="1012" fill="#1c2430"/>
+<text x="16" y="26" fill="#8b949e" font-family="monospace" font-size="16">L/C/G square monogram — pick a number, tune its line in monogram-gen.mjs</text>
+
+  <svg x="4" y="34"
+       width="300" height="300" viewBox="0 0 512 512"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>v1 default — LCG monogram</title>
+  
+  
+  
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472 M 472 310 L 472 472 M 472 310 L 299.2 310" fill="none" stroke="#FF6C11" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472" fill="none" stroke="#2DE1FC" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 40 40 L 40 472 L 472 472" fill="none" stroke="#F72585" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+</svg>
+</svg>
+  <text x="154" y="322"
+        text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="17">v1 default</text>
+
+  <svg x="324" y="34"
+       width="300" height="300" viewBox="0 0 512 512"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>v2 perm-cyan-L — LCG monogram</title>
+  
+  
+  
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472 M 472 310 L 472 472 M 472 310 L 299.2 310" fill="none" stroke="#F72585" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472" fill="none" stroke="#FF6C11" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 40 40 L 40 472 L 472 472" fill="none" stroke="#2DE1FC" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+</svg>
+</svg>
+  <text x="474" y="322"
+        text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="17">v2 perm-cyan-L</text>
+
+  <svg x="644" y="34"
+       width="300" height="300" viewBox="0 0 512 512"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>v3 perm-orange-L — LCG monogram</title>
+  
+  
+  
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472 M 472 310 L 472 472 M 472 310 L 299.2 310" fill="none" stroke="#2DE1FC" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472" fill="none" stroke="#F72585" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 40 40 L 40 472 L 472 472" fill="none" stroke="#FF6C11" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+</svg>
+</svg>
+  <text x="794" y="322"
+        text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="17">v3 perm-orange-L</text>
+
+  <svg x="964" y="34"
+       width="300" height="300" viewBox="0 0 512 512"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>v4 rounded — LCG monogram</title>
+  
+  
+  
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472 M 472 310 L 472 472 M 472 310 L 299.2 310" fill="none" stroke="#FF6C11" stroke-width="44"
+     stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472" fill="none" stroke="#2DE1FC" stroke-width="44"
+     stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 40 40 L 40 472 L 472 472" fill="none" stroke="#F72585" stroke-width="44"
+     stroke-linecap="round" stroke-linejoin="round" />
+</svg>
+</svg>
+  <text x="1114" y="322"
+        text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="17">v4 rounded</text>
+
+  <svg x="4" y="370"
+       width="300" height="300" viewBox="0 0 512 512"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>v5 neon — LCG monogram</title>
+  <filter id="glowF5" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <rect width="512" height="512" fill="#0F0E17"/>
+  <g opacity="0.65" filter="url(#glowF5)"><path d="M 472 40 L 40 40 L 40 472 L 472 472 M 472 310 L 472 472 M 472 310 L 299.2 310" fill="none" stroke="#FF6C11" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472" fill="none" stroke="#2DE1FC" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 40 40 L 40 472 L 472 472" fill="none" stroke="#F72585" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" /></g>
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472 M 472 310 L 472 472 M 472 310 L 299.2 310" fill="none" stroke="#FF6C11" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472" fill="none" stroke="#2DE1FC" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 40 40 L 40 472 L 472 472" fill="none" stroke="#F72585" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+</svg>
+</svg>
+  <text x="154" y="658"
+        text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="17">v5 neon</text>
+
+  <svg x="324" y="370"
+       width="300" height="300" viewBox="0 0 512 512"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>v6 weights — LCG monogram</title>
+  
+  
+  
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472 M 472 310 L 472 472 M 472 310 L 299.2 310" fill="none" stroke="#FF6C11" stroke-width="52"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472" fill="none" stroke="#2DE1FC" stroke-width="34"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 40 40 L 40 472 L 472 472" fill="none" stroke="#F72585" stroke-width="46"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+</svg>
+</svg>
+  <text x="474" y="658"
+        text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="17">v6 weights</text>
+
+  <svg x="644" y="370"
+       width="300" height="300" viewBox="0 0 512 512"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>v7 concentric — LCG monogram</title>
+  
+  
+  
+  <path d="M 364 148 L 148 148 L 148 364 L 364 364 M 364 310 L 364 364 M 364 310 L 407.2 310" fill="none" stroke="#FF6C11" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 418 94 L 94 94 L 94 418 L 418 418" fill="none" stroke="#2DE1FC" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 40 40 L 40 472 L 472 472" fill="none" stroke="#F72585" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+</svg>
+</svg>
+  <text x="794" y="658"
+        text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="17">v7 concentric</text>
+
+  <svg x="964" y="370"
+       width="300" height="300" viewBox="0 0 512 512"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>v8 long-bar — LCG monogram</title>
+  
+  
+  
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472 M 472 310 L 472 472 M 472 310 L 299.2 310" fill="none" stroke="#FF6C11" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472" fill="none" stroke="#2DE1FC" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 40 40 L 40 472 L 472 472" fill="none" stroke="#F72585" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+</svg>
+</svg>
+  <text x="1114" y="658"
+        text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="17">v8 long-bar</text>
+
+  <svg x="4" y="706"
+       width="300" height="300" viewBox="0 0 512 512"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>v9 tube — LCG monogram</title>
+  
+  <rect width="512" height="512" fill="#0F0E17"/>
+  
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472 M 472 310 L 472 472 M 472 310 L 299.2 310" fill="none" stroke="#0F0E17" stroke-width="60"
+     stroke-linecap="butt" stroke-linejoin="miter" /><path d="M 472 40 L 40 40 L 40 472 L 472 472 M 472 310 L 472 472 M 472 310 L 299.2 310" fill="none" stroke="#FF6C11" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" /><path d="M 472 40 L 40 40 L 40 472 L 472 472 M 472 310 L 472 472 M 472 310 L 299.2 310" fill="none" stroke="#F5F3FF" stroke-width="12.32"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472" fill="none" stroke="#0F0E17" stroke-width="60"
+     stroke-linecap="butt" stroke-linejoin="miter" /><path d="M 472 40 L 40 40 L 40 472 L 472 472" fill="none" stroke="#2DE1FC" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" /><path d="M 472 40 L 40 40 L 40 472 L 472 472" fill="none" stroke="#F5F3FF" stroke-width="12.32"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 40 40 L 40 472 L 472 472" fill="none" stroke="#0F0E17" stroke-width="60"
+     stroke-linecap="butt" stroke-linejoin="miter" /><path d="M 40 40 L 40 472 L 472 472" fill="none" stroke="#F72585" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" /><path d="M 40 40 L 40 472 L 472 472" fill="none" stroke="#F5F3FF" stroke-width="12.32"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+</svg>
+</svg>
+  <text x="154" y="994"
+        text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="17">v9 tube</text>
+
+  <svg x="324" y="706"
+       width="300" height="300" viewBox="0 0 512 512"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>v10 chrome — LCG monogram</title>
+  
+  
+  
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472 M 472 310 L 472 472 M 472 310 L 299.2 310" fill="none" stroke="url(#chromeG)" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472" fill="none" stroke="url(#chromeC)" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 40 40 L 40 472 L 472 472" fill="none" stroke="url(#chromeL)" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+</svg>
+</svg>
+  <text x="474" y="994"
+        text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="17">v10 chrome</text>
+
+  <svg x="644" y="706"
+       width="300" height="300" viewBox="0 0 512 512"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>v11 neon-stars — LCG monogram</title>
+  <filter id="glowF11" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <rect width="512" height="512" fill="#0F0E17"/><circle cx="200" cy="62" r="1.3" fill="#f5f3ff" opacity="0.46"/><circle cx="351" cy="142" r="1.8" fill="#f5f3ff" opacity="0.50"/><circle cx="220" cy="116" r="1.4" fill="#f5f3ff" opacity="0.81"/><circle cx="328" cy="343" r="1.7" fill="#f5f3ff" opacity="0.52"/><circle cx="158" cy="458" r="1.3" fill="#f5f3ff" opacity="0.61"/><circle cx="209" cy="490" r="1.2" fill="#f5f3ff" opacity="0.54"/><circle cx="508" cy="43" r="1.1" fill="#f5f3ff" opacity="0.77"/><circle cx="92" cy="41" r="1.9" fill="#f5f3ff" opacity="0.43"/><circle cx="284" cy="116" r="1.4" fill="#f5f3ff" opacity="0.81"/><circle cx="464" cy="455" r="1.4" fill="#f5f3ff" opacity="0.53"/><circle cx="89" cy="150" r="0.7" fill="#f5f3ff" opacity="0.51"/><circle cx="195" cy="28" r="1.5" fill="#f5f3ff" opacity="0.84"/><circle cx="46" cy="221" r="1.1" fill="#f5f3ff" opacity="0.45"/><circle cx="137" cy="374" r="1.2" fill="#f5f3ff" opacity="0.84"/><circle cx="274" cy="438" r="1.7" fill="#f5f3ff" opacity="0.35"/><circle cx="403" cy="119" r="1.5" fill="#f5f3ff" opacity="0.37"/><circle cx="314" cy="30" r="0.7" fill="#f5f3ff" opacity="0.36"/><circle cx="447" cy="310" r="1.3" fill="#f5f3ff" opacity="0.36"/><circle cx="307" cy="202" r="1.7" fill="#f5f3ff" opacity="0.44"/><circle cx="25" cy="329" r="0.7" fill="#f5f3ff" opacity="0.79"/><circle cx="58" cy="485" r="1.6" fill="#f5f3ff" opacity="0.45"/><circle cx="384" cy="180" r="1.5" fill="#f5f3ff" opacity="0.62"/><circle cx="180" cy="360" r="0.6" fill="#f5f3ff" opacity="0.41"/><circle cx="142" cy="76" r="0.7" fill="#f5f3ff" opacity="0.78"/><circle cx="127" cy="16" r="1.6" fill="#f5f3ff" opacity="0.69"/><circle cx="353" cy="151" r="0.8" fill="#f5f3ff" opacity="0.64"/><circle cx="171" cy="7" r="1.5" fill="#f5f3ff" opacity="0.37"/><circle cx="198" cy="243" r="1.5" fill="#f5f3ff" opacity="0.51"/><circle cx="93" cy="348" r="1.5" fill="#f5f3ff" opacity="0.55"/><circle cx="3" cy="428" r="1.7" fill="#f5f3ff" opacity="0.48"/><circle cx="207" cy="237" r="0.9" fill="#f5f3ff" opacity="0.69"/><circle cx="397" cy="104" r="1.9" fill="#f5f3ff" opacity="0.53"/><circle cx="77" cy="448" r="1.9" fill="#f5f3ff" opacity="0.56"/><circle cx="53" cy="32" r="0.9" fill="#f5f3ff" opacity="0.64"/><circle cx="381" cy="146" r="1.7" fill="#f5f3ff" opacity="0.70"/><circle cx="44" cy="427" r="1.8" fill="#f5f3ff" opacity="0.70"/><circle cx="122" cy="494" r="1.9" fill="#f5f3ff" opacity="0.56"/><circle cx="87" cy="506" r="1.3" fill="#f5f3ff" opacity="0.82"/><circle cx="22" cy="209" r="0.7" fill="#f5f3ff" opacity="0.61"/><circle cx="297" cy="291" r="0.8" fill="#f5f3ff" opacity="0.37"/><circle cx="346" cy="237" r="1.5" fill="#f5f3ff" opacity="0.40"/><circle cx="247" cy="399" r="1.5" fill="#f5f3ff" opacity="0.45"/><circle cx="351" cy="25" r="1.4" fill="#f5f3ff" opacity="0.79"/><circle cx="295" cy="401" r="1.9" fill="#f5f3ff" opacity="0.83"/><circle cx="418" cy="108" r="0.9" fill="#f5f3ff" opacity="0.55"/><circle cx="212" cy="349" r="0.7" fill="#f5f3ff" opacity="0.80"/>
+  <g opacity="0.65" filter="url(#glowF11)"><path d="M 472 40 L 40 40 L 40 472 L 472 472 M 472 310 L 472 472 M 472 310 L 299.2 310" fill="none" stroke="#FF6C11" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472" fill="none" stroke="#2DE1FC" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 40 40 L 40 472 L 472 472" fill="none" stroke="#F72585" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" /></g>
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472 M 472 310 L 472 472 M 472 310 L 299.2 310" fill="none" stroke="#FF6C11" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472" fill="none" stroke="#2DE1FC" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 40 40 L 40 472 L 472 472" fill="none" stroke="#F72585" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+</svg>
+</svg>
+  <text x="794" y="994"
+        text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="17">v11 neon-stars</text>
+
+  <svg x="964" y="706"
+       width="300" height="300" viewBox="0 0 512 512"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>v12 two-color — LCG monogram</title>
+  
+  
+  
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472 M 472 310 L 472 472 M 472 310 L 299.2 310" fill="none" stroke="#2DE1FC" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 472 40 L 40 40 L 40 472 L 472 472" fill="none" stroke="#F72585" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M 40 40 L 40 472 L 472 472" fill="none" stroke="#F72585" stroke-width="44"
+     stroke-linecap="butt" stroke-linejoin="miter" />
+</svg>
+</svg>
+  <text x="1114" y="994"
+        text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="17">v12 two-color</text>
+</svg>
