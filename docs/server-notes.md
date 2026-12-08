@@ -139,6 +139,20 @@ After any daemon restart, verify the fast three: dunaway.io, git, mail.
   `POSTIZ_JWT_SECRET` (never rotate — invalidates all sessions), `POSTIZ_ENCRYPTION_KEY`,
   `POSTIZ_DISABLE_REGISTRATION`. Record all in Vaultwarden LCG collection when
   it exists (strategy §3).
+- YouTube wired same day: OAuth client (testing mode) → `YOUTUBE_CLIENT_ID/SECRET`
+  in `.env`, passed through the compose env block (**compose lesson: `.env`
+  vars only reach a container if declared in the service `environment:` —
+  adding them to `.env` alone is a no-op and compose sees "no change"**).
+  Channel connect + restart-persistence test pending owner OAuth click.
+- Meta: business-verification selfie submitted → program RESTORED (was dropped
+  same day over the video-selfie wall). Instagram/Threads remain manual until
+  the API clears review. **Steam:** partner onboarding complete (PartnerID
+  398536, publisher "Left Coast Games"; apps 4766820 Pandora's Arcade + 5834490
+  Numero). **Numero = first campaign target**; Steam page assets (screenshots
+  via capture bot, trailer via `steam-assets` FFmpeg preset, capsule art via
+  §4 templates) are a named pipeline workstream.
+- Full presence registry: **`docs/channels.md`** (handles, app IDs, dev-portal
+  states, campaign notes). Keep it current — it is the canonical list.
 - Secrets live in `~/opt/web/media/.env` (mode 600): postgres password (hex,
   URL-safe for Postiz's DATABASE_URL), Postiz JWT_SECRET + ENCRYPTION_KEY —
   all generated on-box. **Record them in the Vaultwarden LCG collection once
