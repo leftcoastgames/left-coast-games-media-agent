@@ -17,7 +17,7 @@
     </filter>
     <filter id="cloudsc5" x="-20%" y="-20%" width="140%" height="140%">
       <feTurbulence type="fractalNoise" baseFrequency="0.008 0.04" numOctaves="3" seed="42"/>
-      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.9 0.9 0.9 0 -1.15"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  4 0 0 0 -2.00"/>
       <feGaussianBlur stdDeviation="0.9"/>
     </filter>
     <filter id="ringc5" x="-40%" y="-40%" width="180%" height="180%">
@@ -28,7 +28,7 @@
     <g clip-path="url(#discc5)">
       <circle cx="256" cy="256" r="210" fill="#00ffcc"/>
       <path d="M 345.0 40.0 C 341.3 54.3 328.8 100.9 322.5 126.0 C 316.3 151.1 301.3 170.4 307.5 190.5 C 313.8 210.6 345.0 232.1 360.0 246.4 C 375.0 260.7 395.0 260.7 397.5 276.5 C 400.0 292.3 387.5 319.5 375.0 341.0 C 362.5 362.5 326.3 384.0 322.5 405.5 C 318.8 427.0 347.5 459.3 352.5 470.0 L 700 470.0 L 700 40.0 Z" fill="#ff8800" transform="rotate(-15 256 256)"/>
-      <rect width="512" height="512" filter="url(#cloudsc5)" opacity="0.4"/>
+      <rect width="512" height="512" filter="url(#cloudsc5)" opacity="0.7"/>
       <circle cx="256" cy="256" r="210" fill="url(#shinec5)"/>
       <circle cx="256" cy="256" r="210" fill="url(#innerc5)"/>
     </g>
