@@ -40,12 +40,14 @@ cp ../../logo-master.svg ../../logo-vaporwave.svg ../../logo-goldfoil.svg ../../
   Pop, etc.) is rasterized once and drawn onto the sphere's face — ground fill
   + logo square, with size/lat/lon/wrap tuners. It rotates into and out of
   view like a continent shaped like the mark
-- **Ship = verbatim hub port** (`hub/render.ts drawShip`): stroked chevron,
-  engine flare is a single line from the rear point along −heading,
-  `len = 10 + spool·16·flick`, flicker **steps at 30Hz** via the hub's
-  sin-hash, flare is always orange `0xff8800` (hub rule) while the chevron
-  takes any color (default: vector-monitor green `#33ff33`). The `thrust`
-  slider drives the hub's `spool` parameter
+- **Ship = verbatim hub player port** (`hub/render.ts drawHull` + `drawEngineFlame`):
+  5-point platinumbelt chevron `[[12,0],[-9,-7.5],[-6.75,-3.75],[-6.75,3.75],[-9,7.5]]`
+  stroked at width 2; engine plume is a **stroked triangle** out of the
+  tail-notch corners, apex `-6.75 - 14·flick`, flick cycling `[0.55, 0.8, 1.0]`
+  every 0.08s, width 1.5, orange `0xff8800` @ 0.95, gated `spool > 0.02`,
+  drawn under the hull (hub rule: flare color constant, hull takes any color —
+  default vector-monitor green `#33ff33`). The `thrust` slider drives the
+  hub's `spool`. RCS plumes omitted (maneuver-only; the orbit ship coasts)
 - **Occlusion:** the ship hides only when behind the planet *and* inside its
   silhouette — visible past the limb; zoom-independent by geometry
 - **Zoom** scales planet + orbit together so the whole ellipse fits the frame
@@ -62,7 +64,7 @@ cp ../../logo-master.svg ../../logo-vaporwave.svg ../../logo-goldfoil.svg ../../
 | `LCG.makeColorways()` | palette table (SVG file + atmosphere + ground) — swap/extend for your own |
 | `LCG.loadLogo(url)` / `LCG.paintPlaqueEquirect(img, cw, params)` | logo plaque → 2:1 equirect canvas |
 | `LCG.paintFrame(cv, eData, ew, eh, spin, cw, opts)` | one rotation frame painted into an existing canvas (ray-cast) |
-| `LCG.shipPoints(scale)` / `LCG.shipPose(t, P, orb)` / `LCG.hash(n)` | chevron geometry + orbital pose + hub flicker hash |
+| `LCG.hullPoints(scale)` / `LCG.shipPose(t, P, orb)` / `LCG.hash(n)` | platinumbelt hull geometry + orbital pose + hub flicker |
 
 The Phaser scene in this file is a thin consumer. To use as the SPACE_VECTOR
 loading animation: import the module, pass your own palette/ship code, drive
