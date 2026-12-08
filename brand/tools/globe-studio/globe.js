@@ -18,11 +18,13 @@ const LCG = (() => {
 
   /* ---------- colorways: each IS a master SVG + atmosphere + ground ------- */
   function makeColorways() {
+    // local copies, synced from brand/logo-*.svg (http.server can't serve
+    // above its root — see README "logo copies")
     return {
-      radialpop: { svg: resolveAsset('../../logo-master.svg'),    atmo: '#2DE1FC', ground: '#101c2e' },
-      vaporwave: { svg: resolveAsset('../../logo-vaporwave.svg'), atmo: '#F72585', ground: '#161030' },
-      goldfoil:  { svg: resolveAsset('../../logo-goldfoil.svg'),  atmo: '#FFD76E', ground: '#2a1018' },
-      gameboy:   { svg: resolveAsset('../../logo-gameboy.svg'),   atmo: '#9bbc0f', ground: '#0a140a' },
+      radialpop: { svg: resolveAsset('./logo-master.svg'),    atmo: '#2DE1FC', ground: '#101c2e' },
+      vaporwave: { svg: resolveAsset('./logo-vaporwave.svg'), atmo: '#F72585', ground: '#161030' },
+      goldfoil:  { svg: resolveAsset('./logo-goldfoil.svg'),  atmo: '#FFD76E', ground: '#2a1018' },
+      gameboy:   { svg: resolveAsset('./logo-gameboy.svg'),   atmo: '#9bbc0f', ground: '#0a140a' },
     };
   }
 
