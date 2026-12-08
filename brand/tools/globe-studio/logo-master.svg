@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="600"
+   height="600"
+   viewBox="0 0 600 600"
+   version="1.1"
+   id="svg21"
+   sodipodi:docname="logo-master.svg"
+   inkscape:version="1.4 (e7c3feb100, 2024-10-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <sodipodi:namedview
+     id="namedview21"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.63391018"
+     inkscape:cx="318.65713"
+     inkscape:cy="314.71336"
+     inkscape:window-width="1024"
+     inkscape:window-height="768"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg21" />
+  <title
+     id="title1">Left Coast Games — logo master</title>
+  <!-- Layers (Inkscape): backdrop / orbit-back / ship-back / orb / coast / clouds / ship-front / orbit-front
+       Craft notes: palette lineage decision pending (hub #00ffcc+#ff8800 vs §4 #2DE1FC+#FF6C11);
+       ship = hub chevron, stroked not filled; coast = Natural Earth medium, smooth to taste. -->
+  <defs
+     id="defs4">
+    <radialGradient
+       id="gradBack"
+       cx="0.35"
+       cy="0.3"
+       r="0.9">
+      <stop
+         offset="0"
+         stop-color="#FF6C11"
+         id="stopB1" />
+      <stop
+         offset="1"
+         stop-color="#F72585"
+         id="stopB2" />
+    </radialGradient>
+    <radialGradient
+       id="gradMid"
+       cx="0.35"
+       cy="0.3"
+       r="0.9">
+      <stop
+         offset="0"
+         stop-color="#2DE1FC"
+         id="stopM1" />
+      <stop
+         offset="1"
+         stop-color="#1B4FA0"
+         id="stopM2" />
+    </radialGradient>
+    <radialGradient
+       id="gradFront"
+       cx="0.35"
+       cy="0.3"
+       r="0.9">
+      <stop
+         offset="0"
+         stop-color="#FFD76E"
+         id="stopF1" />
+      <stop
+         offset="1"
+         stop-color="#FF6C11"
+         id="stopF2" />
+    </radialGradient>
+  </defs>
+  <rect
+     style="fill:url(#gradBack);stroke-width:0.816497"
+     id="rect23"
+     width="200"
+     height="400"
+     x="0"
+     y="-600"
+     ry="33.333332"
+     transform="rotate(90)" />
+  <metadata
+     id="metadata23">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:title>Left Coast Games — logo master</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <path
+     id="rect24"
+     style="fill:url(#gradMid);stroke-width:0.816497"
+     d="M 0 -50 C 0 -22.3 22.3 0 50 0 L 433.33398 0 L 550 0 L 566.66602 0 C 585.13268 0 600 -14.867318 600 -33.333984 L 600 -50 L 600 -150 L 600 -366.66602 C 600 -385.13268 585.13268 -400 566.66602 -400 L 433.33398 -400 C 414.86732 -400 400 -385.13268 400 -366.66602 L 400 -200 L 50 -200 C 22.3 -200 0 -177.7 0 -150 L 0 -50 z "
+     transform="rotate(90)" />
+  <path
+     id="rect25"
+     style="fill:url(#gradFront);stroke-width:0.816497"
+     d="M 200 -233.33398 C 200 -214.86732 214.86732 -200 233.33398 -200 L 366.66602 -200 C 385.13268 -200 400 -214.86732 400 -233.33398 L 400 -400 L 566.66602 -400 C 585.13268 -400 600 -414.86732 600 -433.33398 L 600 -566.66602 C 600 -585.13268 585.13268 -600 566.66602 -600 L 366.66602 -600 L 233.33398 -600 C 214.86732 -600 200 -585.13268 200 -566.66602 L 200 -433.33398 L 200 -233.33398 z "
+     transform="rotate(90)" />
+</svg>

@@ -12,6 +12,17 @@ python3 -m http.server 8080
 # → http://localhost:8080
 ```
 
+## Logo copies (keep in sync!)
+
+The four `logo-*.svg` in this dir are **copies** of the official masters in
+`brand/` — `http.server` cannot serve files above its root, so the studio
+ships its own. If you edit the masters, re-sync:
+
+```sh
+cd brand/tools/globe-studio
+cp ../../logo-master.svg ../../logo-vaporwave.svg ../../logo-goldfoil.svg ../../logo-gameboy.svg .
+```
+
 ## Workflow
 
 1. Pick a **colorway** (Radial Pop / Vaporwave / Gold Foil / Gameboy) — bakes ~2s
