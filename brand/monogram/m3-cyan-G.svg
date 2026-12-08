@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>m3 cyan-G — LCG mosaic</title>
+  
+  <g >
+    <!-- G (back): fills the square — interior + right band -->
+    <rect x="40" y="40" width="432" height="432" fill="#2DE1FC"/>
+    <!-- C (middle): top band + left band -->
+    <rect x="40" y="40" width="432" height="108" fill="#FF6C11"/>
+    <rect x="40" y="40" width="108" height="432" fill="#FF6C11"/>
+    <!-- L (front): left band over C + bottom band -->
+    <rect x="40" y="40" width="108" height="432" fill="#F72585"/>
+    <rect x="40" y="364" width="432" height="108" fill="#F72585"/>
+    <!-- G crossbar accent stripe -->
+    <rect x="256" y="296" width="216" height="28" fill="#f5f3ff"/>
+    
+  </g>
+</svg>
