@@ -30,6 +30,16 @@ function spiralPath(st, arm) {
   return d.trim();
 }
 
+function armPaths(v, si) {
+  const st = stormAt(v, si);
+  let out = '';
+  for (let a = 0; a < st.arms; a++) {
+    out += `<path d="${spiralPath(st, a)}" fill="none" stroke="#ffffff" stroke-width="${st.width}" stroke-linecap="round"/>`;
+  }
+  if (st.tail) out += `<path d="${st.tail}" fill="none" stroke="#ffffff" stroke-width="${st.width * 0.8}" stroke-linecap="round"/>`;
+  return out;
+}
+
 // the storm's own filter: bands → wind warp → clump multiply → grain feather
 // → translucent alpha cap. The arm is a DENSITY FIELD, not a paint stroke:
 // k2 stays tiny so the solid band never survives the texture multiply.
@@ -40,9 +50,12 @@ function stormFilter(v, si) {
       <feGaussianBlur in="SourceGraphic" stdDeviation="${stormAt(v, si).blur}" result="bands"/>
       <feTurbulence type="fractalNoise" baseFrequency="${stormAt(v, si).wfx} ${stormAt(v, si).wfy}" numOctaves="3" seed="${v.seed + si * 13}" result="wind"/>
       <feDisplacementMap in="bands" in2="wind" scale="${stormAt(v, si).warp}" xChannelSelector="R" yChannelSelector="G" result="warped"/>
+      <feTurbulence type="fractalNoise" baseFrequency="${v.dfx} ${v.dfy}" numOctaves="2" seed="${v.seed + 47}" result="dens"/>
+      <feColorMatrix in="dens" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  ${v.dGain} 0 0 0 ${v.dOff}" result="densA"/>
+      <feComposite in="warped" in2="densA" operator="arithmetic" k1="1" k2="0.05" result="densed"/>
       <feTurbulence type="fractalNoise" baseFrequency="${v.clumpfx} ${v.clumpfy}" numOctaves="3" seed="${v.seed + 31}" result="clump"/>
       <feColorMatrix in="clump" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  ${v.clumpGain} 0 0 0 ${v.clumpOff}" result="clumpA"/>
-      <feComposite in="warped" in2="clumpA" operator="arithmetic" k1="1" k2="0.1" result="clumped"/>
+      <feComposite in="densed" in2="clumpA" operator="arithmetic" k1="1" k2="0.1" result="clumped"/>
       <feTurbulence type="fractalNoise" baseFrequency="${v.grainfx} ${v.grainfy}" numOctaves="2" seed="${v.seed + 59}" result="grain"/>
       <feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  ${v.grainGain} 0 0 0 ${v.grainOff}" result="grainA"/>
       <feComposite in="clumped" in2="grainA" operator="arithmetic" k1="0.85" k2="0.15" result="textured"/>
@@ -79,9 +92,25 @@ const hazeFilter = (v) => (v.haze ? `
     </filter>` : '');
 
 function variantInner(v) {
-  const filterDefs = v.storms.map((_, si) => stormFilter(v, si)).join('');
-  const stormGroups = v.storms.map((_, si) =>
-    `<g filter="url(#st${v.n}_${si})">${stormPaths(v)}</g>`).join('\n  ');
+  const filterDefs = v.storms.map((st, si) => {
+    // per-storm radial density fade: dense near the storm, thinning on the tail
+    const fade = `
+    <mask id="fade${v.n}_${si}" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="url(#fadeGrad${v.n}_${si})"/>
+    </mask>
+    <radialGradient id="fadeGrad${v.n}_${si}" gradientUnits="userSpaceOnUse"
+                    cx="${st.cx}" cy="${st.cy}" r="${st.reach || 230}">
+      <stop offset="0%" stop-color="#fff"/>
+      <stop offset="${(v.fadeInner * 100).toFixed(0)}%" stop-color="#fff"/>
+      <stop offset="100%" stop-color="#999"/>
+    </radialGradient>`;
+    return stormFilter(v, si) + fade;
+  }).join('');
+  const armLayer = (st, si, extra) =>
+    `<g mask="url(#fade${v.n}_${si})"><g ${extra}>${armPaths(v, si)}</g></g>`;
+  const stormLayers = v.storms.map((st, si) => `
+  ${armLayer(st, si, `opacity="${v.haloOp}" filter="url(#halo${v.n})"`)}
+  ${armLayer(st, si, `opacity="${v.gOp}" filter="url(#st${v.n}_${si})"`)}`).join('\n');
   return `
   <defs>
     <clipPath id="disc${v.n}"><circle cx="${CX}" cy="${CY}" r="${R}"/></clipPath>
@@ -109,8 +138,7 @@ function variantInner(v) {
       <circle cx="${CX}" cy="${CY}" r="${R}" fill="${CYAN}"/>
       <path d="${land}" fill="${ORANGE}" transform="${`rotate(${BASE.rot} ${CX} ${CY})`}"/>
       ${hazeRect(v)}
-      <g opacity="${v.haloOp}" filter="url(#halo${v.n})">${stormPaths(v)}</g>
-      <g opacity="${v.gOp}">${stormGroups}</g>
+      ${stormLayers}
       <circle cx="${CX}" cy="${CY}" r="${R}" fill="url(#shine${v.n})"/>
       <circle cx="${CX}" cy="${CY}" r="${R}" fill="url(#inner${v.n})"/>
     </g>
@@ -135,7 +163,7 @@ const VARIANTS = [
   { n:4,  name:'bands-swirl',    gOp:0.60, haloOp:0.22, bands:[{y:170,w:42,op:0.15},{y:330,w:36,op:0.13}],
           storms:[{cx:170,cy:240,r0:9,b:0.18,turns:1.8,rot:0,width:36,blur:20,warp:80,arms:2,wfx:0.011,wfy:0.011}], seed:41 },
   { n:5,  name:'eye',            gOp:0.60, haloOp:0.22, storms:[{cx:170,cy:180,r0:34,b:0.24,turns:1.6,rot:0,width:32,blur:24,warp:85,arms:2,wfx:0.012,wfy:0.012}], seed:53 },
-  { n:6,  name:'long-sweep',     gOp:0.70, haloOp:0.25, storms:[{cx:150,cy:190,r0:6,b:0.10,turns:3.1,rot:0,width:42,blur:26,warp:90,arms:1,wfx:0.011,wfy:0.011}], seed:61 },
+  { n:6,  name:'long-sweep',     gOp:0.70, haloOp:0.25, storms:[{cx:150,cy:190,r0:6,b:0.10,turns:3.1,rot:0,width:42,blur:26,warp:90,arms:1,wfx:0.011,wfy:0.011,reach:300}], seed:61 },
   { n:7,  name:'twins',          gOp:0.75, haloOp:0.16, storms:[
       {cx:150,cy:150,r0:7,b:0.20,turns:1.6,rot:0,width:28,blur:18,warp:70,arms:2,wfx:0.012,wfy:0.012},
       {cx:320,cy:390,r0:6,b:0.20,turns:1.5,rot:120,width:26,blur:16,warp:60,arms:2,wfx:0.012,wfy:0.012}], seed:71 },
@@ -144,7 +172,7 @@ const VARIANTS = [
   { n:9,  name:'loose-swirl',    gOp:0.70, haloOp:0.15, storms:[{cx:165,cy:185,r0:10,b:0.12,turns:1.5,rot:0,width:38,blur:16,warp:50,arms:1,wfx:0.010,wfy:0.010}], seed:97 },
   { n:10, name:'storm-front',    tail:'M 300 430 C 380 400 450 360 540 330', gOp:0.65, haloOp:0.20,
           storms:[{cx:160,cy:170,r0:9,b:0.20,turns:1.8,rot:0,width:36,blur:20,warp:80,arms:2,wfx:0.012,wfy:0.012}], seed:103 },
-  { n:11, name:'great-spot',     gOp:0.60, haloOp:0.24, storms:[{cx:210,cy:310,r0:26,b:0.30,turns:2.2,rot:90,width:30,blur:23,warp:70,arms:1,wfx:0.011,wfy:0.011}], seed:113 },
+  { n:11, name:'great-spot',     gOp:0.60, haloOp:0.24, storms:[{cx:210,cy:310,r0:26,b:0.30,turns:2.2,rot:90,width:30,blur:23,warp:70,arms:1,wfx:0.011,wfy:0.011,reach:180}], seed:113 },
   { n:12, name:'global-swirl',   gOp:0.65, haloOp:0.28, storms:[{cx:256,cy:240,r0:6,b:0.16,turns:2.6,rot:0,width:52,blur:22,warp:80,arms:3,wfx:0.010,wfy:0.010}], seed:127 },
 ];
 // every variant inherits the v8 earthy shell + material defaults; entries override
@@ -152,6 +180,8 @@ const V = VARIANTS.map((v) => ({ ringW:13, ringBlur:9, ringOp:0.7, smudge:1.4, s
   shineOp:0.6, innerOp:0.6, blue:'#1b4fa0', op:0.85, tfx:0.014, tfy:0.014,
   clumpfx:0.018, clumpfy:0.030, clumpGain:3.0, clumpOff:-0.90,
   grainfx:0.050, grainfy:0.090, grainGain:2.6, grainOff:-1.00,
+  dfx:0.005, dfy:0.008, dGain:5.0, dOff:-1.20,
+  fadeInner:0.3, fadeOuter:0.6, reach:230,
   alphaGain:1.3, alphaOff:-0.05, haloBlur:34, haloOp:0.20, gOp:0.65, ...v }));
 
 const sheet = `<svg xmlns="http://www.w3.org/2000/svg" width="1288" height="1012" viewBox="0 0 1288 1012">
