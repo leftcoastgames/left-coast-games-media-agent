@@ -18,19 +18,21 @@ const OUT = new URL('../atmosphere/', import.meta.url).pathname;
 const BASE_ATMO = { blue:'#1b4fa0', ringW:13, ringBlur:9, ringOp:0.70, innerOp:0.60, smudge:1.4, sx:34, sy:22, shineOp:0.60 };
 
 // the sweep: wispy cloud systems
+// alpha law: gain × (R − cut) — cut = hard floor (true gaps below it),
+// gain = contrast (cores slam to full white). R = turbulence channel 1.
 const CLOUDS = [
-  { n:1,  name:'silk',          seed:7,  fx:0.004,  fy:0.060, oct:2, thr:-1.35, soft:0.7, cloudOp:0.45 },
-  { n:2,  name:'streaks',       seed:23, fx:0.006,  fy:0.050, oct:3, thr:-1.20, soft:0.6, cloudOp:0.50 },
-  { n:3,  name:'feathers',      seed:3,  fx:0.005,  fy:0.070, oct:3, thr:-1.40, soft:0.8, cloudOp:0.40 },
-  { n:4,  name:'cirrus',        seed:99, fx:0.003,  fy:0.080, oct:2, thr:-1.50, soft:0.9, cloudOp:0.50 },
-  { n:5,  name:'veils',         seed:42, fx:0.008,  fy:0.040, oct:3, thr:-1.15, soft:0.9, cloudOp:0.40 },
-  { n:6,  name:'combed',        seed:71, fx:0.007,  fy:0.055, oct:4, thr:-1.30, soft:0.6, cloudOp:0.50 },
-  { n:7,  name:'sparse',        seed:5,  fx:0.005,  fy:0.060, oct:2, thr:-1.60, soft:0.8, cloudOp:0.55 },
-  { n:8,  name:'dense-wisp',    seed:23, fx:0.006,  fy:0.045, oct:3, thr:-1.05, soft:0.7, cloudOp:0.60 },
-  { n:9,  name:'long-streaks',  seed:13, fx:0.0025, fy:0.050, oct:3, thr:-1.25, soft:0.7, cloudOp:0.50 },
-  { n:10, name:'soft-fibers',   seed:31, fx:0.010,  fy:0.065, oct:4, thr:-1.30, soft:0.8, cloudOp:0.42 },
-  { n:11, name:'horizon-bands', seed:88, fx:0.0035, fy:0.100, oct:2, thr:-1.30, soft:0.7, cloudOp:0.45 },
-  { n:12, name:'plume',         seed:61, fx:0.006,  fy:0.075, oct:4, thr:-1.35, soft:0.9, cloudOp:0.48 },
+  { n:1,  name:'silk',          seed:7,  fx:0.004,  fy:0.060, oct:2, cut:0.56, gain:6, soft:0.7, cloudOp:0.80 },
+  { n:2,  name:'streaks',       seed:23, fx:0.006,  fy:0.050, oct:3, cut:0.54, gain:5, soft:0.6, cloudOp:0.85 },
+  { n:3,  name:'feathers',      seed:3,  fx:0.005,  fy:0.070, oct:3, cut:0.58, gain:6, soft:0.8, cloudOp:0.75 },
+  { n:4,  name:'cirrus',        seed:99, fx:0.003,  fy:0.080, oct:2, cut:0.60, gain:7, soft:0.9, cloudOp:0.80 },
+  { n:5,  name:'veils',         seed:42, fx:0.008,  fy:0.040, oct:3, cut:0.50, gain:4, soft:0.9, cloudOp:0.70 },
+  { n:6,  name:'combed',        seed:71, fx:0.007,  fy:0.055, oct:4, cut:0.55, gain:6, soft:0.6, cloudOp:0.85 },
+  { n:7,  name:'sparse',        seed:5,  fx:0.005,  fy:0.060, oct:2, cut:0.62, gain:8, soft:0.8, cloudOp:0.90 },
+  { n:8,  name:'dense',         seed:23, fx:0.006,  fy:0.045, oct:3, cut:0.48, gain:4, soft:0.7, cloudOp:0.90 },
+  { n:9,  name:'long-streaks',  seed:13, fx:0.0025, fy:0.050, oct:3, cut:0.55, gain:6, soft:0.7, cloudOp:0.85 },
+  { n:10, name:'soft-fibers',   seed:31, fx:0.010,  fy:0.065, oct:4, cut:0.56, gain:5, soft:0.8, cloudOp:0.75 },
+  { n:11, name:'horizon-bands', seed:88, fx:0.0035, fy:0.100, oct:2, cut:0.57, gain:6, soft:0.7, cloudOp:0.80 },
+  { n:12, name:'plume',         seed:61, fx:0.006,  fy:0.075, oct:4, cut:0.58, gain:6, soft:0.9, cloudOp:0.80 },
 ];
 
 const land = coastPath(BASE.pts);
@@ -56,7 +58,7 @@ function planetInner(c) {
     </filter>
     <filter id="clouds${id('c')}" x="-20%" y="-20%" width="140%" height="140%">
       <feTurbulence type="fractalNoise" baseFrequency="${c.fx} ${c.fy}" numOctaves="${c.oct}" seed="${c.seed}"/>
-      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.9 0.9 0.9 0 ${c.thr}"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  ${c.gain} 0 0 0 ${(-c.gain * c.cut).toFixed(2)}"/>
       <feGaussianBlur stdDeviation="${c.soft}"/>
     </filter>
     <filter id="ring${id('c')}" x="-40%" y="-40%" width="180%" height="180%">
