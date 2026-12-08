@@ -1,0 +1,56 @@
+# Home-lab facts — discovered 2026-12-08 (source: live inspection over `ssh server`)
+
+## Identity & capacity
+- `ssh server` → `Server` @ 192.168.1.150 (from eMachine); Debian 13 (trixie)
+- Docker **29.7.2**, Compose **v5.4.0**; 12 cores, 15 GB RAM; tz America/Los_Angeles
+- `corey` uid=1000, in `docker` group; **sudo requires a password** (non-interactive
+  shells can't sudo → sudo commands get pasted by the owner in their own session)
+- Tailscale present (`tailscale0`) — unused for now; LAN + tunnel suffice
+
+## Disk layout (the squeeze)
+| Mount | Size | Free | Role |
+|---|---|---|---|
+| `/` | 16.9G | 14G | OS + `~/opt/web` app dirs |
+| `/var` | 6.8G | **3.2G** | **Docker data-root — too small for the media stack** |
+| `/srv` | 211.9G | 197G | empty → **new docker data-root target** (`/srv/docker`) |
+| `/mnt/data` | 928.7G | 781G | ext4 on LUKS; `share/` is **user-owned** → media tree |
+
+LVM `Server--vg` (nvme) has ~no free extents → can't just grow `/var`.
+New images (postiz + temporal + n8n + postgres + redis ≈ 4 GB+) would overflow `/var`
+→ **runbook step 0 moves data-root to `/srv/docker` before anything is pulled.**
+
+## Docker conventions already in force
+- Per-app compose projects: `~/opt/web/{web,mail,box}` (+ `/opt/web/mail`, `/opt/web/box`)
+- Shared external bridge network **`web`**; services use `expose`, no LAN ports
+  (exceptions: portainer 9443/8000, gitea 3000/2222)
+- `.env` per project dir; `restart: unless-stopped`; plain `container_name`s
+- Bind mounts live under the project dir or user-owned paths
+
+## Existing containers (15 — names to avoid)
+site, hist-web, rego-web, cola-web, lunp-web, pointdefense-web, phix-web, hub-web,
+roundcube, bj21-web, cloudflared, dovecot, box, portainer, gitea
+
+## Ports in use / free
+- In use: 22, 139/445 (samba), 2222 (gitea ssh), 3000 (**gitea** — old Postiz docs
+  defaulted to 3000!), 8000 + 9443 (portainer), tailscale locals
+- Free for us: **5432, 5678, 4007** (we bind all three to 127.0.0.1 only)
+
+## Cloudflare tunnel
+- Runs as the `cloudflared` **container** in project `web`, `TUNNEL_TOKEN` in
+  `~/opt/web/.env` → **remotely managed**: public hostnames are configured in the
+  Cloudflare Zero Trust dashboard, nothing tunnel-related lives on disk
+- Adding a service = dashboard action pointing at `http://<container-name>:<port>`
+  (works because everything joins the `web` network)
+
+## Verified doc facts (fetched 2026-12-08)
+- **Postiz**: canonical compose = github.com/gitroomhq/postiz-docker-compose — v2.12.0+
+  ships a **Temporal** service (+ `dynamicconfig/` dir); docs say pull the canonical
+  file, never hand-copy. Frontend port has drifted: 3000/4200 → 5000 → **4007** (verify
+  at bring-up). `STORAGE_PROVIDER=local` works (no MinIO/R2 needed single-instance);
+  TikTok pulls media by public HTTPS URL → fine, we're public via the tunnel.
+  Gotchas: JWT_SECRET must never rotate; login needs HTTPS or localhost (Secure
+  cookie) — **never test over raw LAN http**; FRONTEND/BACKEND must share one parent
+  domain (single hostname + single port keeps this safe).
+- **n8n**: stable **3.4.5**; postgres via `DB_TYPE=postgresdb` + `DB_POSTGRESDB_*`;
+  still persist `/home/node/.n8n` (encryption key lives there); `GENERIC_TIMEZONE` +
+  `TZ`; container user `node` = uid 1000 = corey → bind-mount perms just work.
