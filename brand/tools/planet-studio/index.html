@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Planet Studio — Left Coast Games</title>
+<style>
+  body { margin:0; background:#050a10; color:#c9d1d9; font:14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; display:flex; min-height:100vh; }
+  #stage { flex:0 0 auto; }
+  #stage canvas { display:block; }
+  #panel { width:340px; margin:12px 12px 12px 0; padding:12px 14px 20px; background:#10151c; border:1px solid #1c2c3c; border-radius:8px; max-height:calc(100vh - 24px); overflow-y:auto; }
+  h1 { font-size:15px; color:#00ffcc; margin:4px 0 12px; letter-spacing:1px; }
+  .grp { color:#ffd76e; font-size:11px; letter-spacing:2px; margin:16px 0 4px; text-transform:uppercase; }
+  .row { display:flex; align-items:center; gap:8px; margin:4px 0; }
+  .row label { width:126px; color:#8b949e; font-size:12px; }
+  .row input[type=range] { flex:1; accent-color:#00ffcc; }
+  .row input[type=color] { width:42px; height:26px; border:none; background:none; padding:0; }
+  .row .val { width:56px; text-align:right; color:#c9d1d9; font-size:12px; }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+  button { background:#161b22; color:#c9d1d9; border:1px solid #30363d; border-radius:6px; padding:5px 9px; font:12px ui-monospace,monospace; cursor:pointer; }
+  button:hover { border-color:#00ffcc; color:#00ffcc; }
+  button.on { border-color:#ff8800; color:#ff8800; }
+  textarea { width:100%; height:72px; background:#0d1117; color:#8b949e; border:1px solid #30363d; border-radius:4px; font:11px monospace; box-sizing:border-box; }
+  .hint { color:#5a6a7a; font-size:11px; margin:8px 0 0; }
+  select { background:#161b22; color:#c9d1d9; border:1px solid #30363d; border-radius:6px; padding:4px; font:12px monospace; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="panel">
+  <h1>PLANET STUDIO</h1>
+  <div class="hint">dial → pause → scrub → export the frame. settings json keeps it reproducible.</div>
+  <div id="tuners"></div>
+  <div class="grp">sim / scrub / export</div>
+  <div class="btns">
+    <button id="bPause">pause</button>
+    <button id="bStepB">−0.05s</button>
+    <button id="bStepF">+0.05s</button>
+  </div>
+  <div class="row"><label>scrub t</label><input type="range" id="scrub" min="0" max="120" step="0.01"><span class="val" id="tVal">0.00s</span></div>
+  <div class="row"><label>export size</label>
+    <select id="expSize">
+      <option value="512">512</option>
+      <option value="1024" selected>1024</option>
+      <option value="2048">2048</option>
+    </select>
+  </div>
+  <div class="btns">
+    <button id="bExport">export PNG</button>
+    <button id="bCopy">copy json</button>
+    <button id="bLoad">load json</button>
+    <button id="bReset">reset</button>
+  </div>
+  <textarea id="jsonBox" placeholder="settings json lands here — copy saves it, load parses it"></textarea>
+</div>
+<script src="phaser4.min.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>
