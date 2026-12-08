@@ -13,34 +13,59 @@ current step's service: `docker compose up -d <service>`.
 
 ---
 
-## Step 0 — prereq (sudo pieces pasted by the owner, rest as corey)
+## Step 0 — prereq: move BOTH data roots (sudo pasted by the owner; rest as corey)
 
-**Why:** Docker data-root is `/var/lib/docker` and `/var` has only 3.2G free;
-the new stack needs ~4G+ of images. `/srv` has 197G free on the same encrypted
-NVMe VG. LVM has no free extents, so growing `/var` is not an option.
+**Why:** Docker 29 here uses the **containerd snapshotter against the system
+containerd** (`docker info` → `driver-type: io.containerd.snapshotter.v1`;
+dockerd connects to `/run/containerd/containerd.sock`, shims run in namespace
+`moby`). Image + snapshot content therefore lives in **`/var/lib/containerd`**,
+NOT under `/var/lib/docker` — moving Docker's data-root alone would leave the
+squeeze in place. `/var` has 3.2G free; the new stack needs ~4G+ of images.
+`/srv` has 197G free, ext4 `rw,relatime` (no noexec). LVM has no free extents,
+so growing `/var` is not an option.
 
-Owner pastes into their ssh session (brief full-stack downtime, ~1 min):
+Pre-verified 2026-12-08: `/etc/docker/daemon.json` absent ·
+`/etc/containerd/config.toml` is the stock file with `root` commented out ·
+`rsync` installed · live-restore OFF → expect a **1–2 min full-stack blip**
+(all 15 containers, mail, tunnel, Portainer UI). Pick a quiet moment.
+
+Owner pastes into their ssh session:
 ```bash
-cat /etc/docker/daemon.json 2>/dev/null   # if this exists, MERGE the key below instead
-sudo systemctl stop docker docker.socket containerd
-sudo mkdir -p /srv/docker
-sudo rsync -aP /var/lib/docker/ /srv/docker/     # trailing slashes matter
-sudo mv /var/lib/docker /var/lib/docker.old
-sudo mkdir -p /etc/docker
+sudo systemctl stop docker.socket docker containerd
+sudo mkdir -p /srv/docker /srv/containerd
+sudo rsync -a /var/lib/docker/     /srv/docker/      # trailing slashes matter
+sudo rsync -a /var/lib/containerd/ /srv/containerd/
 printf '{ "data-root": "/srv/docker" }\n' | sudo tee /etc/docker/daemon.json
+sudo sed -i 's|^#root = .*|root = "/srv/containerd"|' /etc/containerd/config.toml
 sudo systemctl start containerd docker docker.socket
 ```
-Verify (corey): `docker info | grep 'Docker Root Dir'` → `/srv/docker`;
-`docker ps -a` → all 15 containers up; sites + webmail still answer.
-Delete `/var/lib/docker.old` only after a day of confidence.
 
-As corey (no sudo — path is user-owned):
+**Rollback** (only if Gate 0 fails): delete `/etc/docker/daemon.json`, restore
+the commented root line in `/etc/containerd/config.toml`
+(`sudo sed -i 's|^root = .*|#root = "/var/lib/containerd"|'`), restart the
+three units. Old `/var/lib/{docker,containerd}` stay untouched through Gate 0 —
+rename to `*.old` only after Gate 0 passes; delete after a day of confidence.
+
+**Gate 0** (as corey, read-only):
+- `docker info --format '{{.DockerRootDir}}'` → `/srv/docker`
+- `docker ps --format '{{.Names}}' | wc -l` → 15 · `docker images | wc -l` → 13
+  (image count proves the containerd content moved)
+- `docker volume inspect portainer_data --format '{{.Mountpoint}}'` → under
+  `/srv/docker/…` (named volumes re-resolve at the new root — Portainer state OK)
+- tunnel answers: `curl -sI https://dunaway.io`, `git.dunaway.io`,
+  `mail.dunaway.io` (full ingress map recorded in server-notes / cloudflared logs)
+- **owner eyeball:** log into Portainer (admin.dunaway.io) → environment still
+  lists the same 15 containers
+- `df -h /var` usage dropped ~2.5G · `docker run --rm hello-world` pulls to /srv
+
+**Step 0b — media tree (corey, no sudo):**
 ```bash
 mkdir -p <media-mount>/{captures,media/devlogs,media/shorts,derivatives,services/{postgres,redis,n8n,postiz-uploads,postiz-config}}
 ```
 
-**Gate 0:** new data-root active · all containers back · `df -h /var /srv` sane ·
-media tree exists.
+**Edge case (future note):** if `/mnt/data` ever looks empty/wrong after a boot
+(failed unlock), DON'T `docker compose up` anything binding into it — a missing
+mount would let postgres init a fresh cluster. `findmnt /mnt/data` first.
 
 ---
 
