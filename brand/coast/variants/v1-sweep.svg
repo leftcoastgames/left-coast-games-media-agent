@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>v1 sweep</title>
+  <g clip-path="url(#clip)">
+    <circle cx="256" cy="256" r="210" fill="#00ffcc"/>
+    <path d="M 205.5 40.0 C 196.8 57.9 156.5 111.7 153.0 147.5 C 149.5 183.3 185.2 219.2 184.5 255.0 C 183.8 290.8 147.1 326.7 148.8 362.5 C 150.6 398.3 187.3 452.1 195.0 470.0 L 700 470.0 L 700 40.0 Z" fill="#ff8800" transform="rotate(-8 256 256)"/>
+  </g>
+  <defs><clipPath id="clip"><circle cx="256" cy="256" r="210"/></clipPath></defs>
+</svg>
