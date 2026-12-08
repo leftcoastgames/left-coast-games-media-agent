@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <title>v27 sunset-stars — LCG monogram</title>
+  <defs></defs>
+  <rect width="600" height="600" fill="#050a10"/><circle cx="234" cy="73" r="1.4" fill="#f5f3ff" opacity="0.46"/><circle cx="411" cy="166" r="1.9" fill="#f5f3ff" opacity="0.50"/><circle cx="257" cy="136" r="1.5" fill="#f5f3ff" opacity="0.81"/><circle cx="384" cy="402" r="1.8" fill="#f5f3ff" opacity="0.52"/><circle cx="185" cy="536" r="1.3" fill="#f5f3ff" opacity="0.61"/><circle cx="245" cy="574" r="1.3" fill="#f5f3ff" opacity="0.54"/><circle cx="596" cy="51" r="1.2" fill="#f5f3ff" opacity="0.77"/><circle cx="108" cy="48" r="2.0" fill="#f5f3ff" opacity="0.43"/><circle cx="333" cy="136" r="1.4" fill="#f5f3ff" opacity="0.81"/><circle cx="544" cy="533" r="1.5" fill="#f5f3ff" opacity="0.53"/><circle cx="104" cy="175" r="0.7" fill="#f5f3ff" opacity="0.51"/><circle cx="228" cy="33" r="1.5" fill="#f5f3ff" opacity="0.84"/><circle cx="54" cy="259" r="1.2" fill="#f5f3ff" opacity="0.45"/><circle cx="161" cy="438" r="1.3" fill="#f5f3ff" opacity="0.84"/><circle cx="321" cy="513" r="1.7" fill="#f5f3ff" opacity="0.35"/><circle cx="472" cy="139" r="1.6" fill="#f5f3ff" opacity="0.37"/><circle cx="368" cy="36" r="0.7" fill="#f5f3ff" opacity="0.36"/><circle cx="524" cy="363" r="1.3" fill="#f5f3ff" opacity="0.36"/><circle cx="360" cy="237" r="1.8" fill="#f5f3ff" opacity="0.44"/><circle cx="29" cy="385" r="0.7" fill="#f5f3ff" opacity="0.79"/><circle cx="68" cy="569" r="1.6" fill="#f5f3ff" opacity="0.45"/><circle cx="450" cy="211" r="1.6" fill="#f5f3ff" opacity="0.62"/><circle cx="211" cy="421" r="0.6" fill="#f5f3ff" opacity="0.41"/><circle cx="166" cy="89" r="0.7" fill="#f5f3ff" opacity="0.78"/><circle cx="148" cy="19" r="1.7" fill="#f5f3ff" opacity="0.69"/><circle cx="413" cy="177" r="0.8" fill="#f5f3ff" opacity="0.64"/><circle cx="200" cy="9" r="1.6" fill="#f5f3ff" opacity="0.37"/><circle cx="232" cy="285" r="1.6" fill="#f5f3ff" opacity="0.51"/><circle cx="109" cy="407" r="1.6" fill="#f5f3ff" opacity="0.55"/><circle cx="3" cy="502" r="1.8" fill="#f5f3ff" opacity="0.48"/><circle cx="242" cy="278" r="0.9" fill="#f5f3ff" opacity="0.69"/><circle cx="465" cy="122" r="1.9" fill="#f5f3ff" opacity="0.53"/><circle cx="90" cy="525" r="2.0" fill="#f5f3ff" opacity="0.56"/><circle cx="62" cy="38" r="0.9" fill="#f5f3ff" opacity="0.64"/><circle cx="446" cy="171" r="1.8" fill="#f5f3ff" opacity="0.70"/><circle cx="51" cy="501" r="1.9" fill="#f5f3ff" opacity="0.70"/><circle cx="143" cy="579" r="2.0" fill="#f5f3ff" opacity="0.56"/><circle cx="102" cy="593" r="1.3" fill="#f5f3ff" opacity="0.82"/><circle cx="26" cy="245" r="0.7" fill="#f5f3ff" opacity="0.61"/><circle cx="349" cy="340" r="0.8" fill="#f5f3ff" opacity="0.37"/><circle cx="405" cy="278" r="1.6" fill="#f5f3ff" opacity="0.40"/><circle cx="290" cy="467" r="1.6" fill="#f5f3ff" opacity="0.45"/><circle cx="411" cy="29" r="1.5" fill="#f5f3ff" opacity="0.79"/><circle cx="345" cy="470" r="2.0" fill="#f5f3ff" opacity="0.83"/><circle cx="490" cy="127" r="1.0" fill="#f5f3ff" opacity="0.55"/><circle cx="248" cy="409" r="0.7" fill="#f5f3ff" opacity="0.80"/>
+  
+  <g>
+  <rect
+     style="fill:#FF6C11;stroke-width:0.816497"
+     id="rect23"
+     width="200"
+     height="400"
+     x="0"
+     y="-600"
+     ry="33.333332"
+     transform="rotate(90)" />
+  <path
+     id="rect24"
+     style="fill:#F72585;stroke-width:0.816497"
+     d="M 0 -50 C 0 -22.3 22.3 0 50 0 L 433.33398 0 L 550 0 L 566.66602 0 C 585.13268 0 600 -14.867318 600 -33.333984 L 600 -50 L 600 -150 L 600 -366.66602 C 600 -385.13268 585.13268 -400 566.66602 -400 L 433.33398 -400 C 414.86732 -400 400 -385.13268 400 -366.66602 L 400 -200 L 50 -200 C 22.3 -200 0 -177.7 0 -150 L 0 -50 z "
+     transform="rotate(90)" />
+  <path
+     id="rect25"
+     style="fill:#FFD76E;stroke-width:0.816497"
+     d="M 200 -233.33398 C 200 -214.86732 214.86732 -200 233.33398 -200 L 366.66602 -200 C 385.13268 -200 400 -214.86732 400 -233.33398 L 400 -400 L 566.66602 -400 C 585.13268 -400 600 -414.86732 600 -433.33398 L 600 -566.66602 C 600 -585.13268 585.13268 -600 566.66602 -600 L 366.66602 -600 L 233.33398 -600 C 214.86732 -600 200 -585.13268 200 -566.66602 L 200 -433.33398 L 200 -233.33398 z "
+     transform="rotate(90)" />
+  </g>
+  
+</svg>
