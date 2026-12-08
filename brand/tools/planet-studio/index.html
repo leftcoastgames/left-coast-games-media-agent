@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <title>Planet Studio — Left Coast Games</title>
 <style>
-  body { margin:0; background:#050a10; color:#c9d1d9; font:14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; display:flex; min-height:100vh; }
-  #stage { flex:0 0 auto; }
-  #stage canvas { display:block; }
-  #panel { width:340px; margin:12px 12px 12px 0; padding:12px 14px 20px; background:#10151c; border:1px solid #1c2c3c; border-radius:8px; max-height:calc(100vh - 24px); overflow-y:auto; }
+  body { margin:0; background:#050a10; color:#c9d1d9; font:14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  #stage { margin-right: 360px; }
+  #stage canvas { display:block; max-width: calc(100vw - 380px); max-height: calc(100vh - 24px); width: auto; height: auto; }
+  #panel { position: fixed; top:12px; right:12px; width:340px; padding:12px 14px 20px; background:#10151c; border:1px solid #1c2c3c; border-radius:8px; max-height:calc(100vh - 24px); overflow-y:auto; }
   h1 { font-size:15px; color:#00ffcc; margin:4px 0 12px; letter-spacing:1px; }
   .grp { color:#ffd76e; font-size:11px; letter-spacing:2px; margin:16px 0 4px; text-transform:uppercase; }
   .row { display:flex; align-items:center; gap:8px; margin:4px 0; }
