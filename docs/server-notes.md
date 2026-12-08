@@ -96,6 +96,21 @@ After any daemon restart, verify the fast three: dunaway.io, git, mail.
   multi-part files at `/mnt/data/share/lcg/services/redis/appendonlydir/`.
   Deliberate: no maxmemory limit (unbounded is right for a single-user queue;
   eviction could silently drop scheduled-post jobs).
+- n8n (step 3): 3.4.5 pinned, Postgres-backed (DB `n8n`), editor at
+  `https://n8n.dunaway.io` behind Cloudflare Access (`Me Only`); webhook paths
+  `/webhook/*` + `/webhook-test/*` carry a **Bypass** Access policy so external
+  services reach workflows without a login. Lesson: an Access policy with
+  action `Allow` + `Everyone` still authenticates first — only the `Bypass`
+  action exempts unauthenticated traffic.
+- **CRITICAL: n8n's encryption key lives at
+  `/mnt/data/share/lcg/services/n8n/config`.** Losing it makes every stored
+  credential unrecoverable → must be in the step-5 backup set (with a pg_dump
+  of the `n8n` database). The `ssh -L 5678` localhost path remains as
+  emergency editor access that skips Cloudflare entirely.
+- Retention (strategy §12): Postiz `/uploads` copies and `derivatives/` are
+  transient/regenerable — prune after publish; masters and curated captures
+  are the permanent set. Step 5 backup set = masters + curated captures +
+  pg_dumps + the n8n config file; `/uploads` and `derivatives/` excluded.
 - Secrets live in `~/opt/web/media/.env` (mode 600): postgres password (hex,
   URL-safe for Postiz's DATABASE_URL), Postiz JWT_SECRET + ENCRYPTION_KEY —
   all generated on-box. **Record them in the Vaultwarden LCG collection once

@@ -55,7 +55,7 @@ Uptime Kuma, Listmonk, Vaultwarden.
 - [x] Step 0 (2026-12-08): docker data-root → `/srv/docker` + containerd root → `/srv/containerd`; media tree on `/mnt/data/share/lcg`; all 15 containers verified; tunnel answering — **rollback dirs `/var/lib/{docker,containerd}` kept until 2026-12-09, then delete**
 - [x] Step 1 (2026-12-08): postgres 18-alpine healthy; DBs `postiz`/`n8n`/`temporal`/`temporal_visibility` created by init script; restart-persistence proven
 - [x] Step 2 (2026-12-08): redis 7-alpine healthy; AOF on (appendonlydir on /mnt/data); SET/GET survived restart
-- [ ] Step 3: n8n
+- [x] Step 3 (2026-12-08): n8n 3.4.5 postgres-backed; owner account + test workflow live; credentials survived restart; editor behind Cloudflare Access (`Me Only`) with webhook-path **Bypass** carve-out; `N8N_PROTOCOL=https`
 - [ ] Step 4: postiz
 - [ ] Step 5: backups (restic) wired
 
