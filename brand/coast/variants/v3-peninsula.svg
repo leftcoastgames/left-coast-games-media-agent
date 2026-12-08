@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <title>v3 peninsula</title>
-  <g clip-path="url(#clip)">
-    <circle cx="256" cy="256" r="210" fill="#00ffcc"/>
-    <path d="M 360.0 40.0 C 352.5 52.9 325.0 95.9 315.0 117.4 C 305.0 138.9 293.8 151.8 300.0 169.0 C 306.3 186.2 340.0 206.3 352.5 220.6 C 365.0 234.9 378.8 238.5 375.0 255.0 C 371.3 271.5 341.3 301.6 330.0 319.5 C 318.8 337.4 302.5 337.4 307.5 362.5 C 312.5 387.6 351.3 452.1 360.0 470.0 L 700 470.0 L 700 40.0 Z" fill="#ff8800" transform="rotate(-12 256 256)"/>
-  </g>
-  <defs><clipPath id="clip"><circle cx="256" cy="256" r="210"/></clipPath></defs>
-</svg>

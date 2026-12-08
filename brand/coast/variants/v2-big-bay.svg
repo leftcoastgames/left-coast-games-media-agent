@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <title>v2 big-bay</title>
-  <g clip-path="url(#clip)">
-    <circle cx="256" cy="256" r="210" fill="#00ffcc"/>
-    <path d="M 337.5 40.0 C 341.3 54.3 350.0 100.9 360.0 126.0 C 370.0 151.1 397.5 169.0 397.5 190.5 C 397.5 212.0 372.5 237.1 360.0 255.0 C 347.5 272.9 323.8 276.5 322.5 298.0 C 321.3 319.5 350.0 355.3 352.5 384.0 C 355.0 412.7 340.0 455.7 337.5 470.0 L 700 470.0 L 700 40.0 Z" fill="#ff8800" transform="rotate(6 256 256)"/>
-  </g>
-  <defs><clipPath id="clip"><circle cx="256" cy="256" r="210"/></clipPath></defs>
-</svg>
