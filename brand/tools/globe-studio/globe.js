@@ -2,11 +2,11 @@
  *
  * The logo maps as ONE plaque: the actual master SVG rasterized onto the
  * sphere's face (ground fill + logo square), rotating through view. The ship
- * is a verbatim port of hub/render.ts drawShip (single-line engine flare,
- * 30Hz stepped flicker, orange 0xff8800 regardless of ship color).
+ * is a verbatim port of the hub player: drawHull (5-point platinumbelt
+ * chevron) + drawEngineFlame (stroked triangle, 3-size flicker @ 12.5Hz).
  *
  * SPACE_VECTOR contract: makeColorways / loadLogo / paintPlaqueEquirect /
- * paintFrame / shipPoints / shipPose / hash are scene-agnostic.
+ * paintFrame / hullPoints / shipPose / hash are scene-agnostic.
  */
 'use strict';
 const LCG = (() => {
@@ -144,14 +144,13 @@ const LCG = (() => {
     }
   }
 
-  /* ---------- ship: exact port of hub/render.ts ---------------------------
-   * pts + stroked closed path (width 2·scale, alpha 1) + the engine flare:
-   * ONE line from the rear point along -heading, len = 10 + spool·16·flick,
-   * flick = 0.7 + 0.3·hash(floor(t·30)) (30Hz stepped), 0xff8800 @ 0.8,
-   * gated on spool > 0.15. No triangles, no smooth flicker — hub-faithful.
+  /* ---------- ship: platinumbelt hull, verbatim (render.ts SHIP_PTS) -------
+   * 5-point chevron: nose 12, wings ±7.5 at -9, tail-notch corners ±3.75
+   * at -6.75. The hub player renders drawHull over drawEngineFlame.
    */
-  function shipPoints(scale) {
-    return [[14, 0], [-11, -8], [-7, 0], [-11, 8]].map(([x, y]) => [x * scale, y * scale]);
+  function hullPoints(scale) {
+    return [[12, 0], [-9, -7.5], [-6.75, -3.75], [-6.75, 3.75], [-9, 7.5]]
+      .map(([x, y]) => [x * scale, y * scale]);
   }
 
   function shipPose(t, P, orb) {
@@ -167,7 +166,7 @@ const LCG = (() => {
   }
 
   return { makeColorways, loadLogo, paintPlaqueEquirect, paintFrame,
-           shipPoints, shipPose, hash, hexToRgb, hexWithAlpha };
+           hullPoints, shipPose, hash, hexToRgb, hexWithAlpha };
 })();
 /* =====================================================================
  * Phaser scene — thin consumer. Deterministic: pure function of (params, T).
@@ -182,7 +181,7 @@ const PARAMS = {
   shipOn: true,
   zoom: 0.6,           // scales planet + orbit together (whole orbit visible)
   orbx: 560, orby: 210, otilt: -32,
-  sscale: 1.6, scolor: '#33ff33', flare: 1,   // flare = hub 'spool' (thrust)
+  sscale: 1.9, scolor: '#33ff33', flare: 1,   // flare = hub 'spool' (thrust)
   stars: true, speed: 1,
 };
 const VIEW = 1024;
@@ -216,31 +215,34 @@ function makeStars(scene) {
   return scene.add.image(VIEW / 2, VIEW / 2, 'stars').setDepth(0);
 }
 
-/* verbatim hub drawShip on Phaser Graphics (per-frame, like the hub) */
-function drawShipG(g, x, y, angle, scale, color, spool, t) {
-  const pts = LCG.shipPoints(scale);
+/* verbatim hub drawHull + drawEngineFlame on Phaser Graphics (per-frame) */
+function drawHullG(g, x, y, angle, scale, color) {
   const c = Math.cos(angle), s = Math.sin(angle);
-  const path = pts.map(([px, py]) => [x + px * c - py * s, y + px * s + py * c]);
+  const pts = LCG.hullPoints(scale);
   g.lineStyle(2 * scale, parseInt(color.slice(1), 16), 1);
-  g.beginPath();
-  g.moveTo(path[0][0], path[0][1]);
-  for (let i = 1; i < path.length; i++) g.lineTo(path[i][0], path[i][1]);
-  g.closePath();
-  g.strokePath();
-  if (spool > 0.15) {
-    const flick = 0.7 + 0.3 * LCG.hash(Math.floor(t * 30));
-    const len = (10 + spool * 16 * flick) * scale;
-    g.lineStyle(2 * scale, 0xff8800, 0.8);
-    g.beginPath();
-    g.moveTo(x - 11 * scale * c, y - 11 * scale * s);
-    g.lineTo(x - (11 * scale + len) * c, y - (11 * scale + len) * s);
-    g.strokePath();
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length];
+    g.lineBetween(
+      x + a[0] * c - a[1] * s, y + a[0] * s + a[1] * c,
+      x + b[0] * c - b[1] * s, y + b[0] * s + b[1] * c);
   }
 }
-/* canvas-2D twin for exports — identical math */
-function drawShipC(ctx, x, y, angle, scale, color, spool, t) {
-  const pts = LCG.shipPoints(scale);
+function drawEngineFlameG(g, x, y, angle, scale, spool, t) {
+  if (spool <= 0.02) return;
   const c = Math.cos(angle), s = Math.sin(angle);
+  const tw = (px, py) => [x + px * scale * c - py * scale * s, y + px * scale * s + py * scale * c];
+  const flick = [0.55, 0.8, 1.0][Math.floor(t / 0.08) % 3];   // 3 sizes, 12.5Hz
+  const apex = tw(-6.75 - 14 * flick, 0);
+  const a = tw(-6.75, -3.75);
+  const b = tw(-6.75, 3.75);
+  g.lineStyle(1.5 * scale, 0xff8800, 0.95);
+  g.lineBetween(a[0], a[1], apex[0], apex[1]);
+  g.lineBetween(apex[0], apex[1], b[0], b[1]);
+}
+/* canvas-2D twins for exports — identical math */
+function drawHullC(ctx, x, y, angle, scale, color) {
+  const c = Math.cos(angle), s = Math.sin(angle);
+  const pts = LCG.hullPoints(scale);
   ctx.strokeStyle = color;
   ctx.lineWidth = 2 * scale;
   ctx.beginPath();
@@ -249,17 +251,24 @@ function drawShipC(ctx, x, y, angle, scale, color, spool, t) {
     ctx.lineTo(x + pts[i][0] * c - pts[i][1] * s, y + pts[i][0] * s + pts[i][1] * c);
   ctx.closePath();
   ctx.stroke();
-  if (spool > 0.15) {
-    const flick = 0.7 + 0.3 * LCG.hash(Math.floor(t * 30));
-    const len = (10 + spool * 16 * flick) * scale;
-    ctx.strokeStyle = '#ff8800';
-    ctx.globalAlpha = 0.8;
-    ctx.beginPath();
-    ctx.moveTo(x - 11 * scale * c, y - 11 * scale * s);
-    ctx.lineTo(x - (11 * scale + len) * c, y - (11 * scale + len) * s);
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-  }
+}
+function drawEngineFlameC(ctx, x, y, angle, scale, spool, t) {
+  if (spool <= 0.02) return;
+  const c = Math.cos(angle), s = Math.sin(angle);
+  const tw = (px, py) => [x + px * scale * c - py * scale * s, y + px * scale * s + py * scale * c];
+  const flick = [0.55, 0.8, 1.0][Math.floor(t / 0.08) % 3];
+  const apex = tw(-6.75 - 14 * flick, 0);
+  const a = tw(-6.75, -3.75);
+  const b = tw(-6.75, 3.75);
+  ctx.strokeStyle = '#ff8800';
+  ctx.globalAlpha = 0.95;
+  ctx.lineWidth = 1.5 * scale;
+  ctx.beginPath();
+  ctx.moveTo(a[0], a[1]);
+  ctx.lineTo(apex[0], apex[1]);
+  ctx.lineTo(b[0], b[1]);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
 }
 /* ---------- scene ---------- */
 function sceneCreate() {
@@ -326,7 +335,8 @@ function sceneUpdate(time, delta) {
   const g = behind ? S.shipBackG : S.shipFrontG;
   S.shipFrontG.clear(); S.shipBackG.clear();
   if (PARAMS.shipOn && !occluded) {
-    drawShipG(g, sx, sy, pose.rot, PARAMS.sscale, PARAMS.scolor, PARAMS.flare, tLoc);
+    drawEngineFlameG(g, sx, sy, pose.rot, PARAMS.sscale, PARAMS.flare, tLoc);  // under
+    drawHullG(g, sx, sy, pose.rot, PARAMS.sscale, PARAMS.scolor);              // over
   }
 
   const bar = document.getElementById('tbar');
@@ -356,8 +366,10 @@ function exportPNG() {
     const behind = pose.depth < 0;
     const occluded = behind && (pose.x * pose.x + pose.y * pose.y) < (PLANET_R * 0.98) ** 2;
     if (!occluded) {
-      drawShipC(ctx, size / 2 + pose.x * k, size / 2 + pose.y * k, pose.rot,
-        PARAMS.sscale * (size / VIEW), PARAMS.scolor, PARAMS.flare, tLoc);
+      drawEngineFlameC(ctx, size / 2 + pose.x * k, size / 2 + pose.y * k, pose.rot,
+        PARAMS.sscale * (size / VIEW), PARAMS.flare, tLoc);
+      drawHullC(ctx, size / 2 + pose.x * k, size / 2 + pose.y * k, pose.rot,
+        PARAMS.sscale * (size / VIEW), PARAMS.scolor);
     }
   }
   const a = document.createElement('a');
