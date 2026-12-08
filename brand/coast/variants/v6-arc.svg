@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <title>v6 arc</title>
-  <g clip-path="url(#clip)">
-    <circle cx="256" cy="256" r="210" fill="#00ffcc"/>
-    <path d="M 330.0 40.0 C 326.3 61.5 312.0 133.2 307.5 169.0 C 303.0 204.8 299.8 224.9 303.0 255.0 C 306.3 285.1 317.5 313.8 327.0 349.6 C 336.5 385.4 354.5 449.9 360.0 470.0 L 700 470.0 L 700 40.0 Z" fill="#ff8800" transform="rotate(-20 256 256)"/>
-  </g>
-  <defs><clipPath id="clip"><circle cx="256" cy="256" r="210"/></clipPath></defs>
-</svg>
