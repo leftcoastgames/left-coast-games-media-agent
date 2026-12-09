@@ -17,18 +17,21 @@ Pipeline per colorway: inkscape rasterizes the logo SVG → pure-Node PNG decode
 (zlib, no deps) → equirect buffer → `LCG.paintFrame` (identical math to the
 browser, glow in-buffer) → pure-Node PNG encode → ffmpeg assembles:
 
-- `brand/animations/globe-<palette>-<variant>.webm` — 1024², VP9 **with alpha**
-- `brand/animations/globe-<palette>-<variant>-512.webp` — 512² animated WebP
-  with alpha (README/site embeds)
+- `brand/animations/globe-<palette>-<variant>.webm` — 1024², VP9 **with alpha**,
+  **full fade** (soft glow halo) — for `<video>` embedding; VP9 alpha composites correctly
+- `brand/animations/globe-<palette>-<variant>-512.webp` — 512² animated WebP,
+  **circle cutout** (hard-edged disc) — for `<img>` embedding: animated-webp
+  delta rects erase the constant glow ring in browsers, so the img flavor is
+  cut to the disc edge (see the ⚠️ alpha notes below)
 - `brand/animations/globe-<palette>-<variant>-white|black.{webm,-512.webp}` —
-  **opaque flavors**: the glow fades into white / black instead of transparency,
-  for players and platforms that ignore alpha (the transparent webm/webp files
-  are correct — verify them in a browser via `preview.html`)
+  **opaque flavors** with full fade: the glow fades into white / black instead
+  of transparency, for players and platforms that ignore alpha (the transparent
+  webm/webp files are correct — verify them in a browser via `preview.html`)
 - `brand/animations/preview.html` — self-contained gallery: every loop ×
   background toggle (checker/dark/white), plus webm `<video>` rows; works from
   `file://` or any http.server
 - `brand/exports/globe/globe-<palette>-<variant>-{512,1024}.png` — hero stills
-  at the recipe's locked T
+  at the recipe's locked T (full fade)
 
 **16 colorways** = 4 palettes × 4 treatments (`flat`, `outline`, `fillstroke`,
 `fullcrt`). Plaques are the **transparent lcg4 SVGs** (ink-mask cut gaps — the
@@ -38,12 +41,15 @@ then `LCG.applyCrtPost` applies the tube-face effect (chromatic split,
 phosphor bloom, scanlines, vignette) and cuts the disc back out of
 transparency — frames are reused from the same palette's flat render.
 
-⚠️ **webp alpha trap:** ffmpeg's `libwebp_anim` at `-q:v < 100` quantizes the
-**alpha channel** into macroblocks — the smooth glow ramp renders as a
-rotating broken square in browsers. Alpha-carrying webps must be encoded at
-`-q:v 100` (the opaque white/black flavors are safe at 75 — their alpha is
-uniformly 255). If faint blocks ever appear, escalate the transparent webps
-to `-lossless 1` (≈2 MB/file).
+⚠️ **webp alpha notes:** ffmpeg's `libwebp_anim` at `-q:v < 100` quantizes the
+**alpha channel** into macroblocks — alpha-carrying webps must be encoded at
+`-q:v 100` (`-lossless 1` is the bulletproof escalation). And even with clean
+alpha, **animated-webp delta frames erase the constant glow ring** when a
+browser composites the per-frame update rects — that's why the transparent
+webp is a **circle cutout** (hard-edged disc, nothing outside for the rects
+to erase) while the transparent **webm keeps the full fade** (VP9 alpha has
+no delta problem). Rule of thumb: **webp = `<img>`, webm = `<video>`**; the
+white/black flavors are for anything else.
 
 The loop is seamless by construction (tidal lock; frame 60 ≡ frame 0), 3.00s
 at 20 fps. Tune via flags: `--size 2048 --frames 120 --apng-size 512`,
