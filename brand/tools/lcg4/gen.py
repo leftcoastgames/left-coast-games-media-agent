@@ -62,12 +62,18 @@ def glow(pal):
             out.append(f'<path d="{PATHS[ch]}" fill="none" stroke="{pal[ch]}" stroke-width="{w}" opacity="{a}" stroke-linejoin="round"/>')
     return out
 
-def scanlines(uid):
-    out = [f'<g clip-path="url(#{uid}tile)">']
+def scanline_rects():
+    """Raw scanline rects (tile-space) — wrapper chooses clip vs ink-mask."""
+    out = []
     y = 0.0
     while y < TILE:
         out.append(f'<rect x="0" y="{y:.1f}" width="{TILE:.0f}" height="1.9" fill="#000000" opacity="0.20"/>')
         y += 4.0
+    return out
+
+def scanlines(uid):
+    out = [f'<g clip-path="url(#{uid}tile)">']
+    out += scanline_rects()
     out.append('</g>')
     return out
 
@@ -121,6 +127,83 @@ def tile_svg(pal, uid, code):
     parts.append(f'<rect width="{TILE:.0f}" height="{TILE:.0f}" rx="{RX}" fill="{pal["bg"]}"/>')
     parts.append(f'<g transform="{GRP}">' + ''.join(marks) + '</g>')
     parts += overlays
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">\n'
+            + '\n'.join(parts) + '\n</svg>\n')
+
+# ---------------- transparent tiles (ink-mask construction) ----------------
+# One ink mask built by the same paint order (white fills, black keyline
+# strokes) gives: colored fills under mask = true cut gaps (G-hook hole
+# preserved); scanlines/vignette clipped to ink only; ghosts+glow masked by
+# the inverse so the phosphor bloom feathers into transparency outside the
+# ink + keyline moat, matching the button version's intensity natively.
+
+def _ink_mask_defs(uid):
+    # paint order: white fill(letter) → black stroke of the NEXT letter's
+    # keyline (that stroke is what cuts the gap into what's behind it)
+    m = f'<mask id="{uid}ink" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
+    m += f'<rect width="{TILE:.0f}" height="{TILE:.0f}" fill="#000000"/>'
+    for i, ch in enumerate(ORDER):
+        m += f'<path d="{PATHS[ch]}" fill="#ffffff"/>'
+        if i < len(ORDER) - 1:
+            nxt = ORDER[i + 1]
+            m += f'<path d="{PATHS[nxt]}" fill="none" stroke="#000000" stroke-width="{SW:.0f}" stroke-linejoin="round"/>'
+    return m + '</mask>'
+
+def _ink_inverse_defs(uid):
+    m = f'<mask id="{uid}inv" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
+    m += f'<rect width="{TILE:.0f}" height="{TILE:.0f}" fill="#ffffff"/>'
+    for i, ch in enumerate(ORDER):
+        m += f'<path d="{PATHS[ch]}" fill="#000000"/>'
+        if i < len(ORDER) - 1:
+            nxt = ORDER[i + 1]
+            m += f'<path d="{PATHS[nxt]}" fill="none" stroke="#000000" stroke-width="{SW:.0f}" stroke-linejoin="round"/>'
+    return m + '</mask>'
+
+def transparent_mark(pal, uid, code):
+    """defs + body for the transparent version of a variant."""
+    defs, body = [], []
+    flat_fills = ''.join(f'<path d="{PATHS[ch]}" fill="{pal[ch]}"/>' for ch in ORDER)
+    if code == 'fillstroke':
+        # paper strokes self-occlude; interior hook gap transparent by paint order
+        for ch in ORDER:
+            body.append(f'<path d="{PATHS[ch]}" fill="none" stroke="{pal["title"]}" stroke-width="10" stroke-linejoin="round"/>')
+            body.append(f'<path d="{PATHS[ch]}" fill="{pal[ch]}"/>')
+        return defs, body
+    if code == 'outline':
+        # replicate the button's paint order exactly: white stroke(G) → black
+        # fill(G) (hides G's stroke inner half) → black stroke(C) (C's opaque
+        # stroke covers what's under it) → white stroke(C) → black fill(C) →
+        # black stroke(L) → white stroke(L) → black fill(L). Outer stroke
+        # halves survive; inner halves and overlaps cut to transparency.
+        defs.append(f'<mask id="{uid}oink" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
+                    + f'<rect width="{TILE:.0f}" height="{TILE:.0f}" fill="#000000"/>')
+        for i, ch in enumerate(ORDER):
+            if i > 0:
+                defs[0] += f'<path d="{PATHS[ch]}" fill="none" stroke="#000000" stroke-width="11" stroke-linejoin="round"/>'
+            defs[0] += f'<path d="{PATHS[ch]}" fill="none" stroke="#ffffff" stroke-width="11" stroke-linejoin="round"/>'
+            defs[0] += f'<path d="{PATHS[ch]}" fill="#000000"/>'
+        defs[0] += '</mask>'
+        strokes = ''.join(f'<path d="{PATHS[ch]}" fill="none" stroke="{pal[ch]}" stroke-width="11" stroke-linejoin="round"/>' for ch in ORDER)
+        body.append(f'<g mask="url(#{uid}oink)">{strokes}</g>')
+        return defs, body
+    # flat + fullcrt
+    defs.append(_ink_mask_defs(uid))
+    defs.append(_ink_inverse_defs(uid))
+    if code == 'fullcrt':
+        body.append(f'<g mask="url(#{uid}inv)">' + ''.join(ghosts(pal, 10) + glow(pal)) + '</g>')
+    body.append(f'<g mask="url(#{uid}ink)">{flat_fills}</g>')
+    if code == 'fullcrt':
+        body.append(f'<g mask="url(#{uid}ink)">' + ''.join(scanline_rects()) + '</g>')
+        defs.append(vignette_defs(uid))
+        body.append(f'<g mask="url(#{uid}ink)"><rect width="{TILE:.0f}" height="{TILE:.0f}" rx="{RX}" fill="url(#{uid}vg)"/></g>')
+    return defs, body
+
+def tile_svg_transparent(pal, uid, code):
+    defs, marks = transparent_mark(pal, uid, code)
+    parts = []
+    if defs:
+        parts.append(f'<defs>{"".join(defs)}</defs>')
+    parts.append(f'<g transform="{GRP}">' + ''.join(marks) + '</g>')
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">\n'
             + '\n'.join(parts) + '\n</svg>\n')
 
