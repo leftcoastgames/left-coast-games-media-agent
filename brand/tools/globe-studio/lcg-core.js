@@ -45,6 +45,25 @@ const LCG = (() => {
   }
 
 
+  /* ---------- circle cut: alpha → 0 beyond r+pad, feathered at the edge --- *
+   * The <img> webp path: animated-webp delta rects erase the constant glow
+   * ring in browsers, so the img flavor is a hard-edged disc — nothing left
+   * for the rects to erase. (webm keeps the soft fade; VP9 alpha is safe.) */
+  function cutCircle(img, w, h, o) {
+    const pad = o.pad ?? 2, feather = o.feather ?? 1.5;
+    const cx = o.cx ?? w / 2, cy = o.cy ?? h / 2, r = o.r ?? Math.min(w, h) / 2;
+    const edge = r + pad;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      const d = Math.hypot(x - cx, y - cy);
+      if (d >= edge) { img.data[i + 3] = 0; continue; }          // outside: void
+      if (d <= edge - feather) continue;                          // inside: untouched
+      const t = 1 - (d - (edge - feather)) / feather;             // feather band
+      img.data[i + 3] = Math.round(img.data[i + 3] * Math.max(0, Math.min(1, t)));
+    }
+    return img;
+  }
+
   /* ---------- CRT post-process: fullcrt globes (tube-face effect) --------- *
    * Applied to a clean rendered frame: chromatic split, phosphor bloom,
    * scanlines, vignette — then a hard circle cut back to transparency.
@@ -93,34 +112,21 @@ const LCG = (() => {
         img.data[i + 2] = Math.min(255, img.data[i + 2] + a);
       }
     }
-    // 3. scanlines + vignette (disc-only multiplicative), circle alpha cut
+    // 3. scanlines + vignette (tube face only) — the circle cut is cutCircle
     const scanPeriod = Math.max(2, Math.round(h / 341));          // ~3px @1024
     for (let y = 0; y < h; y++) {
       const inScan = (y % scanPeriod) === 0 ? scanM : 1;
       for (let x = 0; x < w; x++) {
         const i = (y * w + x) * 4;
         const dpx = Math.hypot(x - cx, y - cy);
-        if (dpx > r + pad) { img.data[i + 3] = 0; continue; }     // outside: void
-        if (dpx < r) {                                            // tube face:
-          const d = dpx / r;
-          const v = 1 - vig * Math.pow(Math.max(0, d - 0.55) / 0.45, 1.6);
-          const m = inScan * v;                                   // scanlines · vignette
-          img.data[i] *= m; img.data[i + 1] *= m; img.data[i + 2] *= m;
-        }
-        // pad zone (r..r+pad): bloom spill survives untouched
+        if (dpx >= r) continue;                                   // pad zone: spill survives
+        const d = dpx / r;
+        const v = 1 - vig * Math.pow(Math.max(0, d - 0.55) / 0.45, 1.6);
+        const m = inScan * v;                                     // scanlines · vignette
+        img.data[i] *= m; img.data[i + 1] *= m; img.data[i + 2] *= m;
       }
     }
-    // 4. circle cut (feathered): alpha ramps out over the last ~1.5px of the pad
-    const edge = r + pad, feather = 1.5;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const i = (y * w + x) * 4;
-      if (!img.data[i + 3]) continue;
-      const d = Math.hypot(x - cx, y - cy);
-      if (d <= edge - feather) continue;
-      const t = d >= edge ? 0 : 1 - (d - (edge - feather)) / feather;
-      img.data[i + 3] = Math.round(img.data[i + 3] * Math.max(0, Math.min(1, t)));
-    }
-    return img;
+    return cutCircle(img, w, h, { cx, cy, r, pad, feather: 1.5 });
   }
 
   /* ---------- hub hash (exact port) — drives the flare flicker ------------- */
@@ -269,7 +275,7 @@ const LCG = (() => {
     return { x, y, z, rot: Math.atan2(dy, dx), depth: z };
   }
 
-  return { makeColorways, loadLogo, paintPlaqueEquirect, paintFrame,
+  return { makeColorways, loadLogo, paintPlaqueEquirect, paintFrame, cutCircle,
            applyCrtPost, hullPoints, shipPose, hash, hexToRgb, hexWithAlpha };
 })();
 if (typeof globalThis !== "undefined") globalThis.LCG = LCG;

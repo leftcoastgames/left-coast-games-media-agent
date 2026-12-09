@@ -55,10 +55,13 @@ owner prunes them.
 
 The planet wears the **lcg4 set**: 16 loops (4 palettes × flat / outline /
 fillstroke / full CRT) in three background flavors each — **transparent**
-(webm VP9-alpha + animated webp), **white**, **black** (opaque, player-safe) —
-in `animations/`, hero stills in `exports/globe/`, and `preview.html` to view
-them all embedded (open it directly, or serve the repo root and browse to
-`/brand/animations/preview.html`). Recipe in `globe-recipe.json` (incl. the
-`crt` + `fill` + `flavors` blocks), headless renderer
-`tools/globe-studio/render-loop.mjs`, full docs in
+in two consumer forms: the **webp is a circle cutout** (hard-edged disc —
+for `<img>`; animated-webp delta rects erase a soft glow ring in browsers)
+and the **webm keeps the full fade** (for `<video>`; VP9 alpha is safe) —
+plus opaque **white**/**black** fades for players/platforms that ignore
+alpha. All in `animations/`, hero stills in `exports/globe/`, and
+`preview.html` to view them all embedded (open it directly, or serve the
+repo root and browse to `/brand/animations/preview.html`). Recipe in
+`globe-recipe.json` (incl. the `crt` + `fill` + `flavors` blocks), headless
+renderer `tools/globe-studio/render-loop.mjs`, full docs in
 `tools/globe-studio/README.md`.

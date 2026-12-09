@@ -153,6 +153,20 @@ const mkImg = (fill) => {
   LCG.applyCrtPost(img, CSZ, CSZ, { split: 2, scanline: 0.9, vignette: 0, bloom: 0, cx: CC, cy: CC, r: CR, pad: 2 });
   ok(img.data[((CC - 4) * CSZ + CC) * 4 + 2] > 150, 'CRT split on Buffer-backed image keeps B (no cascade)');
 }
+{   /* cutCircle — the <img> webp path: hard-edged disc */
+  const id = mkImg(200).getContext()._img;
+  LCG.cutCircle(id, CSZ, CSZ, { cx: CC, cy: CC, r: CR, pad: 2 });
+  ok(px(id, 2, 2)[3] === 0, 'cutCircle: corner void');
+  ok(px(id, CC, CC)[3] === 255, 'cutCircle: center opaque');
+  ok(px(id, CC + CR + 3, CC)[3] === 0, 'cutCircle: past edge (r+pad) void');
+  ok(px(id, CC + CR - 4, CC)[3] === 255, 'cutCircle: inside the feather opaque');
+}
+{   // glow preserved: paintFrame full fade keeps the outer ring (webm flavor)
+  const cvF = makeCanvas(SZ, SZ);
+  LCG.paintFrame(cvF, eData, EW, EH, 0, CW, opts);
+  const imF = cvF.getContext()._img;
+  ok(px(imF, C + R + 1, C)[3] > 10, 'full-fade (no cut) keeps the outer glow ring');
+}
 
 /* ---- 4. hull + pose + hash (exact hub numbers) ---- */
 const hp = LCG.hullPoints(2);
