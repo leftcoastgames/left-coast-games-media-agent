@@ -56,3 +56,12 @@ brand registrations (§2).
 - n8n `https://n8n.dunaway.io` — licensed, owner account live
 - This repo: `git.dunaway.io/owner/left_coast_games_media_agent` + GitHub mirror
 - Website repo: `git.dunaway.io/owner/SPACE_VECTOR` + GitHub mirror
+
+## Platform uploads from the brand kit
+The logo chapter is closed — `brand/exports/` has every size. One sitting of clicks:
+- [ ] **TikTok** — `exports/radialpop/flat-button-1024.png` (opaque, squircle) → complete the draft dev app (icon was the last required field) → then TOS/privacy URLs are live at `dunaway.io/list/terms.html` + `/list/privacy.html` → Direct Post toggle → domain verification → save
+- [ ] **YouTube** — avatar: `radialpop/flat-button-256.png` on `leftcoastgames.lcg@gmail.com` channel; banner later (2560×1440 = new asset)
+- [ ] **Steam** — publisher avatar: `radialpop/flat-button-256.png` in Steamworks (Partner 398536)
+- [ ] **Website favicon** — `radialpop/flat-transparent-32.png` → SPACE_VECTOR PR (`site/` + `<link rel=icon>`)
+- [ ] **itch.io** — `leftcoastgames.itch.io` profile avatar: `flat-button-256.png`
+- [ ] **Mastodon** — when the instance approves: avatar + capture the handle below

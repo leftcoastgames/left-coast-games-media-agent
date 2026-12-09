@@ -17,8 +17,12 @@ or publishes without human approval.
 STRATEGY.md            the plan — single source of truth for what & why
 docs/runbook.md        the bring-up contract: step-by-step, gates included
 docs/server-notes.md   home-lab facts: disks, ports, tunnel, conventions, gotchas
+docs/channels.md       the brand-presence registry + platform checklists
 infra/                 docker-compose.yml + .env.example + postgres init
+                       + backup/ (nightly restic + pg_dump)
                        deploy target: server:~/opt/web/media/
+brand/                 the finished brand kit — lcg4 logo set, exports,
+                       globe animations (see brand/README.md)
 media/                 spec for the <media-mount> media tree
 ```
 
@@ -57,10 +61,30 @@ Uptime Kuma, Listmonk, Vaultwarden.
 - [x] Step 2 (2026-12-08): redis 7-alpine healthy; AOF on (appendonlydir on /mnt/data); SET/GET survived restart
 - [x] Step 3 (2026-12-08): n8n 3.4.5 postgres-backed; owner account + test workflow live; credentials survived restart; editor behind Cloudflare Access (`Me Only`) with webhook-path **Bypass** carve-out; `N8N_PROTOCOL=https`
 - [x] Step 4 (2026-12-08): postiz (canonical v2.12 single-origin, container port 5000) + temporal (shared-postgres, no ES) healthy; owner onboarded; `DISABLE_REGISTRATION=true`; **Bluesky connected** (`@leftcoastgames.bsky.social`); draft post created, nothing published; `/uploads` Bypass + `Me Only` Access apps live
-- [ ] Step 5: backups (restic) wired
+- [x] Step 5 (2026-12-08): backups wired & **proven** — restic repo
+  `<media-mount>/backups/restic` (id `5b2d3dd437`), nightly 03:30 cron,
+  4× pg_dump + config/key/masters snapshot; **Gate 5 passed**: `.env` restore
+  byte-identical, postiz dump → scratch DB 91/91 tables, n8n encryption key
+  confirmed in snapshot; space cap enforced (warn 5 GiB / refuse 8 GiB)
 
-Deferred to later roadmap phases: whisper, ffmpeg workers, matcher, caddy,
-Uptime Kuma, Listmonk, Vaultwarden.
+**Core stack complete — all five steps green.**
+
+## Backups (Step 5 essentials)
+- Script: `infra/backup/backup.sh` → deployed `server:~/opt/web/media/backup/`
+- Repo: `<media-mount>/backups/restic` · password: `~/opt/web/media/backup/backup-password` (mode 600, on-box only)
+- Cron: `30 3 * * *` as corey · retention 7d/4w/6m · cap warn 5 GiB / refuse 8 GiB
+- restic binary: vendored static build (0.20.0, sha256-verified) at `~/opt/web/media/backup/bin/restic` — no apt needed
+- Manual restore: `RESTIC_REPOSITORY=… RESTIC_PASSWORD_FILE=… restic restore latest --target /tmp`
+- Snapshot contents: `.env`, compose, 4 DB dumps, **n8n encryption key** (`services/n8n/config` — lose it = lose all n8n credentials), postiz-config, captures/media/derivatives. Not backed up: raw pg cluster (dump-restored), redis (queues rebuild), postiz uploads (transient)
+
+## Roadmap projects (from strategy phases, not yet scheduled)
+- **Vaultwarden** — secrets migration is a project, not a task: Firefox export →
+  import, phone + laptop clients, its own backup story. Interim SoR: server
+  `.env` (mode 600, encrypted disk, restic-covered) + account passwords in the
+  owner's personal vault.
+- whisper / FFmpeg workers / matcher / Caddy / Uptime Kuma / Listmonk (§ phases)
+- Platform uploads from the finished brand kit — checklist in
+  [docs/channels.md](docs/channels.md#platform-uploads-from-the-brand-kit)
 
 ## Git conventions (matches blackjacko / SPACE_VECTOR)
 Single `origin` remote — fetch from gitea, **push to both**:

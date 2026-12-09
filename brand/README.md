@@ -43,14 +43,6 @@ nothing automatically; delete stale files first if the set changed.
 - `exports/globe/` — hero stills from the globe pipeline: `globe-<palette>-<variant>-{512,1024}.png`,
   16 × 2 (transparent, at the recipe's locked T; 2048 renders on demand)
 
-## Superseded — safe to delete
-
-`logo-master.svg`, `logo-vaporwave.svg`, `logo-goldfoil.svg`,
-`logo-gameboy.svg`, `variants/`, and `tools/variant-gen.mjs` are the **old
-hand-drawn monogram** (superseded by lcg4). The globe pipeline now wears the
-lcg4 set — nothing consumes these anymore; kept only as history until the
-owner prunes them.
-
 ## Globe animation
 
 The planet wears the **lcg4 set**: 16 loops (4 palettes × flat / outline /

@@ -156,3 +156,11 @@ Checks (in order):
   restic` + repo config = its own session, don't squeeze it in
 
 **Gate 5:** a dump restores into a scratch DB · restic snapshot exists.
+
+---
+## Step 5 — RESULT (2026-12-08): GATE PASSED ✅
+- restic 0.20.0 vendored (SHA256SUMS-verified) — no apt/sudo needed
+- repo `5b2d3dd437` at `<media-mount>/backups/restic`; password on-box, mode 600
+- first snapshot `5404a17c`: .env + compose + 4 dumps + n8n key + postiz-config + media dirs
+- Gate 5: .env restore byte-identical · postiz dump → scratch DB 91/91 tables · n8n key in snapshot
+- cron `30 3 * * *` (corey) · retention 7d/4w/6m · cap warn 5 GiB / refuse 8 GiB
