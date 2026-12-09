@@ -181,27 +181,38 @@ for (const name of names) {
     ? RECIPE.flavors : ['transparent', 'white', 'black'];
   const fps = FRAMES / RECIPE.spinP;
   const mb = f => (fs.statSync(f).size / 1048576).toFixed(2);
-  const encodeLoops = (srcDir, tag) => {
-    const suffix = tag === 'transparent' ? '' : `-${tag}`;
+  const encodeWebm = (srcDir, suffix) => {
     const webm = path.join(ANIM_DIR, `globe-${name}${suffix}.webm`);
     execFileSync('ffmpeg', ['-y', '-framerate', String(fps), '-i', path.join(srcDir, 'f%03d.png'),
       '-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-b:v', '3M', '-auto-alt-ref', '0', webm]);
-    /* transparent webp carries the alpha ramp — libwebp_anim's lossy alpha
-     * quantization at q<100 crushes it into macroblock squares (the opaque
-     * flavors have alpha=255 everywhere, nothing to quantize). q100 keeps
-     * the ramp clean; lossless is the bulletproof escalation if it ever
-     * shows faint blocks on some palette. */
-    const q = tag === 'transparent' ? 100 : 75;
+    return `${path.basename(webm)} ${mb(webm)}MB`;
+  };
+  const encodeWebp = (srcDir, suffix, q) => {
     const webp = path.join(ANIM_DIR, `globe-${name}${suffix}-512.webp`);
     execFileSync('ffmpeg', ['-y', '-framerate', String(fps), '-i', path.join(srcDir, 'f%03d.png'),
       '-vf', `scale=${APNG_SIZE}:${APNG_SIZE}:flags=lanczos`, '-c:v', 'libwebp_anim',
       '-lossless', '0', '-q:v', q, '-loop', '0', webp]);
-    return `${path.basename(webm)} ${mb(webm)}MB · ${path.basename(webp)} ${mb(webp)}MB`;
+    return `${path.basename(webp)} ${mb(webp)}MB`;
   };
   const doneMsg = [];
   for (const flavor of flavors) {
     if (flavor === 'transparent') {
-      doneMsg.push(encodeLoops(fdir, 'transparent'));
+      /* transparent splits by consumer: the webm keeps the full fade (VP9
+       * alpha composites it correctly in <video>), but the webp <img> is the
+       * circle CUTOUT — animated-webp delta rects erase the constant glow
+       * ring in browsers, so the img flavor is a hard-edged disc with
+       * nothing for the rects to erase (and q100 for the alpha ramp — see
+       * the README alpha-trap note). */
+      const fdirC = `${fdir}-cut`;
+      fs.rmSync(fdirC, { recursive: true, force: true });
+      fs.mkdirSync(fdirC, { recursive: true });
+      const cutR = crtOpts(SIZE).r;
+      for (let f = 0; f < FRAMES; f++) {
+        const img = pngDecode(fs.readFileSync(frameFile(fdir, f)));
+        LCG.cutCircle(img, img.width, img.height, { cx: img.width / 2, cy: img.height / 2, r: cutR, pad: 2 });
+        fs.writeFileSync(frameFile(fdirC, f), pngEncode(img.width, img.height, img.data));
+      }
+      doneMsg.push(encodeWebm(fdir, ''), encodeWebp(fdirC, '', 100));
     } else {
       const bg = flavor === 'white' ? [255, 255, 255] : [0, 0, 0];
       const fdirF = `${fdir}-${flavor}`;
@@ -219,7 +230,7 @@ for (const name of names) {
         }
         fs.writeFileSync(frameFile(fdirF, f), pngEncode(img.width, img.height, d));
       }
-      doneMsg.push(encodeLoops(fdirF, flavor));
+      doneMsg.push(encodeWebm(fdirF, `-${flavor}`), encodeWebp(fdirF, `-${flavor}`, 75));
     }
   }
   console.log(`   done (${((Date.now() - t0) / 1000).toFixed(0)}s):\n     ` + doneMsg.join('\n     '));
