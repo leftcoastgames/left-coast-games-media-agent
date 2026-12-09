@@ -10,16 +10,117 @@ const LCG = (() => {
   const SCRIPT_BASE = (document.currentScript && document.currentScript.src) || location.href;
   function resolveAsset(rel) { return new URL(rel, SCRIPT_BASE).href; }
 
-  /* ---------- colorways: each IS a master SVG + atmosphere + ground ------- */
+  /* ---------- colorways: lcg4 set — 4 palettes × 4 treatments ------------ *
+   * fullcrt is NOT a plaque choice: it renders the flat plaque clean and the
+   * CRT effect is applied as a post-process to the whole globe (see
+   * applyCrtPost), then circle-cut back to transparency.
+   * Plaques are the transparent lcg4 SVGs (ink-mask cut gaps — keylines
+   * reveal the ground, which is the palette bg, reproducing the button look).
+   * Ground = palette bg (exact color the keylines were designed against).
+   * Atmo colors kept from the approved pre-lcg4 look (cyan/magenta/gold/green).
+   * Local copies, synced from brand/logo/<palette>/ (http.server can't serve
+   * above its root — see README "logo copies").                                   */
   function makeColorways() {
-    // local copies, synced from brand/logo-*.svg (http.server can't serve
-    // above its root — see README "logo copies")
-    return {
-      radialpop: { svg: resolveAsset('./logo-master.svg'),    atmo: '#2DE1FC', ground: '#101c2e' },
-      vaporwave: { svg: resolveAsset('./logo-vaporwave.svg'), atmo: '#F72585', ground: '#161030' },
-      goldfoil:  { svg: resolveAsset('./logo-goldfoil.svg'),  atmo: '#FFD76E', ground: '#2a1018' },
-      gameboy:   { svg: resolveAsset('./logo-gameboy.svg'),   atmo: '#9bbc0f', ground: '#0a140a' },
+    const PAL = {
+      radialpop: { atmo: '#2DE1FC', ground: '#0D1930' },
+      vaporwave: { atmo: '#F72585', ground: '#150D33' },
+      goldfoil:  { atmo: '#FFD76E', ground: '#1A1206' },
+      gameboy:   { atmo: '#9bbc0f', ground: '#0F380F' },
     };
+    const VARIANTS = ['01_flat', '02_outline', '03_fillstroke', '13_fullcrt'];
+    const out = {};
+    for (const [pal, pc] of Object.entries(PAL)) {
+      for (const v of VARIANTS) {
+        const variant = v.replace(/^\d+_/, '');            // flat/outline/fillstroke/fullcrt
+        const key = pal + '-' + variant;
+        out[key] = {
+          svg: resolveAsset(`./lcg4_${v}_transparent_${pal}.svg`),
+          atmo: pc.atmo,
+          ground: pc.ground,
+          crt: variant === 'fullcrt',
+        };
+      }
+    }
+    return out;
+  }
+
+
+  /* ---------- CRT post-process: fullcrt globes (tube-face effect) --------- *
+   * Applied to a clean rendered frame: chromatic split, phosphor bloom,
+   * scanlines, vignette — then a hard circle cut back to transparency.
+   * opts: { split: px, scanline: mult, vignette: strength, bloom: strength,
+   *         cx, cy, r, pad }  — r = planet radius in px, pad = feather room. */
+  function applyCrtPost(img, w, h, o) {
+    const split = o.split || 0, scanM = o.scanline ?? 0.78,
+          vig = o.vignette ?? 0, bloom = o.bloom ?? 0,
+          pad = o.pad ?? 2;
+    const cx = o.cx ?? w / 2, cy = o.cy ?? h / 2, r = o.r ?? Math.min(w, h) / 2;
+    /* true copy: Buffer#slice() is a VIEW in Node — sharing memory let the
+     * split cascade read already-overwritten pixels (B channel zeroed). */
+    const src = new Uint8ClampedArray(img.data);
+    // 1. chromatic split (R from +split, B from -split)
+    if (split > 0) {
+      for (let y = 0; y < h; y++) {
+        const row = y * w;
+        for (let x = 0; x < w; x++) {
+          const i = (row + x) * 4;
+          const xr = Math.min(w - 1, x + split), xb = Math.max(0, x - split);
+          img.data[i] = src[(row + xr) * 4];
+          img.data[i + 2] = src[(row + xb) * 4 + 2];
+        }
+      }
+    }
+    // 2. phosphor bloom: bright-pass → 2-pass box blur → additive
+    if (bloom > 0) {
+      const bl = new Float32Array(w * h);
+      for (let p = 0; p < w * h; p++) {
+        const i = p * 4;
+        if ((src[i] + src[i + 1] + src[i + 2]) / 3 > 192)
+          bl[p] = Math.min(255, (src[i] + src[i + 1] + src[i + 2]) / 3 - 192) / 63;
+      }
+      const tmp = new Float32Array(w * h), R = 3;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {   // horizontal
+        let s = 0, n = 0;
+        for (let d = -R; d <= R; d++) { const xx = x + d; if (xx >= 0 && xx < w) { s += bl[y * w + xx]; n++; } }
+        tmp[y * w + x] = s / n;
+      }
+      for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) {   // vertical
+        let s = 0, n = 0;
+        for (let d = -R; d <= R; d++) { const yy = y + d; if (yy >= 0 && yy < h) { s += tmp[yy * w + x]; n++; } }
+        const p = y * w + x, i = p * 4, a = (s / n) * bloom * 255;
+        img.data[i] = Math.min(255, img.data[i] + a);
+        img.data[i + 1] = Math.min(255, img.data[i + 1] + a);
+        img.data[i + 2] = Math.min(255, img.data[i + 2] + a);
+      }
+    }
+    // 3. scanlines + vignette (disc-only multiplicative), circle alpha cut
+    const scanPeriod = Math.max(2, Math.round(h / 341));          // ~3px @1024
+    for (let y = 0; y < h; y++) {
+      const inScan = (y % scanPeriod) === 0 ? scanM : 1;
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        const dpx = Math.hypot(x - cx, y - cy);
+        if (dpx > r + pad) { img.data[i + 3] = 0; continue; }     // outside: void
+        if (dpx < r) {                                            // tube face:
+          const d = dpx / r;
+          const v = 1 - vig * Math.pow(Math.max(0, d - 0.55) / 0.45, 1.6);
+          const m = inScan * v;                                   // scanlines · vignette
+          img.data[i] *= m; img.data[i + 1] *= m; img.data[i + 2] *= m;
+        }
+        // pad zone (r..r+pad): bloom spill survives untouched
+      }
+    }
+    // 4. circle cut (feathered): alpha ramps out over the last ~1.5px of the pad
+    const edge = r + pad, feather = 1.5;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      if (!img.data[i + 3]) continue;
+      const d = Math.hypot(x - cx, y - cy);
+      if (d <= edge - feather) continue;
+      const t = d >= edge ? 0 : 1 - (d - (edge - feather)) / feather;
+      img.data[i + 3] = Math.round(img.data[i + 3] * Math.max(0, Math.min(1, t)));
+    }
+    return img;
   }
 
   /* ---------- hub hash (exact port) — drives the flare flicker ------------- */
@@ -91,7 +192,9 @@ const LCG = (() => {
     const img = ctx.createImageData(size, size);
     const d = img.data;
     const atmoRgb = hexToRgb(cw.atmo);
-    const R = size / 2 - 2;
+    /* fill < 1 reserves margin so the glow ramp (→ 1.16R) fits inside the
+     * bake canvas instead of being clipped at the edge (planet radius R). */
+    const R = (size / 2 - 2) * (opts.fill ?? 1);
     const cx = size / 2, cy = size / 2;
     const cosT = Math.cos(tilt), sinT = Math.sin(tilt);
     const sx = Math.cos(shineDir), sy = Math.sin(shineDir);
@@ -167,6 +270,6 @@ const LCG = (() => {
   }
 
   return { makeColorways, loadLogo, paintPlaqueEquirect, paintFrame,
-           hullPoints, shipPose, hash, hexToRgb, hexWithAlpha };
+           applyCrtPost, hullPoints, shipPose, hash, hexToRgb, hexWithAlpha };
 })();
 if (typeof globalThis !== "undefined") globalThis.LCG = LCG;

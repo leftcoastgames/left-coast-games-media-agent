@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LCG globe loops — embedding preview</title>
+<style>
+  :root { color-scheme: dark; }
+  body { background:#0d1117; color:#c9d1d9; font:14px/1.5 system-ui, sans-serif; margin:0; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  h2 { font-size:15px; margin:28px 0 10px; color:#8b949e; text-transform:uppercase; letter-spacing:.08em; }
+  p.note { color:#8b949e; max-width:72ch; margin:6px 0 14px; }
+  code { background:#161b22; padding:1px 5px; border-radius:4px; }
+  .bgswitch { margin:10px 0 18px; }
+  .bgswitch button { background:#161b22; color:#c9d1d9; border:1px solid #30363d; border-radius:6px;
+                     padding:5px 12px; cursor:pointer; margin-right:6px; }
+  .bgswitch button.on { background:#1f6feb; border-color:#1f6feb; color:#fff; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:14px; }
+  .tile { border-radius:10px; overflow:hidden; border:1px solid #21262d; }
+  .tile img, .tile video { width:100%; display:block; }
+  .tile .cap { padding:6px 9px; font-size:12px; color:#8b949e; background:#161b22; }
+  .tile .cap b { color:#c9d1d9; font-weight:600; }
+  body.bg-checker .tile { background:repeating-conic-gradient(#666 0% 25%, #999 0% 50%) 0 / 22px 22px; }
+  body.bg-dark    .tile { background:#000; }
+  body.bg-white   .tile { background:#fff; }
+</style>
+</head>
+<body class="bg-checker">
+<h1>LCG globe loops — embedding preview</h1>
+<p class="note">Every loop plays below the way it will look <b>embedded</b>: transparent flavors via
+<code>&lt;img src="*.webp"&gt;</code> and <code>&lt;video src="*.webm"&gt;</code> (both carry a real alpha channel),
+white/black flavors baked opaque for players and platforms that ignore alpha.
+If a transparent loop shows a solid circle or a square patch here in the browser, that's a real render bug —
+if it's clean here but broken in a desktop player, the player is ignoring alpha and the opaque flavors are your answer.</p>
+<div class="bgswitch">
+  background:
+  <button id="bg-checker" class="on">checkerboard</button>
+  <button id="bg-dark">dark</button>
+  <button id="bg-white">white</button>
+</div>
+<h2>transparent — webp via &lt;img&gt;</h2><div class="grid" id="g-transparent"></div>
+<h2>white fade — opaque webp</h2><div class="grid" id="g-white"></div>
+<h2>black fade — opaque webp</h2><div class="grid" id="g-black"></div>
+<h2>transparent — webm via &lt;video&gt; (alpha video)</h2><div class="grid" id="g-video"></div>
+<script>
+const PALETTES = ['radialpop', 'vaporwave', 'goldfoil', 'gameboy'];
+const VARIANTS = ['flat', 'outline', 'fillstroke', 'fullcrt'];
+const NAMES = PALETTES.flatMap(p => VARIANTS.map(v => `${p}-${v}`));
+const label = n => n.replace('-', ' · ');
+
+for (const n of NAMES) {
+  document.getElementById('g-transparent').insertAdjacentHTML('beforeend',
+    `<div class="tile"><img src="globe-${n}-512.webp" alt="${n}"><div class="cap"><b>${label(n)}</b> — webp alpha</div></div>`);
+  document.getElementById('g-white').insertAdjacentHTML('beforeend',
+    `<div class="tile"><img src="globe-${n}-white-512.webp" alt="${n}"><div class="cap"><b>${label(n)}</b> — white fade</div></div>`);
+  document.getElementById('g-black').insertAdjacentHTML('beforeend',
+    `<div class="tile"><img src="globe-${n}-black-512.webp" alt="${n}"><div class="cap"><b>${label(n)}</b> — black fade</div></div>`);
+  document.getElementById('g-video').insertAdjacentHTML('beforeend',
+    `<div class="tile"><video src="globe-${n}.webm" autoplay loop muted playsinline></video><div class="cap"><b>${label(n)}</b> — webm alpha</div></div>`);
+}
+for (const id of ['bg-checker', 'bg-dark', 'bg-white']) {
+  document.getElementById(id).addEventListener('click', () => {
+    document.body.className = 'bg-' + id.replace('bg-', '');
+    for (const b of document.querySelectorAll('.bgswitch button')) b.classList.toggle('on', b.id === id);
+  });
+}
+</script>
+</body>
+</html>

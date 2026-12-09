@@ -41,11 +41,15 @@ function fail(msg) { console.error(msg); process.exit(1); }
 
 /* ---- 1. module surface ---- */
 const cw = LCG.makeColorways();
-ok(cw.radialpop && cw.vaporwave && cw.goldfoil && cw.gameboy, '4 colorways');
-ok(cw.radialpop.svg.endsWith('/logo-master.svg'), 'colorway svg resolved script-relative');
+const CW = cw['radialpop-flat'];                       // shorthand for the standard look
+ok(Object.keys(cw).length === 16, '16 colorways (4 palettes × 4 treatments)');
+ok(cw['radialpop-flat'] && cw['gameboy-fullcrt'], 'palette-variant keys present');
+ok(CW.svg.endsWith('/lcg4_01_flat_transparent_radialpop.svg'), 'colorway svg resolved script-relative');
+ok(CW.ground === '#0D1930' && cw['gameboy-fullcrt'].ground === '#0F380F', 'grounds = lcg4 palette bgs');
+ok(cw['radialpop-fullcrt'].crt === true && CW.crt === false, 'crt flag only on fullcrt variants');
 
 /* ---- 2. paintPlaqueEquirect runs (the img ReferenceError) ---- */
-const eq = LCG.paintPlaqueEquirect(new StubImage(), cw.radialpop, { logoW: 0.36, latOff: 0, lonOff: 0, wrap: true });
+const eq = LCG.paintPlaqueEquirect(new StubImage(), CW, { logoW: 0.36, latOff: 0, lonOff: 0, wrap: true });
 ok(eq.width === 2048 && eq.height === 1024, 'plaque equirect is 2048×1024');
 
 /* ---- 3. paintFrame pixel math on a synthetic equirect ----
@@ -60,7 +64,7 @@ for (let y = 0; y < EH; y++) for (let x = 0; x < EW; x++) {
 const opts = { atmo: 0.5, shine: 0.55, shineDir: -135, tilt: -14 };
 const SZ = 280, C = SZ / 2, R = SZ / 2 - 2;      // room for the glow ring
 const cv = makeCanvas(SZ, SZ);
-LCG.paintFrame(cv, eData, EW, EH, 0, cw.radialpop, opts);
+LCG.paintFrame(cv, eData, EW, EH, 0, CW, opts);
 const img = cv.getContext()._img;
 ok(!!img, 'paintFrame produced an image');
 ok(px(img, 4, 4)[3] === 0, 'corner outside glow is transparent');
@@ -76,14 +80,79 @@ ok(top[3] === 255, 'north point inside the disc');
 /* glow ring: just outside the limb, atmo-colored, partial alpha */
 const glow = px(img, C + R + 1, C);
 ok(glow[3] > 10 && glow[3] < 60, `glow alpha in band (got ${glow[3]})`);
-const atmoRgb = LCG.hexToRgb(cw.radialpop.atmo);
+const atmoRgb = LCG.hexToRgb(CW.atmo);
 ok(Math.abs(glow[0] - atmoRgb[0]) < 4 && Math.abs(glow[1] - atmoRgb[1]) < 4 && Math.abs(glow[2] - atmoRgb[2]) < 4,
   'glow is atmosphere-colored');
 const far = px(img, 4, SZ - 5);
 ok(far[3] === 0, 'far corner beyond 1.16R fully transparent');
 /* re-bake same canvas in place (no throw) */
-LCG.paintFrame(cv, eData, EW, EH, 1.0, cw.radialpop, opts);
+LCG.paintFrame(cv, eData, EW, EH, 1.0, CW, opts);
 ok(cv.getContext()._img, 'in-place repaint works');
+
+{   // fill: bake with margin — glow ramp completes INSIDE the canvas
+  const cvF = makeCanvas(SZ, SZ);
+  LCG.paintFrame(cvF, eData, EW, EH, 0, CW, { ...opts, fill: 0.84 });
+  const imF = cvF.getContext()._img;
+  const RF = (SZ / 2 - 2) * 0.84;
+  ok(px(imF, C + Math.round(1.05 * RF), C)[3] > 5, `fill bake: glow present at 1.05R (alpha ${px(imF, C + Math.round(1.05 * RF), C)[3]})`);
+  ok(px(imF, C, C)[3] === 255, 'fill bake: disc center opaque');
+  ok(px(imF, 4, 4)[3] === 0, 'fill bake: corner void');
+  ok(px(imF, C + Math.round(1.17 * RF), C)[3] === 0, 'fill bake: past glow end (1.16R) is void');
+}
+
+/* ---- 3b. applyCrtPost: split, scanlines, vignette, circle cut, determinism */
+const CSZ = 120, CR = 50, CC = CSZ / 2;
+/* stub ctx: build ImageData explicitly + putImageData so ctx._img holds it */
+const mkImg = (fill) => {
+  const c = makeCanvas(CSZ, CSZ);
+  const ctx = c.getContext();
+  const id = ctx.createImageData(CSZ, CSZ);
+  const d = id.data;
+  for (let p = 0; p < CSZ * CSZ; p++) {
+    if (typeof fill === 'function') { const [r, g, b] = fill(p % CSZ, Math.floor(p / CSZ)); d[p * 4] = r; d[p * 4 + 1] = g; d[p * 4 + 2] = b; }
+    else { d[p * 4] = fill; d[p * 4 + 1] = fill; d[p * 4 + 2] = fill; }
+    d[p * 4 + 3] = 255;
+  }
+  ctx.putImageData(id, 0, 0);
+  return c;
+};
+{
+  const id = mkImg(120).getContext()._img;
+  LCG.applyCrtPost(id, CSZ, CSZ, { split: 0, scanline: 0.78, vignette: 0, bloom: 0, cx: CC, cy: CC, r: CR, pad: 2 });
+  ok(px(id, 2, 2)[3] === 0, 'CRT cut: corner outside circle is void');
+  ok(px(id, CC, CC - CR + 6)[3] === 255, 'CRT cut: inside disc stays opaque');
+  ok(px(id, CC + CR + 3, CC)[3] === 0, 'CRT cut: past the edge (r+pad) is void');
+  ok(px(id, CC + CR, CC)[3] === 255, 'CRT cut: pad zone (bloom spill) survives');
+}
+{   // split: R sampled from +split px (interior, no scanline row, no vignette)
+  const id = mkImg((x) => [(x * 7) % 256, 0, 0]).getContext()._img;
+  LCG.applyCrtPost(id, CSZ, CSZ, { split: 2, scanline: 1, vignette: 0, bloom: 0, cx: CC, cy: CC, r: CR, pad: 2 });
+  ok(px(id, CC + 10, 55)[0] === ((CC + 12) * 7) % 256, 'CRT split: R sampled from +split px');
+}
+{   // scanlines + vignette: scan row darker than neighbor; limb darker than center
+  const id = mkImg(120).getContext()._img;
+  LCG.applyCrtPost(id, CSZ, CSZ, { split: 0, scanline: 0.78, vignette: 0.6, bloom: 0, cx: CC, cy: CC, r: CR, pad: 2 });
+  const scanRow = px(id, CC, CC - 6)[0], plainRow = px(id, CC, CC - 5)[0];
+  ok(scanRow < plainRow - 10, `scanline row darker (scan ${scanRow} vs ${plainRow})`);
+  const limb = px(id, CC + 38, CC - 5)[0];
+  ok(limb < plainRow - 8, `vignette darkens limb (limb ${limb} vs center ${plainRow})`);
+}
+{   // determinism: identical inputs → identical outputs
+  const o = { split: 2, scanline: 0.78, vignette: 0.5, bloom: 0.3, cx: CC, cy: CC, r: CR, pad: 2 };
+  const a = mkImg(200).getContext()._img, b = mkImg(200).getContext()._img;
+  LCG.applyCrtPost(a, CSZ, CSZ, o);
+  LCG.applyCrtPost(b, CSZ, CSZ, o);
+  ok(Buffer.from(a.data).equals(Buffer.from(b.data)), 'CRT post deterministic');
+}
+{   /* render-loop path: pngDecode returns a Buffer-backed image — the split
+     * must NOT cascade through it (Buffer#slice() is a view, not a copy!) */
+  const img = { width: CSZ, height: CSZ, data: Buffer.alloc(CSZ * CSZ * 4) };
+  for (let p = 0; p < CSZ * CSZ; p++) {
+    img.data[p * 4] = 46; img.data[p * 4 + 1] = 101; img.data[p * 4 + 2] = 226; img.data[p * 4 + 3] = 255;
+  }
+  LCG.applyCrtPost(img, CSZ, CSZ, { split: 2, scanline: 0.9, vignette: 0, bloom: 0, cx: CC, cy: CC, r: CR, pad: 2 });
+  ok(img.data[((CC - 4) * CSZ + CC) * 4 + 2] > 150, 'CRT split on Buffer-backed image keeps B (no cascade)');
+}
 
 /* ---- 4. hull + pose + hash (exact hub numbers) ---- */
 const hp = LCG.hullPoints(2);

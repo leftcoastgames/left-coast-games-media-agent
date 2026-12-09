@@ -88,11 +88,16 @@ function buildEquirect(plaque, cw, p) {
   return out;
 }
 /* ---- one rotation frame at SIZE, planet scaled like the studio view ---- */
+const FILL = RECIPE.fill ?? 0.84;        // planet fills 84% of the bake canvas —
+                                         // the glow ramp (→ 1.16R) fits inside
 function renderFrame(eData, cw, spin, size) {
-  const pSize = Math.round(size * (2 * 300 * RECIPE.zoom) / 1024);
+  /* planet DISPLAY radius in the output frame (unchanged framing): */
+  const displayR = size * (2 * 300 * RECIPE.zoom) / 1024 / 2 - 2;
+  const pSize = Math.round(2 * (displayR / FILL + 2));   // bake canvas w/ glow room
   const baked = makeCanvas(pSize, pSize);
   LCG.paintFrame(baked, eData, 2048, 1024, spin, cw, {
     atmo: RECIPE.atmo, shine: RECIPE.shine, shineDir: RECIPE.shineDir, tilt: RECIPE.tilt,
+    fill: FILL,
   });
   const frame = baked.getContext()._img.data;
   const out = Buffer.alloc(size * size * 4);
@@ -105,44 +110,112 @@ function renderFrame(eData, cw, spin, size) {
   }
   return out;
 }
+/* CRT cut circle = the planet's display radius (unchanged by the bake fill) */
+const crtOpts = (size) => {
+  const r = size * (2 * 300 * RECIPE.zoom) / 1024 / 2 - 2;
+  const c = RECIPE.crt || {};
+  return {
+    split: c.split ?? 2, scanline: c.scanline ?? 0.78,
+    vignette: c.vignette ?? 0.55, bloom: c.bloom ?? 0.35,
+    cx: size / 2, cy: size / 2, r, pad: 2,
+  };
+};
 
 /* ---- per colorway ---- */
 const colorways = LCG.makeColorways();
+const STILLS = path.join(HERE, '../../exports/globe');
 fs.mkdirSync(ANIM_DIR, { recursive: true });
-const names = Object.keys(colorways).filter(n => !RECIPE.only || RECIPE.only === n);
+fs.mkdirSync(STILLS, { recursive: true });
+const names = Object.keys(colorways).filter(n => {
+  const only = opt('only', null) || RECIPE.only;            // CLI --only a,b,c overrides recipe
+  return !only || only.split(',').map(s => s.trim()).includes(n);
+});
+const frameFile = (dir, f) => path.join(dir, `f${String(f).padStart(3, '0')}.png`);
+
 for (const name of names) {
   const cw = colorways[name];
   const t0 = Date.now();
-  console.log(`▶ ${name}`);
-  // 1. rasterize the logo SVG at plaque resolution
-  const plaquePx = Math.round(RECIPE.logoW * 2048);
-  const plaquePng = path.join(HERE, `_plaque-${name}.png`);
-  execFileSync('inkscape', [fileURLToPath(cw.svg), '--export-type=png',
-    `--export-width=${plaquePx}`, `--export-height=${plaquePx}`, `--export-filename=${plaquePng}`]);
-  const plaque = pngDecode(fs.readFileSync(plaquePng));
-  fs.unlinkSync(plaquePng);
-  // 2. equirect
-  const eData = buildEquirect(plaque, cw, RECIPE);
-  // 3. frames
   const fdir = path.join(FRAME_DIR, name);
   fs.rmSync(fdir, { recursive: true, force: true });
   fs.mkdirSync(fdir, { recursive: true });
-  for (let f = 0; f < FRAMES; f++) {
-    const rgba = renderFrame(eData, cw, (f / FRAMES) * Math.PI * 2, SIZE);
-    fs.writeFileSync(path.join(fdir, `f${String(f).padStart(3, '0')}.png`),
-      pngEncode(SIZE, SIZE, rgba));
-    if (f % 10 === 9) console.log(`   frame ${f + 1}/${FRAMES}`);
+
+  if (cw.crt) {
+    // CRT globes = the flat variant's clean frames + post-process + circle cut.
+    // Object insertion order guarantees the same palette's -flat ran earlier.
+    const srcDir = path.join(FRAME_DIR, name.replace(/-fullcrt$/, '-flat'));
+    console.log(`▶ ${name} (CRT post over ${path.basename(srcDir)} frames)`);
+    if (!fs.existsSync(srcDir)) throw new Error(`CRT needs clean frames in ${srcDir} — render the flat variant first`);
+    for (let f = 0; f < FRAMES; f++) {
+      const img = pngDecode(fs.readFileSync(frameFile(srcDir, f)));
+      LCG.applyCrtPost(img, img.width, img.height, crtOpts(img.width));   // img = {width,height,data}
+      fs.writeFileSync(frameFile(fdir, f), pngEncode(img.width, img.height, img.data));
+      if (f % 10 === 9) console.log(`   post ${f + 1}/${FRAMES}`);
+    }
+  } else {
+    console.log(`▶ ${name}`);
+    // 1. rasterize the logo SVG at plaque resolution
+    const plaquePx = Math.round(RECIPE.logoW * 2048);
+    const plaquePng = path.join(HERE, `_plaque-${name}.png`);
+    execFileSync('inkscape', [fileURLToPath(cw.svg), '--export-type=png',
+      `--export-width=${plaquePx}`, `--export-height=${plaquePx}`, `--export-filename=${plaquePng}`]);
+    const plaque = pngDecode(fs.readFileSync(plaquePng));
+    fs.unlinkSync(plaquePng);
+    // 2. equirect
+    const eData = buildEquirect(plaque, cw, RECIPE);
+    // 3. frames
+    for (let f = 0; f < FRAMES; f++) {
+      const rgba = renderFrame(eData, cw, (f / FRAMES) * Math.PI * 2, SIZE);
+      fs.writeFileSync(frameFile(fdir, f), pngEncode(SIZE, SIZE, rgba));
+      if (f % 10 === 9) console.log(`   frame ${f + 1}/${FRAMES}`);
+    }
   }
-  // 4. assemble: alpha webm @ full size, animated webp @ embed size
+
+  // 4. hero stills at RECIPE.T (transparent) — post-processed for fullcrt
+  const heroF = Math.round((RECIPE.T / RECIPE.spinP) * FRAMES) % FRAMES;
+  fs.copyFileSync(frameFile(fdir, heroF), path.join(STILLS, `globe-${name}-1024.png`));
+  execFileSync('ffmpeg', ['-y', '-i', path.join(STILLS, `globe-${name}-1024.png`),
+    '-vf', 'scale=512:512:flags=lanczos', path.join(STILLS, `globe-${name}-512.png`)]);
+
+  // 5. flavors: transparent + white/black flattened (player-safe)
+  const flavors = Array.isArray(RECIPE.flavors) && RECIPE.flavors.length
+    ? RECIPE.flavors : ['transparent', 'white', 'black'];
   const fps = FRAMES / RECIPE.spinP;
-  const webm = path.join(ANIM_DIR, `globe-${name}.webm`);
-  execFileSync('ffmpeg', ['-y', '-framerate', String(fps), '-i', path.join(fdir, 'f%03d.png'),
-    '-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-b:v', '3M', '-auto-alt-ref', '0', webm]);
-  const webp = path.join(ANIM_DIR, `globe-${name}-512.webp`);
-  execFileSync('ffmpeg', ['-y', '-framerate', String(fps), '-i', path.join(fdir, 'f%03d.png'),
-    '-vf', `scale=${APNG_SIZE}:${APNG_SIZE}:flags=lanczos`, '-c:v', 'libwebp_anim',
-    '-lossless', '0', '-q:v', '75', '-loop', '0', webp]);
   const mb = f => (fs.statSync(f).size / 1048576).toFixed(2);
-  console.log(`   done ${path.basename(webm)} ${mb(webm)}MB · ${path.basename(webp)} ${mb(webp)}MB (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
+  const encodeLoops = (srcDir, tag) => {
+    const suffix = tag === 'transparent' ? '' : `-${tag}`;
+    const webm = path.join(ANIM_DIR, `globe-${name}${suffix}.webm`);
+    execFileSync('ffmpeg', ['-y', '-framerate', String(fps), '-i', path.join(srcDir, 'f%03d.png'),
+      '-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-b:v', '3M', '-auto-alt-ref', '0', webm]);
+    const webp = path.join(ANIM_DIR, `globe-${name}${suffix}-512.webp`);
+    execFileSync('ffmpeg', ['-y', '-framerate', String(fps), '-i', path.join(srcDir, 'f%03d.png'),
+      '-vf', `scale=${APNG_SIZE}:${APNG_SIZE}:flags=lanczos`, '-c:v', 'libwebp_anim',
+      '-lossless', '0', '-q:v', '75', '-loop', '0', webp]);
+    return `${path.basename(webm)} ${mb(webm)}MB · ${path.basename(webp)} ${mb(webp)}MB`;
+  };
+  const doneMsg = [];
+  for (const flavor of flavors) {
+    if (flavor === 'transparent') {
+      doneMsg.push(encodeLoops(fdir, 'transparent'));
+    } else {
+      const bg = flavor === 'white' ? [255, 255, 255] : [0, 0, 0];
+      const fdirF = `${fdir}-${flavor}`;
+      fs.rmSync(fdirF, { recursive: true, force: true });
+      fs.mkdirSync(fdirF, { recursive: true });
+      for (let f = 0; f < FRAMES; f++) {
+        const img = pngDecode(fs.readFileSync(frameFile(fdir, f)));
+        const d = img.data;
+        for (let p = 0; p < img.width * img.height; p++) {
+          const i = p * 4, a = d[i + 3] / 255;      // alpha-over onto the flavor bg
+          d[i] = d[i] * a + bg[0] * (1 - a);
+          d[i + 1] = d[i + 1] * a + bg[1] * (1 - a);
+          d[i + 2] = d[i + 2] * a + bg[2] * (1 - a);
+          d[i + 3] = 255;
+        }
+        fs.writeFileSync(frameFile(fdirF, f), pngEncode(img.width, img.height, d));
+      }
+      doneMsg.push(encodeLoops(fdirF, flavor));
+    }
+  }
+  console.log(`   done (${((Date.now() - t0) / 1000).toFixed(0)}s):\n     ` + doneMsg.join('\n     '));
 }
-console.log(`\nloops rendered → ${ANIM_DIR}`);
+console.log(`\nloops rendered → ${ANIM_DIR}\nstills → ${STILLS}`);

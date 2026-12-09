@@ -16,10 +16,11 @@
  * Ship: drawn per frame on Graphics — the hub's own rendering path.
  */
 const PARAMS = {
-  colorway: 'radialpop',
+  colorway: 'radialpop-flat',
   spinP: 3,            // s per revolution (= orbit period — tidal lock)
   atmo: 0.5, shine: 0.5, shineDir: -135, tilt: -20,
   logoW: 0.46, latOff: 0, lonOff: 0, wrap: true,
+  crt: { split: 2, scanline: 0.78, vignette: 0.55, bloom: 0.35 },  // fullcrt globes
   shipOn: false,       // ship retired from the brand animation (recipe-locked)
   zoom: 1.1,           // scales planet + orbit together (whole orbit visible)
   orbx: 700, orby: 140, otilt: -30,
@@ -30,6 +31,8 @@ const VIEW = 1024;
 const PLANET_R = 300;    // on-screen radius at zoom = 1
 const BAKE = 800;
 const FRAMES = 32;
+const FILL = 0.84;       // planet fills 84% of the bake canvas — glow fits
+                         // (must match render-loop's FILL: same framing)
 
 let game;
 const state = { T: 0, paused: false, eData: null, ew: 0, eh: 0, baking: false };
@@ -124,11 +127,25 @@ function sceneCreate() {
     S.frameCv.push(cv);
     S.textures.addCanvas(`globe${f}`, cv);
   }
-  const pScale = PLANET_R / (BAKE / 2 - 2);   // texture radius → 300px at zoom 1
+  const pScale = PLANET_R / ((BAKE / 2 - 2) * FILL);   // texture planet radius → 300px at zoom 1
   S.planet = S.add.image(VIEW / 2, VIEW / 2, 'globe0').setDepth(5).setScale(pScale);
   S.shipFrontG = S.add.graphics().setDepth(10);
   S.shipBackG = S.add.graphics().setDepth(1);
   bakeAll(S);
+}
+
+/* CRT post for fullcrt colorways: clean paintFrame → tube-face effect → cut.
+ * Planet radius within a bake canvas: BAKE/2 - 2 (paintFrame's margin). */
+function applyCrtToCanvas(cv, cw, rOverride) {
+  const ctx = cv.getContext('2d');
+  const id = ctx.getImageData(0, 0, cv.width, cv.height);
+  LCG.applyCrtPost(id, cv.width, cv.height, {
+    split: PARAMS.crt.split, scanline: PARAMS.crt.scanline,
+    vignette: PARAMS.crt.vignette, bloom: PARAMS.crt.bloom,
+    cx: cv.width / 2, cy: cv.height / 2,
+    r: rOverride ?? (cv.width / 2 - 2) * FILL, pad: 2,
+  });
+  ctx.putImageData(id, 0, 0);
 }
 
 async function bakeAll(S) {
@@ -145,7 +162,8 @@ async function bakeAll(S) {
     for (let f = 0; f < FRAMES; f++) {
       LCG.paintFrame(S.frameCv[f], state.eData, state.ew, state.eh,
         (f / FRAMES) * Math.PI * 2, cw,
-        { atmo: PARAMS.atmo, shine: PARAMS.shine, shineDir: PARAMS.shineDir, tilt: PARAMS.tilt });
+        { atmo: PARAMS.atmo, shine: PARAMS.shine, shineDir: PARAMS.shineDir, tilt: PARAMS.tilt, fill: FILL });
+      if (cw.crt) applyCrtToCanvas(S.frameCv[f], cw);
       S.textures.get(`globe${f}`).refresh();
       if (f % 8 === 7) await new Promise(r => setTimeout(r));
     }
@@ -167,7 +185,7 @@ function sceneUpdate(time, delta) {
   const fIdx = Math.floor((tLoc / P) * FRAMES) % FRAMES;
   if (!state.baking && S.textures.exists(`globe${fIdx}`)) S.planet.setTexture(`globe${fIdx}`);
   const z = PARAMS.zoom;
-  S.planet.setScale((PLANET_R / (BAKE / 2 - 2)) * z);
+  S.planet.setScale((PLANET_R / ((BAKE / 2 - 2) * FILL)) * z);
 
   const pose = LCG.shipPose(tLoc, P, { rx: PARAMS.orbx, ry: PARAMS.orby, tilt: PARAMS.otilt });
   const sx = VIEW / 2 + pose.x * z, sy = VIEW / 2 + pose.y * z;
@@ -194,12 +212,14 @@ function exportPNG() {
   const tLoc = ((state.T % P) + P) % P;
   const cw = LCG.makeColorways()[PARAMS.colorway];
   // planet occupies the same fraction of the export frame as of the view
-  const pSize = Math.max(8, Math.round(size * (2 * PLANET_R * PARAMS.zoom) / VIEW));
+  const displayR = size * (2 * PLANET_R * PARAMS.zoom) / VIEW / 2 - 2;
+  const pSize = Math.max(8, Math.round(2 * (displayR / FILL + 2)));
   const baked = document.createElement('canvas');
   baked.width = pSize; baked.height = pSize;
   LCG.paintFrame(baked, state.eData, state.ew, state.eh,
     (tLoc / P) * Math.PI * 2, cw,
-    { atmo: PARAMS.atmo, shine: PARAMS.shine, shineDir: PARAMS.shineDir, tilt: PARAMS.tilt });
+    { atmo: PARAMS.atmo, shine: PARAMS.shine, shineDir: PARAMS.shineDir, tilt: PARAMS.tilt, fill: FILL });
+  if (cw.crt) applyCrtToCanvas(baked, cw);
   const cv = document.createElement('canvas');
   cv.width = size; cv.height = size;
   const ctx = cv.getContext('2d');
@@ -232,13 +252,19 @@ function toast(msg) {
 /* ---------- UI wiring ---------- */
 function wireUI(S) {
   const $ = id => document.getElementById(id);
+  const setKey = (obj, path, v) => {           // dotted paths → nested ('crt.split')
+    const parts = path.split('.');
+    let o = obj;
+    for (let i = 0; i < parts.length - 1; i++) o = o[parts[i]];
+    o[parts[parts.length - 1]] = v;
+  };
   const bind = (id, key, onChange) => {
     const el = $(id);
     const upd = () => {
       const v = el.type === 'checkbox' ? el.checked
         : el.type === 'range' ? parseFloat(el.value)
         : el.value;
-      PARAMS[key] = v;
+      setKey(PARAMS, key, v);
       const out = $('v_' + id.slice(2));
       if (out) out.textContent = el.type === 'range' ? v : '';
       if (onChange) onChange(v);
@@ -258,6 +284,10 @@ function wireUI(S) {
   bind('c_latoff', 'latOff'); $('c_latoff').addEventListener('change', rebake);
   bind('c_lonoff', 'lonOff'); $('c_lonoff').addEventListener('change', rebake);
   bind('c_wrap', 'wrap'); $('c_wrap').addEventListener('change', rebake);
+  bind('c_crtsplit', 'crt.split'); $('c_crtsplit').addEventListener('change', rebake);
+  bind('c_crtscan', 'crt.scanline'); $('c_crtscan').addEventListener('change', rebake);
+  bind('c_crtvig', 'crt.vignette'); $('c_crtvig').addEventListener('change', rebake);
+  bind('c_crtbloom', 'crt.bloom'); $('c_crtbloom').addEventListener('change', rebake);
   $('c_colorway').addEventListener('change', e => { PARAMS.colorway = e.target.value; rebake(); });
   // ship + composition — instant
   bind('c_ship', 'shipOn');
