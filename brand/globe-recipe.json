@@ -1,5 +1,5 @@
 {
-  "colorway": "radialpop",
+  "colorway": "radialpop-flat",
   "spinP": 3,
   "atmo": 0.5,
   "shine": 0.5,
@@ -9,6 +9,9 @@
   "latOff": 0,
   "lonOff": 0,
   "wrap": true,
+  "crt": { "split": 2, "scanline": 0.78, "vignette": 0.55, "bloom": 0.35 },
+  "fill": 0.84,
+  "flavors": ["transparent", "white", "black"],
   "shipOn": false,
   "zoom": 1.1,
   "orbx": 700,
