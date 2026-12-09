@@ -10,20 +10,20 @@ mode 600 — record in the Vaultwarden LCG collection when it exists, §3).
 | Hub | https://dunaway.io | solar system front door (SPACE_VECTOR repo → hub-web) |
 | Plain list | https://dunaway.io/list/ | fallback landing page — **rebranded to Left Coast Games 2026-12-08** |
 | Legal | `dunaway.io/list/terms.html` · `/list/privacy.html` | live 2026-12-08 (TikTok dev-app requirement; owner-reviewed boilerplate) |
-| Bluesky | https://bsky.app/profile/leftcoastgames.bsky.social | ✅ **connected to Postiz** — automation live |
-| YouTube | https://www.youtube.com/@LeftCoastGames | channel live; OAuth creds in server `.env` (2026-12-08); channel connect in Postiz pending |
-| TikTok | https://www.tiktok.com/@leftcoastgames3 | account live ("3" — @leftcoastgames is taken by an inert account; accepted) |
-| Instagram | https://www.instagram.com/leftcoastgames/ | live; **manual posting** until/unless the Meta API clears review |
-| Threads | https://www.threads.com/@leftcoastgames | live; **manual posting** (Meta Graph) |
+| Bluesky | https://bsky.app/profile/leftcoastgames.bsky.social | ✅ **connected to Postiz** — automation live · **first public post published 2026-12-08** (post/3n47q3yxoxa2t) · avatar live |
+| YouTube | https://www.youtube.com/@LeftCoastGames | **connected to Postiz** — video posts only (text+image not supported by the API) · avatar live |
+| TikTok | https://www.tiktok.com/@leftcoastgames3 | account live ("3" — @leftcoastgames taken, accepted) · **sandbox connected to Postiz 2026-12-08, pipeline proven** · production app **audit in review** (demo video uploaded) — public posting unlocks on approval · avatar live |
+| Instagram | https://www.instagram.com/leftcoastgames/ | live · **linked to the LCG Facebook Page + Business Suite 2026-12-09** · manual tier (Business Suite Planner) until the Meta dev app clears the new-account risk window · avatar live |
+| Threads | https://www.threads.com/@leftcoastgames | live · **linked in Business Suite 2026-12-09** · manual tier · avatar live |
 | Mastodon | TBD — instance approval pending | account created 2026-12-08; capture handle@instance here when approved |
 | itch.io | https://leftcoastgames.itch.io/ | company page live |
 | Steam | Pandora's Arcade — app **4766820** (store page live, itch-demo screenshots) · Numero — app **5834490** | partner onboarding complete (PartnerID 398536); publisher = "Left Coast Games"; $100/app fee at first submission |
 
+| Facebook Page | https://www.facebook.com/profile.php?id=61597521174441 | Page "Left Coast Games" created 2026-12-09 (phone-verified personal account — dunaway.io email tripped signup spam filter) · IG asset connected · avatar live |
+
 ## Dropped / skipped
 - **Discord** — dropped 2026-12-08 (owner decision). Flow C's Discord leg removed.
-- **Meta developer program** — dropped over video-selfie business verification,
-  then **restored same day** (selfie submitted from the phone, review pending).
-  Instagram/Threads stay manual until — if — the API clears app review.
+- **Meta developer program** — saga: business-verification selfie rejected → FB account disabled → decided to write off Meta → **relented**: new FB account created via phone number (dunaway.io email tripped the spam filter), Page + IG linked in Business Suite; **developer registration currently blocked by the new-account risk engine** (~48h seasoning, retry ~2026-12-11). Postiz IG/Threads automation resumes when it clears.
 - **X/Twitter** — skipped per strategy §5 (pay-per-use API; manual or nothing).
 - **Reddit** — manual-only per strategy §5 (account warming TBD).
 
@@ -61,7 +61,10 @@ brand registrations (§2).
 The logo chapter is closed — `brand/exports/` has every size. One sitting of clicks:
 - [ ] **TikTok** — `exports/radialpop/flat-button-1024.png` (opaque, squircle) → complete the draft dev app (icon was the last required field) → then TOS/privacy URLs are live at `dunaway.io/list/terms.html` + `/list/privacy.html` → Direct Post toggle → domain verification → save
 - [ ] **YouTube** — avatar: `radialpop/flat-button-256.png` on `leftcoastgames.lcg@gmail.com` channel; banner later (2560×1440 = new asset)
-- [ ] **Steam** — publisher avatar: `radialpop/flat-button-256.png` in Steamworks (Partner 398536)
-- [ ] **Website favicon** — `radialpop/flat-transparent-32.png` → SPACE_VECTOR PR (`site/` + `<link rel=icon>`)
+- [x] **TikTok app icon** — `flat-button-1024.png` uploaded to the dev app (history: Added App icon)
+- [ ] **Steam** — **no square publisher avatar exists in Steam's model** — the publisher homepage is auto-generated from released titles with a wide header banner; parked until first app ships
+- [x] **Website favicon** — `flat-transparent-32.png` + `apple-touch-icon.png` live on dunaway.io/list/ (SPACE_VECTOR `4b7a0bc`), all three pages linked
 - [ ] **itch.io** — `leftcoastgames.itch.io` profile avatar: `flat-button-256.png`
 - [ ] **Mastodon** — when the instance approves: avatar + capture the handle below
+- [ ] **Avatar sweep 2026-12-08: done** — Bluesky · IG · Threads · TikTok profile · Facebook Page · YouTube · itch.io all wearing `flat-button` PNGs; remaining: Mastodon (pending)
+- [ ] **Wide-assets session** — FB Page cover (820×312+) · YouTube banner (2560×1440) · Steam publisher homepage header (exists after first release): landscape compositions from globe stills + wordmark
