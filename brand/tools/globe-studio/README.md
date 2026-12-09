@@ -38,6 +38,13 @@ then `LCG.applyCrtPost` applies the tube-face effect (chromatic split,
 phosphor bloom, scanlines, vignette) and cuts the disc back out of
 transparency — frames are reused from the same palette's flat render.
 
+⚠️ **webp alpha trap:** ffmpeg's `libwebp_anim` at `-q:v < 100` quantizes the
+**alpha channel** into macroblocks — the smooth glow ramp renders as a
+rotating broken square in browsers. Alpha-carrying webps must be encoded at
+`-q:v 100` (the opaque white/black flavors are safe at 75 — their alpha is
+uniformly 255). If faint blocks ever appear, escalate the transparent webps
+to `-lossless 1` (≈2 MB/file).
+
 The loop is seamless by construction (tidal lock; frame 60 ≡ frame 0), 3.00s
 at 20 fps. Tune via flags: `--size 2048 --frames 120 --apng-size 512`,
 `--only a,b,c` for a colorway subset. The colorway set can also be narrowed
