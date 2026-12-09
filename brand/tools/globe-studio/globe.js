@@ -19,7 +19,7 @@ const PARAMS = {
   colorway: 'radialpop-flat',
   spinP: 3,            // s per revolution (= orbit period — tidal lock)
   atmo: 0.5, shine: 0.5, shineDir: -135, tilt: -20,
-  logoW: 0.46, latOff: 0, lonOff: 0, wrap: true,
+  logoW: 0.607, latOff: 0, lonOff: 0, wrap: true,
   crt: { split: 2, scanline: 0.78, vignette: 0.55, bloom: 0.35 },  // fullcrt globes
   shipOn: false,       // ship retired from the brand animation (recipe-locked)
   zoom: 1.1,           // scales planet + orbit together (whole orbit visible)
