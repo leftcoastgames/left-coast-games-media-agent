@@ -40,20 +40,25 @@ nothing automatically; delete stale files first if the set changed.
   Verification: transparent composited over its palette bg matches the
   button (flat/outline/fillstroke ≤3% fuzz AA-only; fullcrt differs only
   off-ink by design).
-- `exports/globe/` — hero stills from the globe pipeline (old mark; re-render
-  flagged as follow-up)
+- `exports/globe/` — hero stills from the globe pipeline: `globe-<palette>-<variant>-{512,1024}.png`,
+  16 × 2 (transparent, at the recipe's locked T; 2048 renders on demand)
 
-## Superseded — still in use by the globe pipeline
+## Superseded — safe to delete
 
 `logo-master.svg`, `logo-vaporwave.svg`, `logo-goldfoil.svg`,
 `logo-gameboy.svg`, `variants/`, and `tools/variant-gen.mjs` are the **old
-hand-drawn monogram** (superseded by lcg4). They remain because
-`tools/globe-studio/` + `globe-recipe.json` + `animations/` consume them.
-**Follow-up:** re-render the globe loops with the lcg4 flats (requires a
-recipe re-tune — lcg4 palettes have their own bg grounds).
+hand-drawn monogram** (superseded by lcg4). The globe pipeline now wears the
+lcg4 set — nothing consumes these anymore; kept only as history until the
+owner prunes them.
 
 ## Globe animation
 
-See `tools/globe-studio/README.md` — recipe in `globe-recipe.json`, hero
-stills in `exports/globe/`, loops in `animations/` (4 × WebM-alpha @1024 +
-animated WebP @512), headless renderer `render-loop.mjs`.
+The planet wears the **lcg4 set**: 16 loops (4 palettes × flat / outline /
+fillstroke / full CRT) in three background flavors each — **transparent**
+(webm VP9-alpha + animated webp), **white**, **black** (opaque, player-safe) —
+in `animations/`, hero stills in `exports/globe/`, and `preview.html` to view
+them all embedded (open it directly, or serve the repo root and browse to
+`/brand/animations/preview.html`). Recipe in `globe-recipe.json` (incl. the
+`crt` + `fill` + `flavors` blocks), headless renderer
+`tools/globe-studio/render-loop.mjs`, full docs in
+`tools/globe-studio/README.md`.

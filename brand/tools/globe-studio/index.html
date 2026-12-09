@@ -42,10 +42,30 @@
 <div id="panel">
   <h2>colorway</h2>
   <div class="row"><select id="c_colorway">
-    <option value="radialpop">Radial Pop (standard)</option>
-    <option value="vaporwave">Vaporwave (retro)</option>
-    <option value="goldfoil">Gold Foil (rainy day)</option>
-    <option value="gameboy">Gameboy (rainy day)</option>
+    <optgroup label="Radial Pop (standard)">
+      <option value="radialpop-flat" selected>flat</option>
+      <option value="radialpop-outline">outline</option>
+      <option value="radialpop-fillstroke">fill + stroke</option>
+      <option value="radialpop-fullcrt">full CRT (globe post)</option>
+    </optgroup>
+    <optgroup label="Vaporwave (retro)">
+      <option value="vaporwave-flat">flat</option>
+      <option value="vaporwave-outline">outline</option>
+      <option value="vaporwave-fillstroke">fill + stroke</option>
+      <option value="vaporwave-fullcrt">full CRT (globe post)</option>
+    </optgroup>
+    <optgroup label="Gold Foil (rainy day)">
+      <option value="goldfoil-flat">flat</option>
+      <option value="goldfoil-outline">outline</option>
+      <option value="goldfoil-fillstroke">fill + stroke</option>
+      <option value="goldfoil-fullcrt">full CRT (globe post)</option>
+    </optgroup>
+    <optgroup label="Gameboy (rainy day)">
+      <option value="gameboy-flat">flat</option>
+      <option value="gameboy-outline">outline</option>
+      <option value="gameboy-fillstroke">fill + stroke</option>
+      <option value="gameboy-fullcrt">full CRT (globe post)</option>
+    </optgroup>
   </select></div>
   <h2>planet</h2>
   <div class="row"><label>spin s/rev</label><input id="c_spin" type="range" min="2" max="12" step="0.25" value="3"><span class="val" id="v_spin"></span></div>
@@ -58,6 +78,11 @@
   <div class="row"><label>lat offset</label><input id="c_latoff" type="range" min="-0.25" max="0.25" step="0.01" value="0"><span class="val" id="v_latoff"></span></div>
   <div class="row"><label>lon offset</label><input id="c_lonoff" type="range" min="-0.30" max="0.30" step="0.01" value="0"><span class="val" id="v_lonoff"></span></div>
   <div class="row"><label>2nd copy (wrap)</label><input id="c_wrap" type="checkbox" checked></div>
+  <h2>crt post (fullcrt colorways)</h2>
+  <div class="row"><label>chroma split px</label><input id="c_crtsplit" type="range" min="0" max="6" step="0.5" value="2"><span class="val" id="v_crtsplit"></span></div>
+  <div class="row"><label>scanlines</label><input id="c_crtscan" type="range" min="0.5" max="1" step="0.02" value="0.78"><span class="val" id="v_crtscan"></span></div>
+  <div class="row"><label>vignette</label><input id="c_crtvig" type="range" min="0" max="1" step="0.05" value="0.55"><span class="val" id="v_crtvig"></span></div>
+  <div class="row"><label>phosphor bloom</label><input id="c_crtbloom" type="range" min="0" max="1" step="0.05" value="0.35"><span class="val" id="v_crtbloom"></span></div>
   <h2>ship — hub chevron</h2>
   <div class="row"><label>show ship</label><input id="c_ship" type="checkbox"></div>
   <div class="row"><label>ship color</label><input id="c_scolor" type="color" value="#33ff33"></div>
