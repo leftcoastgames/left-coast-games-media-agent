@@ -186,10 +186,16 @@ for (const name of names) {
     const webm = path.join(ANIM_DIR, `globe-${name}${suffix}.webm`);
     execFileSync('ffmpeg', ['-y', '-framerate', String(fps), '-i', path.join(srcDir, 'f%03d.png'),
       '-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-b:v', '3M', '-auto-alt-ref', '0', webm]);
+    /* transparent webp carries the alpha ramp — libwebp_anim's lossy alpha
+     * quantization at q<100 crushes it into macroblock squares (the opaque
+     * flavors have alpha=255 everywhere, nothing to quantize). q100 keeps
+     * the ramp clean; lossless is the bulletproof escalation if it ever
+     * shows faint blocks on some palette. */
+    const q = tag === 'transparent' ? 100 : 75;
     const webp = path.join(ANIM_DIR, `globe-${name}${suffix}-512.webp`);
     execFileSync('ffmpeg', ['-y', '-framerate', String(fps), '-i', path.join(srcDir, 'f%03d.png'),
       '-vf', `scale=${APNG_SIZE}:${APNG_SIZE}:flags=lanczos`, '-c:v', 'libwebp_anim',
-      '-lossless', '0', '-q:v', '75', '-loop', '0', webp]);
+      '-lossless', '0', '-q:v', q, '-loop', '0', webp]);
     return `${path.basename(webm)} ${mb(webm)}MB · ${path.basename(webp)} ${mb(webp)}MB`;
   };
   const doneMsg = [];
