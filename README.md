@@ -18,6 +18,7 @@ STRATEGY.md            the plan — single source of truth for what & why
 docs/runbook.md        the bring-up contract: step-by-step, gates included
 docs/server-notes.md   home-lab facts: disks, ports, tunnel, conventions, gotchas
 docs/channels.md       the brand-presence registry + platform checklists
+docs/current-tasks.md  the living checklist — what to check up on / write next
 infra/                 docker-compose.yml + .env.example + postgres init
                        + backup/ (nightly restic + pg_dump)
                        deploy target: server:~/opt/web/media/
