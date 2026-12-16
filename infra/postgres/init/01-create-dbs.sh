@@ -12,10 +12,10 @@
 set -eu
 
 psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" <<-EOSQL
-  CREATE DATABASE postiz;
-  CREATE DATABASE n8n;
-  CREATE DATABASE temporal;
-  CREATE DATABASE temporal_visibility;
+	CREATE DATABASE postiz;
+	CREATE DATABASE n8n;
+	CREATE DATABASE temporal;
+	CREATE DATABASE temporal_visibility;
 EOSQL
 
 echo "[lcg-init] databases ready: postiz n8n temporal temporal_visibility"

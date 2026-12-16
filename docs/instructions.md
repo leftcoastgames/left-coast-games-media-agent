@@ -1,6 +1,8 @@
-# instructions.md — Agent Rules for left_coast_games_media_agent
+# instructions.md — Agent Rules for left-coast-games-media-agent
 
 **mode: build**
+
+class: infra
 
 The universal law lives in `AGENTS.md` (the shared standards file this repo
 symlinks): boot order, comment law, the gate, the deploy ritual, secret law,

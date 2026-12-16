@@ -2,6 +2,7 @@
 .env
 *.env
 !.env.example
+deploy.local.json
 
 # media + captures live on the server (<media-mount> — see media/README.md)
 captures/

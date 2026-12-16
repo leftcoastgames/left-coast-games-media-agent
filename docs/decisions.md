@@ -1,4 +1,4 @@
-# decisions.md — left_coast_games_media_agent
+# decisions.md — left-coast-games-media-agent
 
 Rulings with dates and the why. Append-only; supersessions noted inline.
 
