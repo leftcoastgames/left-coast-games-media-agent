@@ -1,4 +1,4 @@
-# dev_log.md — left_coast_games_media_agent
+# dev_log.md — left-coast-games-media-agent
 
 Append-only. Dated entries: what changed and why — evidence, not law.
 

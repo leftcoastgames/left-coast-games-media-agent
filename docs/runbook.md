@@ -5,7 +5,7 @@ No service goes up out of order; no gate is skipped or marked done from memory.
 
 Deploy a change to the server:
 ```
-rsync -av --exclude .env ~/left_coast_games_media_agent/infra/ server:~/opt/web/media/
+rsync -av --exclude .env ~/left-coast-games-media-agent/infra/ server:~/opt/web/media/
 ```
 First-time on the server: `cp .env.example .env && chmod 600 .env`, fill secrets
 (`openssl rand -base64 24` / `48` per the comments), then bring up only the
