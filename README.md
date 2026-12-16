@@ -29,7 +29,7 @@ media/                 spec for the <media-mount> media tree
 
 ## Deploy model
 - This repo is the source of truth; the server copy is refreshed with
-  `rsync -av --exclude .env ~/left_coast_games_media_agent/infra/ server:~/opt/web/media/`
+  `rsync -av --exclude .env ~/left-coast-games-media-agent/infra/ server:~/opt/web/media/`
 - The real `.env` exists **only on the server** (`chmod 600`), generated from
   `infra/.env.example` with `openssl rand` — never committed, never rotated
   once Postiz is live (JWT_SECRET).
@@ -87,12 +87,12 @@ Uptime Kuma, Listmonk, Vaultwarden.
 - Platform uploads from the finished brand kit — checklist in
   [docs/channels.md](docs/channels.md#platform-uploads-from-the-brand-kit)
 
-## Git conventions (matches blackjacko / SPACE_VECTOR)
+## Git conventions (matches blackjacko / space-vector)
 Single `origin` remote — fetch from gitea, **push to both**:
 ```
-origin  gitea:owner/left_coast_games_media_agent.git   (fetch)
-        git@github.com:leftcoastgames/left_coast_games_media_agent.git (push)
-        gitea:owner/left_coast_games_media_agent.git   (push)
+origin  gitea:owner/left-coast-games-media-agent.git   (fetch)
+        git@github.com:leftcoastgames/left-coast-games-media-agent.git (push)
+        gitea:owner/left-coast-games-media-agent.git   (push)
 ```
 Branch: `main`. `git push` (no args) updates both remotes.
 

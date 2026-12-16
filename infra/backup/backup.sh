@@ -48,35 +48,35 @@ flock -n 9 || { say "already running — skipping"; exit 0; }
 
 # --- cap guard ---------------------------------------------------------------
 if [ -d "$REPO/data" ]; then
-  size=$(du -sb "$REPO" | cut -f1)
-  say "repo usage: $(du -sh "$REPO" | cut -f1)"
-  if [ "$size" -gt "$MAX_BYTES" ]; then say "REFUSING: repo exceeds 8 GiB cap — prune manually"; exit 1; fi
-  if [ "$size" -gt "$WARN_BYTES" ]; then say "WARNING: repo exceeds 5 GiB"; fi
+	size=$(du -sb "$REPO" | cut -f1)
+	say "repo usage: $(du -sh "$REPO" | cut -f1)"
+	if [ "$size" -gt "$MAX_BYTES" ]; then say "REFUSING: repo exceeds 8 GiB cap — prune manually"; exit 1; fi
+	if [ "$size" -gt "$WARN_BYTES" ]; then say "WARNING: repo exceeds 5 GiB"; fi
 fi
 
 # --- 1) database dumps (custom format, restorable via pg_restore) ------------
 for db in postiz n8n temporal temporal_visibility; do
-  if docker exec postgres pg_dump -U lcg -Fc -d "$db" > "$DUMPS/$db.dump" 2>"$DUMPS/$db.err"; then
-    say "dump $db OK ($(du -h "$DUMPS/$db.dump" | cut -f1))"
-  else
-    say "dump $db FAILED:"; cat "$DUMPS/$db.err"; exit 1
-  fi
+	if docker exec postgres pg_dump -U lcg -Fc -d "$db" > "$DUMPS/$db.dump" 2>"$DUMPS/$db.err"; then
+		say "dump $db OK ($(du -h "$DUMPS/$db.dump" | cut -f1))"
+	else
+		say "dump $db FAILED:"; cat "$DUMPS/$db.err"; exit 1
+	fi
 done
 find "$DUMPS" -name '*.dump' -mtime +7 -delete   # restic keeps the history
 
 # --- 2) restic backup --------------------------------------------------------
 "$RESTIC" backup \
-  "$MEDIA" \
-  "$BASE/services/n8n/config" \
-  "$BASE/services/postiz-config" \
-  "$BASE/captures" \
-  "$BASE/media" \
-  "$BASE/derivatives" \
-  --tag lcg-nightly 2>&1 | grep -E 'snapshot|Files:|Added|processed' | tail -5
+	"$MEDIA" \
+	"$BASE/services/n8n/config" \
+	"$BASE/services/postiz-config" \
+	"$BASE/captures" \
+	"$BASE/media" \
+	"$BASE/derivatives" \
+	--tag lcg-nightly 2>&1 | grep -E 'snapshot|Files:|Added|processed' | tail -5
 
 # --- 3) retention ------------------------------------------------------------
 "$RESTIC" forget \
-  --keep-daily "$KEEP_DAILY" --keep-weekly "$KEEP_WEEKLY" --keep-monthly "$KEEP_MONTHLY" \
-  --prune 2>&1 | tail -3
+	--keep-daily "$KEEP_DAILY" --keep-weekly "$KEEP_WEEKLY" --keep-monthly "$KEEP_MONTHLY" \
+	--prune 2>&1 | tail -3
 
 say "backup complete"
