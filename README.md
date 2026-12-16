@@ -94,4 +94,10 @@ origin  gitea:ssjmarx/left_coast_games_media_agent.git   (fetch)
         git@github.com:leftcoastgames/left_coast_games_media_agent.git (push)
         gitea:ssjmarx/left_coast_games_media_agent.git   (push)
 ```
-Branch: `main`. `git push` (no args) updates both private remotes.
+Branch: `main`. `git push` (no args) updates both remotes.
+
+## License
+
+- **Code & workflows**: GPL-3.0-or-later — see [`LICENSE`](LICENSE)
+- **Brand assets** (`brand/` — the logo set, exports, globe animations):
+  CC-BY-SA-4.0 — see [`LICENSE.ASSETS`](LICENSE.ASSETS)
