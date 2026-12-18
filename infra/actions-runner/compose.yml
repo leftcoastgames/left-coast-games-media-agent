@@ -1,0 +1,261 @@
+# The homelab CI runners — one self-hosted GitHub runner per fleet repo.
+# Compute for the fleet's Actions: the PR gate (AGENTS.md §9) runs HERE,
+# on this server, before anything merges or syncs anywhere.
+#
+# Tokens: .env (chmod 600, git-ignored) carries one registration token
+# per repo — minted with:
+#   gh api -X POST repos/leftcoastgames/<repo>/actions/runners/registration-token --jq .token
+# Credentials persist in the per-runner /data volume, so restarts and
+# recreates do NOT need fresh tokens unless a runner was REMOVED from
+# its repo (then re-mint and `docker compose up -d --force-recreate`).
+#
+# Upgrades: bump RUNNER_VERSION in .env, `docker compose pull && docker
+# compose up -d`. Labels: [self-hosted, linux, x64] — the fleet's
+# workflows pin these (see standards ci/ templates).
+#
+# Only the media-agent runner carries the docker socket (its check runs
+# `docker compose config`); every other runner is socketless.
+
+name: actions-runners
+
+services:
+  runner-standards:
+    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
+    restart: unless-stopped
+    environment:
+      RUNNER_SCOPE: repo
+      REPO_URL: https://github.com/leftcoastgames/standards
+      RUNNER_NAME: standards
+      RUNNER_LABELS: self-hosted,linux,x64
+      RUNNER_GROUP: homelab
+      RUNNER_TOKEN: ${STANDARDS_TOKEN}
+      RUNNER_WORKDIR: /work
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
+    volumes:
+      - /mnt/data/actions-runners/standards/work:/work
+      - /mnt/data/actions-runners/standards/data:/data
+
+  runner-blackjacko:
+    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
+    restart: unless-stopped
+    environment:
+      RUNNER_SCOPE: repo
+      REPO_URL: https://github.com/leftcoastgames/blackjacko
+      RUNNER_NAME: blackjacko
+      RUNNER_LABELS: self-hosted,linux,x64
+      RUNNER_GROUP: homelab
+      RUNNER_TOKEN: ${BLACKJACKO_TOKEN}
+      RUNNER_WORKDIR: /work
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
+    volumes:
+      - /mnt/data/actions-runners/blackjacko/work:/work
+      - /mnt/data/actions-runners/blackjacko/data:/data
+
+  runner-left-coast-games-media-agent:
+    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
+    restart: unless-stopped
+    environment:
+      RUNNER_SCOPE: repo
+      REPO_URL: https://github.com/leftcoastgames/left-coast-games-media-agent
+      RUNNER_NAME: left-coast-games-media-agent
+      RUNNER_LABELS: self-hosted,linux,x64
+      RUNNER_GROUP: homelab
+      RUNNER_TOKEN: ${MEDIA_AGENT_TOKEN}
+      RUNNER_WORKDIR: /work
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
+    volumes:
+      - /mnt/data/actions-runners/left-coast-games-media-agent/work:/work
+      - /mnt/data/actions-runners/left-coast-games-media-agent/data:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  runner-pykrieg:
+    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
+    restart: unless-stopped
+    environment:
+      RUNNER_SCOPE: repo
+      REPO_URL: https://github.com/leftcoastgames/pykrieg
+      RUNNER_NAME: pykrieg
+      RUNNER_LABELS: self-hosted,linux,x64
+      RUNNER_GROUP: homelab
+      RUNNER_TOKEN: ${PYKRIEG_TOKEN}
+      RUNNER_WORKDIR: /work
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
+    volumes:
+      - /mnt/data/actions-runners/pykrieg/work:/work
+      - /mnt/data/actions-runners/pykrieg/data:/data
+
+  runner-streamslop-digging-game:
+    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
+    restart: unless-stopped
+    environment:
+      RUNNER_SCOPE: repo
+      REPO_URL: https://github.com/leftcoastgames/streamslop-digging-game
+      RUNNER_NAME: streamslop-digging-game
+      RUNNER_LABELS: self-hosted,linux,x64
+      RUNNER_GROUP: homelab
+      RUNNER_TOKEN: ${STREAMSLOP_TOKEN}
+      RUNNER_WORKDIR: /work
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
+    volumes:
+      - /mnt/data/actions-runners/streamslop-digging-game/work:/work
+      - /mnt/data/actions-runners/streamslop-digging-game/data:/data
+
+  runner-cd50:
+    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
+    restart: unless-stopped
+    environment:
+      RUNNER_SCOPE: repo
+      REPO_URL: https://github.com/leftcoastgames/cd50
+      RUNNER_NAME: cd50
+      RUNNER_LABELS: self-hosted,linux,x64
+      RUNNER_GROUP: homelab
+      RUNNER_TOKEN: ${CD50_TOKEN}
+      RUNNER_WORKDIR: /work
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
+    volumes:
+      - /mnt/data/actions-runners/cd50/work:/work
+      - /mnt/data/actions-runners/cd50/data:/data
+
+  runner-kon-kon:
+    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
+    restart: unless-stopped
+    environment:
+      RUNNER_SCOPE: repo
+      REPO_URL: https://github.com/leftcoastgames/kon-kon
+      RUNNER_NAME: kon-kon
+      RUNNER_LABELS: self-hosted,linux,x64
+      RUNNER_GROUP: homelab
+      RUNNER_TOKEN: ${KONKON_TOKEN}
+      RUNNER_WORKDIR: /work
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
+    volumes:
+      - /mnt/data/actions-runners/kon-kon/work:/work
+      - /mnt/data/actions-runners/kon-kon/data:/data
+
+  runner-sand-game-with-n-body-gravity:
+    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
+    restart: unless-stopped
+    environment:
+      RUNNER_SCOPE: repo
+      REPO_URL: https://github.com/leftcoastgames/sand-game-with-n-body-gravity
+      RUNNER_NAME: sand-game-with-n-body-gravity
+      RUNNER_LABELS: self-hosted,linux,x64
+      RUNNER_GROUP: homelab
+      RUNNER_TOKEN: ${SANDGAME_TOKEN}
+      RUNNER_WORKDIR: /work
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
+    volumes:
+      - /mnt/data/actions-runners/sand-game-with-n-body-gravity/work:/work
+      - /mnt/data/actions-runners/sand-game-with-n-body-gravity/data:/data
+
+  runner-space-vector:
+    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
+    restart: unless-stopped
+    environment:
+      RUNNER_SCOPE: repo
+      REPO_URL: https://github.com/leftcoastgames/space-vector
+      RUNNER_NAME: space-vector
+      RUNNER_LABELS: self-hosted,linux,x64
+      RUNNER_GROUP: homelab
+      RUNNER_TOKEN: ${SPACEVECTOR_TOKEN}
+      RUNNER_WORKDIR: /work
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
+    volumes:
+      - /mnt/data/actions-runners/space-vector/work:/work
+      - /mnt/data/actions-runners/space-vector/data:/data
+
+  runner-witchgame:
+    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
+    restart: unless-stopped
+    environment:
+      RUNNER_SCOPE: repo
+      REPO_URL: https://github.com/leftcoastgames/witchgame
+      RUNNER_NAME: witchgame
+      RUNNER_LABELS: self-hosted,linux,x64
+      RUNNER_GROUP: homelab
+      RUNNER_TOKEN: ${WITCHGAME_TOKEN}
+      RUNNER_WORKDIR: /work
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
+    volumes:
+      - /mnt/data/actions-runners/witchgame/work:/work
+      - /mnt/data/actions-runners/witchgame/data:/data
+
+  runner-chess-the-rts:
+    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
+    restart: unless-stopped
+    environment:
+      RUNNER_SCOPE: repo
+      REPO_URL: https://github.com/leftcoastgames/chess-the-rts
+      RUNNER_NAME: chess-the-rts
+      RUNNER_LABELS: self-hosted,linux,x64
+      RUNNER_GROUP: homelab
+      RUNNER_TOKEN: ${CHESS_TOKEN}
+      RUNNER_WORKDIR: /work
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
+    volumes:
+      - /mnt/data/actions-runners/chess-the-rts/work:/work
+      - /mnt/data/actions-runners/chess-the-rts/data:/data
+
+  runner-crossroads:
+    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
+    restart: unless-stopped
+    environment:
+      RUNNER_SCOPE: repo
+      REPO_URL: https://github.com/leftcoastgames/crossroads
+      RUNNER_NAME: crossroads
+      RUNNER_LABELS: self-hosted,linux,x64
+      RUNNER_GROUP: homelab
+      RUNNER_TOKEN: ${CROSSROADS_TOKEN}
+      RUNNER_WORKDIR: /work
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
+    volumes:
+      - /mnt/data/actions-runners/crossroads/work:/work
+      - /mnt/data/actions-runners/crossroads/data:/data
+
+  runner-kotoralike:
+    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
+    restart: unless-stopped
+    environment:
+      RUNNER_SCOPE: repo
+      REPO_URL: https://github.com/leftcoastgames/kotoralike
+      RUNNER_NAME: kotoralike
+      RUNNER_LABELS: self-hosted,linux,x64
+      RUNNER_GROUP: homelab
+      RUNNER_TOKEN: ${KOTORALIKE_TOKEN}
+      RUNNER_WORKDIR: /work
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
+    volumes:
+      - /mnt/data/actions-runners/kotoralike/work:/work
+      - /mnt/data/actions-runners/kotoralike/data:/data
+
+  runner-pixelgame:
+    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
+    restart: unless-stopped
+    environment:
+      RUNNER_SCOPE: repo
+      REPO_URL: https://github.com/leftcoastgames/pixelgame
+      RUNNER_NAME: pixelgame
+      RUNNER_LABELS: self-hosted,linux,x64
+      RUNNER_GROUP: homelab
+      RUNNER_TOKEN: ${PIXELGAME_TOKEN}
+      RUNNER_WORKDIR: /work
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
+    volumes:
+      - /mnt/data/actions-runners/pixelgame/work:/work
+      - /mnt/data/actions-runners/pixelgame/data:/data
+
+  runner-vector-swarm:
+    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
+    restart: unless-stopped
+    environment:
+      RUNNER_SCOPE: repo
+      REPO_URL: https://github.com/leftcoastgames/vector-swarm
+      RUNNER_NAME: vector-swarm
+      RUNNER_LABELS: self-hosted,linux,x64
+      RUNNER_GROUP: homelab
+      RUNNER_TOKEN: ${VECTORSWARM_TOKEN}
+      RUNNER_WORKDIR: /work
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
+    volumes:
+      - /mnt/data/actions-runners/vector-swarm/work:/work
+      - /mnt/data/actions-runners/vector-swarm/data:/data
