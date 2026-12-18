@@ -183,10 +183,11 @@ GitHub runner per repo (15 services in `compose.yml`). Bring-up:
 
 Operations:
 
-- Runners persist registration in their `/data` volume — restarts and
-  recreates need nothing. Re-mint a token only after REMOVING a runner
-  from its repo (`docker compose down <service>` + the removal on
-  github, then fresh token + `--force-recreate`).
+- Registration lives inside each runner container — plain restarts keep
+  it. A RECREATE (compose up after a down) needs a fresh registration
+  token per repo: re-mint, update `.env`, `docker compose up -d
+  --force-recreate`. If a runner was REMOVED from its repo on github,
+  delete it there first, then re-mint.
 - Logs: `docker compose logs -f runner-<name>`.
 - **Escape hatch** — if the runners are down, merges block on required
   checks. Clear them temporarily by emptying `required_status_checks`
