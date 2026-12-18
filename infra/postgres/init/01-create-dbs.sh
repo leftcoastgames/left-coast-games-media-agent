@@ -1,7 +1,7 @@
 #!/bin/sh
 # Runs ONCE, on first init of an EMPTY postgres data dir (docker-entrypoint-initdb.d).
 # POSIX sh on purpose: the alpine image has no bash. Creates the per-service
-# databases inside the single shared postgres instance (STRATEGY.md §9).
+# databases inside the single shared postgres instance (docs/strategy.md §9).
 #
 # NOTE: temporal + temporal_visibility are pre-provisioned for the Postiz
 # v2.12.0+ canonical compose (Temporal workflow engine). If runbook step 4's
