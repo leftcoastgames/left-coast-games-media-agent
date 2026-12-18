@@ -7,7 +7,7 @@ fleet-wide); nightly backup ran 03:30:08 "backup complete" (6 snapshots);
 `/var/lib/{docker,containerd}` rollback copies **deleted**; postiz
 `:latest` currently = digest `sha256:0f9082b0…` (image built 2026-12-07).
 
-Docs map: `STRATEGY.md` = what & why · `docs/runbook.md` = how the stack
+Docs map: `docs/strategy.md` = what & why · `docs/runbook.md` = how the stack
 came up (gates passed — frozen) · `docs/channels.md` = platform registry ·
 **this file = the open queue**. The core stack (runbook steps 0–5) is
 complete; everything below is platform follow-through + the §7/§8 pipeline.
@@ -83,7 +83,7 @@ complete; everything below is platform follow-through + the §7/§8 pipeline.
   (YouTube is connected); heading "steps 0–2 done" under-labels; "Existing
   containers (15 …)" (29) — it is 21 now; add the 12-11 reboot fact.
 - [ ] `docs/runbook.md:144` — still says "connect … the Discord webhook";
-  Discord dropped 2026-12-08 (`docs/channels.md:25`). `STRATEGY.md` §5
+  Discord dropped 2026-12-08 (`docs/channels.md:25`). `docs/strategy.md` §5
   (line 137) and §8 Flow C (line 311) still list Discord too.
 - [ ] **Generic container names** (`postgres`, `redis`, `n8n`, `postiz`,
   `temporal*`) on the shared `web` network — collision risk if a future
