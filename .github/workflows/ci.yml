@@ -7,8 +7,8 @@ on:
 
 jobs:
   check:
-    name: check (compose config, backup script syntax)
-    runs-on: ubuntu-latest
+    name: check
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
       - name: Compose file validates
