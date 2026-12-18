@@ -23,3 +23,8 @@ Thumbs.db
 
 # machine settings — never committed
 .vscode/settings.json
+*.log
+*.pyc
+.coverage
+.coverage.*
+coverage.xml
