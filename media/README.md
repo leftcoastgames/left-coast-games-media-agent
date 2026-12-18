@@ -5,7 +5,7 @@ Everything big lives on the server's encrypted data disk, under the **user-owned
 
 ```
 /mnt/data/share/lcg/
-├── captures/                    # STRATEGY.md §7 stage 1 — capture bot output
+├── captures/                    # docs/strategy.md §7 stage 1 — capture bot output
 │   └── manifest.yaml            # ONE manifest, one entry per clip (the matcher's vocabulary)
 │   └── <game>/<scenario>/clip_NNN.mkv
 ├── media/
