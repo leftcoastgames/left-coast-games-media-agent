@@ -177,7 +177,7 @@ GitHub runner per repo (15 services in `compose.yml`). Bring-up:
 2. Fill `infra/actions-runner/.env` on the server (chmod 600 — see
    `env.example`; it lives only on the server, never committed).
 3. On the server:
-   `cd /mnt/data/actions-runners/infra && docker compose up -d`
+   `cd <media-mount>/actions-runners/infra && docker compose up -d`
 4. Verify: `gh api repos/leftcoastgames/<repo>/actions/runners` — each
    repo reports one `online` runner, labels `self-hosted,linux,x64`.
 
