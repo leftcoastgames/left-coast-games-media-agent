@@ -29,8 +29,6 @@ services:
       RUNNER_SCOPE: repo
       REPO_URL: https://github.com/leftcoastgames/standards
       RUNNER_NAME: standards
-      RUNNER_LABELS: self-hosted,linux,x64
-      RUNNER_GROUP: homelab
       RUNNER_TOKEN: ${STANDARDS_TOKEN}
       RUNNER_WORKDIR: /work
       CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
@@ -45,8 +43,6 @@ services:
       RUNNER_SCOPE: repo
       REPO_URL: https://github.com/leftcoastgames/blackjacko
       RUNNER_NAME: blackjacko
-      RUNNER_LABELS: self-hosted,linux,x64
-      RUNNER_GROUP: homelab
       RUNNER_TOKEN: ${BLACKJACKO_TOKEN}
       RUNNER_WORKDIR: /work
       CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
@@ -61,8 +57,6 @@ services:
       RUNNER_SCOPE: repo
       REPO_URL: https://github.com/leftcoastgames/left-coast-games-media-agent
       RUNNER_NAME: left-coast-games-media-agent
-      RUNNER_LABELS: self-hosted,linux,x64
-      RUNNER_GROUP: homelab
       RUNNER_TOKEN: ${MEDIA_AGENT_TOKEN}
       RUNNER_WORKDIR: /work
       CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
@@ -78,8 +72,6 @@ services:
       RUNNER_SCOPE: repo
       REPO_URL: https://github.com/leftcoastgames/pykrieg
       RUNNER_NAME: pykrieg
-      RUNNER_LABELS: self-hosted,linux,x64
-      RUNNER_GROUP: homelab
       RUNNER_TOKEN: ${PYKRIEG_TOKEN}
       RUNNER_WORKDIR: /work
       CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
@@ -94,8 +86,6 @@ services:
       RUNNER_SCOPE: repo
       REPO_URL: https://github.com/leftcoastgames/streamslop-digging-game
       RUNNER_NAME: streamslop-digging-game
-      RUNNER_LABELS: self-hosted,linux,x64
-      RUNNER_GROUP: homelab
       RUNNER_TOKEN: ${STREAMSLOP_TOKEN}
       RUNNER_WORKDIR: /work
       CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
@@ -110,8 +100,6 @@ services:
       RUNNER_SCOPE: repo
       REPO_URL: https://github.com/leftcoastgames/cd50
       RUNNER_NAME: cd50
-      RUNNER_LABELS: self-hosted,linux,x64
-      RUNNER_GROUP: homelab
       RUNNER_TOKEN: ${CD50_TOKEN}
       RUNNER_WORKDIR: /work
       CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
@@ -126,8 +114,6 @@ services:
       RUNNER_SCOPE: repo
       REPO_URL: https://github.com/leftcoastgames/kon-kon
       RUNNER_NAME: kon-kon
-      RUNNER_LABELS: self-hosted,linux,x64
-      RUNNER_GROUP: homelab
       RUNNER_TOKEN: ${KONKON_TOKEN}
       RUNNER_WORKDIR: /work
       CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
@@ -142,8 +128,6 @@ services:
       RUNNER_SCOPE: repo
       REPO_URL: https://github.com/leftcoastgames/sand-game-with-n-body-gravity
       RUNNER_NAME: sand-game-with-n-body-gravity
-      RUNNER_LABELS: self-hosted,linux,x64
-      RUNNER_GROUP: homelab
       RUNNER_TOKEN: ${SANDGAME_TOKEN}
       RUNNER_WORKDIR: /work
       CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
@@ -158,8 +142,6 @@ services:
       RUNNER_SCOPE: repo
       REPO_URL: https://github.com/leftcoastgames/space-vector
       RUNNER_NAME: space-vector
-      RUNNER_LABELS: self-hosted,linux,x64
-      RUNNER_GROUP: homelab
       RUNNER_TOKEN: ${SPACEVECTOR_TOKEN}
       RUNNER_WORKDIR: /work
       CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
@@ -174,8 +156,6 @@ services:
       RUNNER_SCOPE: repo
       REPO_URL: https://github.com/leftcoastgames/witchgame
       RUNNER_NAME: witchgame
-      RUNNER_LABELS: self-hosted,linux,x64
-      RUNNER_GROUP: homelab
       RUNNER_TOKEN: ${WITCHGAME_TOKEN}
       RUNNER_WORKDIR: /work
       CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
@@ -190,8 +170,6 @@ services:
       RUNNER_SCOPE: repo
       REPO_URL: https://github.com/leftcoastgames/chess-the-rts
       RUNNER_NAME: chess-the-rts
-      RUNNER_LABELS: self-hosted,linux,x64
-      RUNNER_GROUP: homelab
       RUNNER_TOKEN: ${CHESS_TOKEN}
       RUNNER_WORKDIR: /work
       CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
@@ -206,8 +184,6 @@ services:
       RUNNER_SCOPE: repo
       REPO_URL: https://github.com/leftcoastgames/crossroads
       RUNNER_NAME: crossroads
-      RUNNER_LABELS: self-hosted,linux,x64
-      RUNNER_GROUP: homelab
       RUNNER_TOKEN: ${CROSSROADS_TOKEN}
       RUNNER_WORKDIR: /work
       CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
@@ -222,8 +198,6 @@ services:
       RUNNER_SCOPE: repo
       REPO_URL: https://github.com/leftcoastgames/kotoralike
       RUNNER_NAME: kotoralike
-      RUNNER_LABELS: self-hosted,linux,x64
-      RUNNER_GROUP: homelab
       RUNNER_TOKEN: ${KOTORALIKE_TOKEN}
       RUNNER_WORKDIR: /work
       CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
@@ -238,8 +212,6 @@ services:
       RUNNER_SCOPE: repo
       REPO_URL: https://github.com/leftcoastgames/pixelgame
       RUNNER_NAME: pixelgame
-      RUNNER_LABELS: self-hosted,linux,x64
-      RUNNER_GROUP: homelab
       RUNNER_TOKEN: ${PIXELGAME_TOKEN}
       RUNNER_WORKDIR: /work
       CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
@@ -254,8 +226,6 @@ services:
       RUNNER_SCOPE: repo
       REPO_URL: https://github.com/leftcoastgames/vector-swarm
       RUNNER_NAME: vector-swarm
-      RUNNER_LABELS: self-hosted,linux,x64
-      RUNNER_GROUP: homelab
       RUNNER_TOKEN: ${VECTORSWARM_TOKEN}
       RUNNER_WORKDIR: /work
       CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /data
