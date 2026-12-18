@@ -10,7 +10,7 @@ memory duty, working agreements. This file adds the media agent's specifics.
 
 ## Canon
 
-- `STRATEGY.md` — the plan and ground rules (single source of truth for
+- `docs/strategy.md` — the plan and ground rules (single source of truth for
   what & why; AI is infrastructure only, nothing creative is AI-generated).
 - `docs/runbook.md` — the bring-up contract (steps + gates).
 - `docs/server-notes.md` — home-lab facts; `docs/channels.md` — the brand
@@ -31,4 +31,4 @@ docker compose -f infra/docker-compose.yml config -q
 - Deploy model: this repo is the source of truth; the server copy refreshes
   via rsync (see README §Deploy model). One service at a time, a passing
   gate between each.
-- No AI-generated creative content — ever (STRATEGY.md §1).
+- No AI-generated creative content — ever (docs/strategy.md §1).

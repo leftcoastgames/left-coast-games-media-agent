@@ -20,3 +20,6 @@ __pycache__/
 nohup.out
 .DS_Store
 Thumbs.db
+
+# machine settings — never committed
+.vscode/settings.json

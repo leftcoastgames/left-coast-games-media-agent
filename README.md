@@ -2,11 +2,11 @@
 
 Infrastructure and pipeline code for the LCG marketing/automation stack on the
 home lab (`server`, lab-host). The plan and ground rules live in
-[STRATEGY.md](STRATEGY.md); this repo turns §9 (home-lab architecture) into
+[docs/strategy.md](docs/strategy.md); this repo turns §9 (home-lab architecture) into
 reality — **one service at a time, with a passing test gate between each**
 (standing rule, applies to every session).
 
-## Ground rules (STRATEGY.md §1, restated)
+## Ground rules (docs/strategy.md §1, restated)
 $0/month · fully self-hosted · free/open licenses. AI is **infrastructure only**
 (pipeline code, workflow JSON, FFmpeg command generation, transcription timing,
 footage-selection proposals). Nothing creative is AI-generated; nothing renders
@@ -14,7 +14,7 @@ or publishes without human approval.
 
 ## Repo layout
 ```
-STRATEGY.md            the plan — single source of truth for what & why
+docs/strategy.md       the plan — single source of truth for what & why
 docs/runbook.md        the bring-up contract: step-by-step, gates included
 docs/server-notes.md   home-lab facts: disks, ports, tunnel, conventions, gotchas
 docs/channels.md       the brand-presence registry + platform checklists
@@ -55,7 +55,7 @@ Deferred to later roadmap phases: whisper, FFmpeg workers, matcher, Caddy,
 Uptime Kuma, Listmonk, Vaultwarden.
 
 ## Status
-- [x] Strategy (STRATEGY.md)
+- [x] Strategy (docs/strategy.md)
 - [x] Repo scaffold + git remotes (gitea + github)
 - [x] Step 0 (2026-12-08): docker data-root → `/srv/docker` + containerd root → `/srv/containerd`; media tree on `<media-mount>`; all 15 containers verified; tunnel answering — **rollback dirs `/var/lib/{docker,containerd}` kept until 2026-12-09, then delete**
 - [x] Step 1 (2026-12-08): postgres 18-alpine healthy; DBs `postiz`/`n8n`/`temporal`/`temporal_visibility` created by init script; restart-persistence proven
@@ -95,6 +95,13 @@ origin  gitea:owner/left-coast-games-media-agent.git   (fetch)
         gitea:owner/left-coast-games-media-agent.git   (push)
 ```
 Branch: `main`. `git push` (no args) updates both remotes.
+
+## Credits
+
+The media agent is built and operated by Corey Dunaway
+(corey@dunaway.io); every published creative is human-made — AI is
+infrastructure only (docs/strategy.md §1). The fleet conventions live
+in the [standards repo](https://github.com/leftcoastgames/standards).
 
 ## License
 

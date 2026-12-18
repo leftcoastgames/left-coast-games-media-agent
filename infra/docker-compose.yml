@@ -1,4 +1,4 @@
-# LCG media agent — home-lab service stack (STRATEGY.md §9)
+# LCG media agent — home-lab service stack (docs/strategy.md §9)
 # Source of truth: ~/left_coast_games_media_agent (pushed to gitea + github).
 # Deploy target:   server:~/opt/web/media/  (rsync infra/ there; real .env only on server).
 #
