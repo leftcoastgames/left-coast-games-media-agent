@@ -164,3 +164,34 @@ Checks (in order):
 - first snapshot `5404a17c`: .env + compose + 4 dumps + n8n key + postiz-config + media dirs
 - Gate 5: .env restore byte-identical · postiz dump → scratch DB 91/91 tables · n8n key in snapshot
 - cron `30 3 * * *` (corey) · retention 7d/4w/6m · cap warn 5 GiB / refuse 8 GiB
+
+---
+
+## The Actions runners (homelab CI)
+
+The fleet's compute: `infra/actions-runner/` runs one self-hosted
+GitHub runner per repo (15 services in `compose.yml`). Bring-up:
+
+1. On the workstation, mint a token per repo:
+   `gh api -X POST repos/leftcoastgames/<repo>/actions/runners/registration-token --jq .token`
+2. Fill `infra/actions-runner/.env` on the server (chmod 600 — see
+   `env.example`; it lives only on the server, never committed).
+3. On the server:
+   `cd /mnt/data/actions-runners/infra && docker compose up -d`
+4. Verify: `gh api repos/leftcoastgames/<repo>/actions/runners` — each
+   repo reports one `online` runner, labels `self-hosted,linux,x64`.
+
+Operations:
+
+- Runners persist registration in their `/data` volume — restarts and
+  recreates need nothing. Re-mint a token only after REMOVING a runner
+  from its repo (`docker compose down <service>` + the removal on
+  github, then fresh token + `--force-recreate`).
+- Logs: `docker compose logs -f runner-<name>`.
+- **Escape hatch** — if the runners are down, merges block on required
+  checks. Clear them temporarily by emptying `required_status_checks`
+  via `protect.sh` on the workstation, fix the runner, re-apply.
+- The runners run the fleet's PR gate (AGENTS.md §9) — keep this stack
+  up like the media stack itself.
+- media-agent's runner carries the docker socket (its check runs
+  `docker compose config`); every other runner is socketless.
