@@ -28,3 +28,6 @@ Thumbs.db
 .coverage
 .coverage.*
 coverage.xml
+
+# the runner tokens (compose .env, server-only)
+infra/actions-runner/.env
