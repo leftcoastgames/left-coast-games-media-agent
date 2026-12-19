@@ -11,10 +11,7 @@ jobs:
     runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
-      - name: Compose file validates
-        run: docker compose -f infra/docker-compose.yml config -q
-      - name: Backup script parses
-        run: bash -n infra/backup/backup.sh
+      - run: bash tools/check.sh
 
   secrets:
     uses: leftcoastgames/standards/.github/workflows/secrets-scan.yml@main
