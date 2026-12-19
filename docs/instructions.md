@@ -14,7 +14,8 @@ memory duty, working agreements. This file adds the media agent's specifics.
   what & why; AI is infrastructure only, nothing creative is AI-generated).
 - `docs/runbook.md` — the bring-up contract (steps + gates).
 - `docs/server-notes.md` — home-lab facts; `docs/channels.md` — the brand
-  registry; `docs/current_plan.md` — the living checklist.
+  registry; `docs/ROADMAP.md` — the horizon; the issue tracker — the
+  living queue (`gh issue list`).
 
 ## The check verb
 

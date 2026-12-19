@@ -1,0 +1,33 @@
+# Roadmap
+
+The dev flow (AGENTS.md §7) is a one-way street: brainstorm docs →
+this file (the standardized map) → feature issues (the atoms) → a
+feature branch (`standards/tools/pr.sh start <issue>`) → PR (the flow
+gate) → main. The stack docs keep their splits: `docs/strategy.md` =
+what & why · `docs/runbook.md` = the bring-up contract ·
+`docs/server-notes.md` = home-lab facts · `docs/channels.md` = the
+brand registry · this file = the horizon · the tracker = the atoms.
+
+## Now
+
+- [x] migrate to the tracker: this ROADMAP, the issues, the stub (#5)
+- [ ] P0: publish the YouTube OAuth consent screen to Production (#6)
+- [ ] P0: the Meta developer registration + the IG app (#7)
+- [ ] P0: the TikTok production audit (#8)
+- [ ] P0: the Mastodon instance approval + MASTODON_URL (#9)
+- [ ] P0: the backup posture — cap, derivatives, offsite (#10)
+- [ ] P0: pin Postiz to the digest (#11)
+
+## Next
+
+- [ ] P1: the config/doc drift sweep (#12)
+- [ ] P1: the presence items (owner clicks) (#13)
+- [ ] P1: the Steam Coming-Soon page + Next Fest registration (#14)
+- [ ] P1: the pipeline — capture, whisper, ffmpeg, assembler, matcher, n8n, postiz (#15)
+
+## Later
+
+- P2: the brand kit — build once (#16)
+- P2: the deferred services — Vaultwarden, Uptime Kuma, Listmonk, Caddy (#17)
+- the standing rule: one service/script at a time, a passing gate
+  before the next
