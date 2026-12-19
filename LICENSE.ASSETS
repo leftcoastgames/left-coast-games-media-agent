@@ -1,15 +1,112 @@
-# LICENSE.ASSETS — left_coast_games_media_agent
+# LICENSE.ASSETS - brand asset attributions
 
-## Original assets by Corey Dunaway — CC BY-SA 4.0
+All brand assets are self-made by Corey Dunaway and licensed
+CC-BY-SA-4.0 (the fleet asset law). The renders in brand/exports/
+are generated from these sources and carry the same license.
 
-Everything under `brand/` (the lcg4 logo set, exports, and globe
-animations) is original work, licensed under the Creative Commons
-Attribution-ShareAlike 4.0 International license.
-Full text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
-
-Per docs/strategy.md §1: no AI-generated images — every brand visual is
-designed by the owner.
-
-## Third-party assets
-
-None currently tracked.
+| Asset | Author | License | Source |
+|:---|:---|:---|:---|
+| brand/animations/globe-gameboy-fillstroke-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-gameboy-fillstroke-black-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-gameboy-fillstroke-white-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-gameboy-flat-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-gameboy-flat-black-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-gameboy-flat-white-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-gameboy-fullcrt-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-gameboy-fullcrt-black-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-gameboy-fullcrt-white-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-gameboy-outline-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-gameboy-outline-black-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-gameboy-outline-white-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-goldfoil-fillstroke-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-goldfoil-fillstroke-black-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-goldfoil-fillstroke-white-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-goldfoil-flat-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-goldfoil-flat-black-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-goldfoil-flat-white-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-goldfoil-fullcrt-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-goldfoil-fullcrt-black-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-goldfoil-fullcrt-white-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-goldfoil-outline-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-goldfoil-outline-black-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-goldfoil-outline-white-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-radialpop-fillstroke-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-radialpop-fillstroke-black-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-radialpop-fillstroke-white-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-radialpop-flat-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-radialpop-flat-black-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-radialpop-flat-white-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-radialpop-fullcrt-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-radialpop-fullcrt-black-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-radialpop-fullcrt-white-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-radialpop-outline-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-radialpop-outline-black-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-radialpop-outline-white-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-vaporwave-fillstroke-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-vaporwave-fillstroke-black-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-vaporwave-fillstroke-white-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-vaporwave-flat-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-vaporwave-flat-black-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-vaporwave-flat-white-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-vaporwave-fullcrt-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-vaporwave-fullcrt-black-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-vaporwave-fullcrt-white-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-vaporwave-outline-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-vaporwave-outline-black-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/animations/globe-vaporwave-outline-white-512.webp | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/gameboy/lcg4_01_flat_gameboy.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/gameboy/lcg4_01_flat_transparent_gameboy.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/gameboy/lcg4_02_outline_gameboy.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/gameboy/lcg4_02_outline_transparent_gameboy.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/gameboy/lcg4_03_fillstroke_gameboy.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/gameboy/lcg4_03_fillstroke_transparent_gameboy.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/gameboy/lcg4_13_fullcrt_gameboy.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/gameboy/lcg4_13_fullcrt_transparent_gameboy.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/goldfoil/lcg4_01_flat_goldfoil.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/goldfoil/lcg4_01_flat_transparent_goldfoil.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/goldfoil/lcg4_02_outline_goldfoil.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/goldfoil/lcg4_02_outline_transparent_goldfoil.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/goldfoil/lcg4_03_fillstroke_goldfoil.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/goldfoil/lcg4_03_fillstroke_transparent_goldfoil.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/goldfoil/lcg4_13_fullcrt_goldfoil.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/goldfoil/lcg4_13_fullcrt_transparent_goldfoil.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/radialpop/lcg4_01_flat_radialpop.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/radialpop/lcg4_01_flat_transparent_radialpop.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/radialpop/lcg4_02_outline_radialpop.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/radialpop/lcg4_02_outline_transparent_radialpop.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/radialpop/lcg4_03_fillstroke_radialpop.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/radialpop/lcg4_03_fillstroke_transparent_radialpop.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/radialpop/lcg4_13_fullcrt_radialpop.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/radialpop/lcg4_13_fullcrt_transparent_radialpop.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/sheets/sheet_gameboy.png | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/sheets/sheet_gameboy.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/sheets/sheet_goldfoil.png | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/sheets/sheet_goldfoil.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/sheets/sheet_radialpop.png | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/sheets/sheet_radialpop.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/sheets/sheet_vaporwave.png | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/sheets/sheet_vaporwave.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/vaporwave/lcg4_01_flat_transparent_vaporwave.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/vaporwave/lcg4_01_flat_vaporwave.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/vaporwave/lcg4_02_outline_transparent_vaporwave.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/vaporwave/lcg4_02_outline_vaporwave.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/vaporwave/lcg4_03_fillstroke_transparent_vaporwave.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/vaporwave/lcg4_03_fillstroke_vaporwave.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/vaporwave/lcg4_13_fullcrt_transparent_vaporwave.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/logo/vaporwave/lcg4_13_fullcrt_vaporwave.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/tools/globe-studio/lcg4_01_flat_transparent_gameboy.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/tools/globe-studio/lcg4_01_flat_transparent_goldfoil.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/tools/globe-studio/lcg4_01_flat_transparent_radialpop.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/tools/globe-studio/lcg4_01_flat_transparent_vaporwave.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/tools/globe-studio/lcg4_02_outline_transparent_gameboy.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/tools/globe-studio/lcg4_02_outline_transparent_goldfoil.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/tools/globe-studio/lcg4_02_outline_transparent_radialpop.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/tools/globe-studio/lcg4_02_outline_transparent_vaporwave.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/tools/globe-studio/lcg4_03_fillstroke_transparent_gameboy.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/tools/globe-studio/lcg4_03_fillstroke_transparent_goldfoil.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/tools/globe-studio/lcg4_03_fillstroke_transparent_radialpop.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/tools/globe-studio/lcg4_03_fillstroke_transparent_vaporwave.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/tools/globe-studio/lcg4_13_fullcrt_transparent_gameboy.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/tools/globe-studio/lcg4_13_fullcrt_transparent_goldfoil.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/tools/globe-studio/lcg4_13_fullcrt_transparent_radialpop.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
+| brand/tools/globe-studio/lcg4_13_fullcrt_transparent_vaporwave.svg | Corey Dunaway | CC-BY-SA-4.0 | self-made |
