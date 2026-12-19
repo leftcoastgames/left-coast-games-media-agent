@@ -4,6 +4,8 @@
 
 class: infra
 
+gates: tests on, map on, comments on, a11y stub(#19), credits on
+
 The universal law lives in `AGENTS.md` (the shared standards file this repo
 symlinks): boot order, comment law, the gate, the deploy ritual, secret law,
 memory duty, working agreements. This file adds the media agent's specifics.
@@ -20,9 +22,15 @@ memory duty, working agreements. This file adds the media agent's specifics.
 ## The check verb
 
 ```sh
-bash -n infra/backup/backup.sh
-docker compose -f infra/docker-compose.yml config -q
+bash tools/check.sh
 ```
+
+One verb, the universal families (AGENTS.md §3): the stack validates
+(`bash -n` on the backup script, `docker compose config`), the shell
+skin audits (`tools/shell_lint.py`), the docs map stays fresh
+(`tools/docs_map.py --check`), the brand ledger is complete
+(`tools/asset_attribution_check.py --generated brand/exports`), and
+`a11y` rides as the stub (#19).
 
 ## Repo-specific laws
 
