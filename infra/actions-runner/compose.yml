@@ -131,6 +131,12 @@ services:
       RUNNER_WORKDIR: /work
     volumes:
       - /mnt/data/share/actions-runners/space-vector/work:/work
+      # the release path (issue #23, ruled 2026-12-19): tagged releases ship
+      # builds straight into the live web root — nginx serves this bind mount,
+      # so the copy IS the deploy. This is the ONLY runner with it, and it is
+      # read-write for exactly that reason. rollback path: space-vector's
+      # deploy.sh, run by hand.
+      - /home/ssjmarx/opt/web:/srv/web:rw
 
   runner-witchgame:
     image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
