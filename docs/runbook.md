@@ -202,3 +202,12 @@ Operations:
   that one runner (`docker compose up -d --force-recreate
   runner-space-vector`) re-attaches it; nothing else in the stack
   mounts the web root.
+- **The gitea side is a PULL-mirror fleet** (#26, ruled 2026-12-19):
+  every repo on gitea (user `ssjmarx`) is a read-only mirror of its
+  github twin, 10m interval — nothing pushes to gitea anymore. The
+  merge verb pokes the `mirror-sync` API for immediacy; the pull
+  catches up regardless. Migration ritual (if ever needed again):
+  PATCH-rename the repo to `<name>-old` → POST `/repos/migrate`
+  (mirror=true, interval=10m, clone the public github URL, owner as
+  STRING) → mirror-sync → verify branch parity → delete the `-old`.
+  Branch protection on gitea is moot (sync writes bypass it).
