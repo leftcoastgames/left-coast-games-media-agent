@@ -196,3 +196,9 @@ Operations:
   up like the media stack itself.
 - media-agent's runner carries the docker socket (its check runs
   `docker compose config`); every other runner is socketless.
+- **The space-vector runner carries `/srv/web` (rw)** — the live web
+  root bind mount. Tagged releases of space-vector ship builds straight
+  into it (the copy IS the deploy; nginx serves the mount). Recreating
+  that one runner (`docker compose up -d --force-recreate
+  runner-space-vector`) re-attaches it; nothing else in the stack
+  mounts the web root.
