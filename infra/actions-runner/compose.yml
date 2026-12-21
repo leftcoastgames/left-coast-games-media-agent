@@ -130,7 +130,9 @@ services:
       RUNNER_TOKEN: ${SPACEVECTOR_TOKEN}
       RUNNER_WORKDIR: /work
     volumes:
-      - /mnt/data/share/actions-runners/space-vector/work:/work
+      # the runner's work dir rides the data root; the release bind mount
+      # (below) rides the deploy home — both come from the server's .env
+      - ${LCG_RUNNERS_ROOT:?required}/space-vector/work:/work
       # the release path (issue #23, ruled 2026-12-19): tagged releases ship
       # builds straight into the live web root — nginx serves this bind mount,
       # so the copy IS the deploy. This is the ONLY runner with it, and it is
