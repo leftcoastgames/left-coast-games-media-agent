@@ -59,7 +59,7 @@ Uptime Kuma, Listmonk, Vaultwarden.
 - [x] Repo scaffold + git remotes (gitea + github)
 - [x] Step 0 (2026-12-08): docker data-root → `/srv/docker` + containerd root → `/srv/containerd`; media tree on `<media-mount>`; all 15 containers verified; tunnel answering — **rollback dirs `/var/lib/{docker,containerd}` kept until 2026-12-09, then delete**
 - [x] Step 1 (2026-12-08): postgres 18-alpine healthy; DBs `postiz`/`n8n`/`temporal`/`temporal_visibility` created by init script; restart-persistence proven
-- [x] Step 2 (2026-12-08): redis 7-alpine healthy; AOF on (appendonlydir on /mnt/data); SET/GET survived restart
+- [x] Step 2 (2026-12-08): redis 7-alpine healthy; AOF on (appendonlydir on the media mount); SET/GET survived restart
 - [x] Step 3 (2026-12-08): n8n 3.4.5 postgres-backed; owner account + test workflow live; credentials survived restart; editor behind Cloudflare Access (`Me Only`) with webhook-path **Bypass** carve-out; `N8N_PROTOCOL=https`
 - [x] Step 4 (2026-12-08): postiz (canonical v2.12 single-origin, container port 5000) + temporal (shared-postgres, no ES) healthy; owner onboarded; `DISABLE_REGISTRATION=true`; **Bluesky connected** (`@leftcoastgames.bsky.social`); draft post created, nothing published; `/uploads` Bypass + `Me Only` Access apps live
 - [x] Step 5 (2026-12-08): backups wired & **proven** — restic repo
@@ -72,7 +72,7 @@ Uptime Kuma, Listmonk, Vaultwarden.
 
 ## Backups (Step 5 essentials)
 - Script: `infra/backup/backup.sh` → deployed `server:~/opt/web/media/backup/`
-- Repo: `<media-mount>/backups/restic` · password: `~/opt/web/media/backup/backup-password` (mode 600, on-box only)
+- Repo: `<media-mount>/backups/restic` · password file: on-box only (mode 600, never in git)
 - Cron: `30 3 * * *` as corey · retention 7d/4w/6m · cap warn 5 GiB / refuse 8 GiB
 - restic binary: vendored static build (0.20.0, sha256-verified) at `~/opt/web/media/backup/bin/restic` — no apt needed
 - Manual restore: `RESTIC_REPOSITORY=… RESTIC_PASSWORD_FILE=… restic restore latest --target /tmp`

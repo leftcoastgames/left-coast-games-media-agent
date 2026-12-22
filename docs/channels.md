@@ -36,9 +36,8 @@ mode 600 — record in the Vaultwarden LCG collection when it exists, §3).
 | Steamworks | PartnerID 398536 | done — publisher name set on both apps |
 
 ## Google identity
-`leftcoastgames.lcg@gmail.com` — dedicated brand account (channel owner, Cloud
-project owner). Forwarding → protonmail: done. Never attach personal mail to
-brand registrations (§2).
+The brand's Google account (address in `shared/home-lab/`) owns the channel
+and the Cloud project. Never attach personal mail to brand registrations (§2).
 
 ## Campaign notes
 - **Numero (app 5834490) is the first real campaign target** — nearly complete.
@@ -54,13 +53,13 @@ brand registrations (§2).
 ## Infra identities (private)
 - Postiz `https://postiz.dunaway.io` — owner onboarded, registration closed
 - n8n `https://n8n.dunaway.io` — licensed, owner account live
-- This repo: `git.dunaway.io/owner/left_coast_games_media_agent` + GitHub mirror
-- Website repo: `git.dunaway.io/owner/SPACE_VECTOR` + GitHub mirror
+- This repo: GitHub (canonical) + the private gitea pull-mirror (topology in `shared/gitea.env`)
+- Website repo: same twin pattern (space-vector)
 
 ## Platform uploads from the brand kit
 The logo chapter is closed — `brand/exports/` has every size. One sitting of clicks:
 - [ ] **TikTok** — `exports/radialpop/flat-button-1024.png` (opaque, squircle) → complete the draft dev app (icon was the last required field) → then TOS/privacy URLs are live at `dunaway.io/list/terms.html` + `/list/privacy.html` → Direct Post toggle → domain verification → save
-- [ ] **YouTube** — avatar: `radialpop/flat-button-256.png` on `leftcoastgames.lcg@gmail.com` channel; banner later (2560×1440 = new asset)
+- [ ] **YouTube** — avatar: `radialpop/flat-button-256.png` on the brand Google account's channel; banner later (2560×1440 = new asset)
 - [x] **TikTok app icon** — `flat-button-1024.png` uploaded to the dev app (history: Added App icon)
 - [ ] **Steam** — **no square publisher avatar exists in Steam's model** — the publisher homepage is auto-generated from released titles with a wide header banner; parked until first app ships
 - [x] **Website favicon** — `flat-transparent-32.png` + `apple-touch-icon.png` live on dunaway.io/list/ (SPACE_VECTOR `4b7a0bc`), all three pages linked

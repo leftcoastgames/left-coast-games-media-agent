@@ -17,8 +17,8 @@
 # Only the media-agent runner carries the docker socket (its check runs
 # `docker compose config`); every other runner is socketless.
 #
-# Workdirs live under <media-mount>/actions-runners/ (the owner-owned
-# share — the /mnt/data root is root-only).
+# Workdirs live under ${LCG_RUNNERS_ROOT} (the owner-owned share on the
+# data disk — see infra/.env.example).
 
 name: actions-runners
 
@@ -33,7 +33,7 @@ services:
       RUNNER_TOKEN: ${STANDARDS_TOKEN}
       RUNNER_WORKDIR: /work
     volumes:
-      - <media-mount>/actions-runners/standards/work:/work
+      - ${LCG_RUNNERS_ROOT:?required}/standards/work:/work
 
   runner-blackjacko:
     image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
@@ -45,7 +45,7 @@ services:
       RUNNER_TOKEN: ${BLACKJACKO_TOKEN}
       RUNNER_WORKDIR: /work
     volumes:
-      - <media-mount>/actions-runners/blackjacko/work:/work
+      - ${LCG_RUNNERS_ROOT:?required}/blackjacko/work:/work
 
   runner-left-coast-games-media-agent:
     image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
@@ -57,7 +57,7 @@ services:
       RUNNER_TOKEN: ${MEDIA_AGENT_TOKEN}
       RUNNER_WORKDIR: /work
     volumes:
-      - <media-mount>/actions-runners/left-coast-games-media-agent/work:/work
+      - ${LCG_RUNNERS_ROOT:?required}/left-coast-games-media-agent/work:/work
       - /var/run/docker.sock:/var/run/docker.sock
 
   runner-pykrieg:
@@ -70,7 +70,7 @@ services:
       RUNNER_TOKEN: ${PYKRIEG_TOKEN}
       RUNNER_WORKDIR: /work
     volumes:
-      - <media-mount>/actions-runners/pykrieg/work:/work
+      - ${LCG_RUNNERS_ROOT:?required}/pykrieg/work:/work
 
   runner-streamslop-digging-game:
     image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
@@ -82,7 +82,7 @@ services:
       RUNNER_TOKEN: ${STREAMSLOP_TOKEN}
       RUNNER_WORKDIR: /work
     volumes:
-      - <media-mount>/actions-runners/streamslop-digging-game/work:/work
+      - ${LCG_RUNNERS_ROOT:?required}/streamslop-digging-game/work:/work
 
   runner-cd50:
     image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
@@ -94,7 +94,7 @@ services:
       RUNNER_TOKEN: ${CD50_TOKEN}
       RUNNER_WORKDIR: /work
     volumes:
-      - <media-mount>/actions-runners/cd50/work:/work
+      - ${LCG_RUNNERS_ROOT:?required}/cd50/work:/work
 
   runner-kon-kon:
     image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
@@ -106,7 +106,7 @@ services:
       RUNNER_TOKEN: ${KONKON_TOKEN}
       RUNNER_WORKDIR: /work
     volumes:
-      - <media-mount>/actions-runners/kon-kon/work:/work
+      - ${LCG_RUNNERS_ROOT:?required}/kon-kon/work:/work
 
   runner-sand-game-with-n-body-gravity:
     image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
@@ -118,7 +118,7 @@ services:
       RUNNER_TOKEN: ${SANDGAME_TOKEN}
       RUNNER_WORKDIR: /work
     volumes:
-      - <media-mount>/actions-runners/sand-game-with-n-body-gravity/work:/work
+      - ${LCG_RUNNERS_ROOT:?required}/sand-game-with-n-body-gravity/work:/work
 
   runner-space-vector:
     image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
@@ -150,7 +150,7 @@ services:
       RUNNER_TOKEN: ${WITCHGAME_TOKEN}
       RUNNER_WORKDIR: /work
     volumes:
-      - <media-mount>/actions-runners/witchgame/work:/work
+      - ${LCG_RUNNERS_ROOT:?required}/witchgame/work:/work
 
   runner-chess-the-rts:
     image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
@@ -162,7 +162,7 @@ services:
       RUNNER_TOKEN: ${CHESS_TOKEN}
       RUNNER_WORKDIR: /work
     volumes:
-      - <media-mount>/actions-runners/chess-the-rts/work:/work
+      - ${LCG_RUNNERS_ROOT:?required}/chess-the-rts/work:/work
 
   runner-crossroads:
     image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
@@ -174,7 +174,7 @@ services:
       RUNNER_TOKEN: ${CROSSROADS_TOKEN}
       RUNNER_WORKDIR: /work
     volumes:
-      - <media-mount>/actions-runners/crossroads/work:/work
+      - ${LCG_RUNNERS_ROOT:?required}/crossroads/work:/work
 
   runner-kotoralike:
     image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
@@ -186,7 +186,7 @@ services:
       RUNNER_TOKEN: ${KOTORALIKE_TOKEN}
       RUNNER_WORKDIR: /work
     volumes:
-      - <media-mount>/actions-runners/kotoralike/work:/work
+      - ${LCG_RUNNERS_ROOT:?required}/kotoralike/work:/work
 
   runner-pixelgame:
     image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
@@ -198,7 +198,7 @@ services:
       RUNNER_TOKEN: ${PIXELGAME_TOKEN}
       RUNNER_WORKDIR: /work
     volumes:
-      - <media-mount>/actions-runners/pixelgame/work:/work
+      - ${LCG_RUNNERS_ROOT:?required}/pixelgame/work:/work
 
   runner-vector-swarm:
     image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
@@ -210,4 +210,4 @@ services:
       RUNNER_TOKEN: ${VECTORSWARM_TOKEN}
       RUNNER_WORKDIR: /work
     volumes:
-      - <media-mount>/actions-runners/vector-swarm/work:/work
+      - ${LCG_RUNNERS_ROOT:?required}/vector-swarm/work:/work
