@@ -82,7 +82,8 @@ services:
       - N8N_PROTOCOL=${N8N_PROTOCOL}
       - WEBHOOK_URL=https://${N8N_HOST}/
     volumes:
-      # corey is uid 1000 on the server == container's `node` user; perms just work
+      # the container's `node` user matches the host account, so bind-mount
+      # perms just work
       - ${LCG_DATA_ROOT}/n8n:/home/node/.n8n
     depends_on:
       postgres:
