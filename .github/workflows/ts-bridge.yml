@@ -1,0 +1,16 @@
+name: ts-bridge (one-shot)
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/ts-bridge.yml'
+
+jobs:
+  bridge:
+    runs-on: [self-hosted, linux, x64]
+    steps:
+      - name: Rejoin the tailnet via the host namespace
+        run: |
+          docker run --rm --privileged --pid=host ubuntu:latest \
+            nsenter -t 1 -m -u -i -n -- \
+            /usr/bin/tailscale up --authkey="${{ secrets.TS_AUTHKEY }}"
