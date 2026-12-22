@@ -20,14 +20,15 @@ containerd** (`docker info` → `driver-type: io.containerd.snapshotter.v1`;
 dockerd connects to `/run/containerd/containerd.sock`, shims run in namespace
 `moby`). Image + snapshot content therefore lives in **`/var/lib/containerd`**,
 NOT under `/var/lib/docker` — moving Docker's data-root alone would leave the
-squeeze in place. `/var` has 3.2G free; the new stack needs ~4G+ of images.
-`/srv` has 197G free, ext4 `rw,relatime` (no noexec). LVM has no free extents,
-so growing `/var` is not an option.
+squeeze in place. The var filesystem is too small for the new stack's ~4G+
+of images and LVM has no free extents to grow it — the move is the fix.
+The target filesystem is large, ext4 `rw,relatime` (no noexec); verify both
+facts at bring-up (`df -h`, `findmnt -T /srv`).
 
 Pre-verified 2026-12-08: `/etc/docker/daemon.json` absent ·
 `/etc/containerd/config.toml` is the stock file with `root` commented out ·
 `rsync` installed · live-restore OFF → expect a **1–2 min full-stack blip**
-(all 15 containers, mail, tunnel, Portainer UI). Pick a quiet moment.
+(the whole stack, mail, tunnel, Portainer UI). Pick a quiet moment.
 
 Owner pastes into their ssh session:
 ```bash
@@ -48,24 +49,25 @@ rename to `*.old` only after Gate 0 passes; delete after a day of confidence.
 
 **Gate 0** (as corey, read-only):
 - `docker info --format '{{.DockerRootDir}}'` → `/srv/docker`
-- `docker ps --format '{{.Names}}' | wc -l` → 15 · `docker images | wc -l` → 13
-  (image count proves the containerd content moved)
+- container + image counts match the pre-move census (the image count
+  proves the containerd content moved)
 - `docker volume inspect portainer_data --format '{{.Mountpoint}}'` → under
   `/srv/docker/…` (named volumes re-resolve at the new root — Portainer state OK)
-- tunnel answers: `curl -sI https://dunaway.io`, `git.dunaway.io`,
-  `mail.dunaway.io` (full ingress map recorded in server-notes / cloudflared logs)
-- **owner eyeball:** log into Portainer (admin.dunaway.io) → environment still
-  lists the same 15 containers
-- `df -h /var` usage dropped ~2.5G · `docker run --rm hello-world` pulls to /srv
+- tunnel answers on the public hostnames (the ingress map is recorded in
+  `shared/home-lab/server-notes.md`)
+- **owner eyeball:** log into Portainer → the environment still lists the
+  same containers as the pre-move census
+- `df -h /var` usage dropped (check the delta against the pre-move reading) ·
+  `docker run --rm hello-world` pulls to /srv
 
 **Step 0b — media tree (corey, no sudo):**
 ```bash
 mkdir -p <media-mount>/{captures,media/devlogs,media/shorts,derivatives,services/{postgres,redis,n8n,postiz-uploads,postiz-config}}
 ```
 
-**Edge case (future note):** if `/mnt/data` ever looks empty/wrong after a boot
-(failed unlock), DON'T `docker compose up` anything binding into it — a missing
-mount would let postgres init a fresh cluster. `findmnt /mnt/data` first.
+**Edge case (future note):** if the media mount ever looks empty/wrong after
+a boot (failed unlock), DON'T `docker compose up` anything binding into it —
+a missing mount would let postgres init a fresh cluster. `findmnt` it first.
 
 ---
 
@@ -177,7 +179,7 @@ GitHub runner per repo (15 services in `compose.yml`). Bring-up:
 2. Fill `infra/actions-runner/.env` on the server (chmod 600 — see
    `env.example`; it lives only on the server, never committed).
 3. On the server:
-   `cd /mnt/data/share/actions-runners/infra && docker compose up -d`
+   `cd "$LCG_RUNNERS_ROOT"/infra && docker compose up -d`
 4. Verify: `gh api repos/leftcoastgames/<repo>/actions/runners` — each
    repo reports one `online` runner, labels `self-hosted,linux,x64`.
 

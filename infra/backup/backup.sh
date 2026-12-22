@@ -15,7 +15,7 @@
 # Deliberately NOT backed up: raw pg cluster (restored from dumps), redis
 # (queues rebuild), postiz-uploads + derivatives outputs (transient).
 #
-# Space cap (repo lives on /mnt/data): WARN at 5 GiB, REFUSE at 8 GiB.
+# Space cap (repo lives on the media mount): WARN at 5 GiB, REFUSE at 8 GiB.
 # Retention: 7 daily / 4 weekly / 6 monthly, then prune.
 # =============================================================================
 set -euo pipefail
