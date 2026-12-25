@@ -11,6 +11,7 @@ jobs:
     runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
+      - uses: leftcoastgames/standards/.github/actions/sibling-tools@main
       - run: bash tools/check.sh
 
   secrets:
