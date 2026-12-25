@@ -188,6 +188,18 @@ services:
     volumes:
       - ${LCG_RUNNERS_ROOT:?required}/pywar/work:/work
 
+  runner-home-lab:
+    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
+    restart: unless-stopped
+    environment:
+      RUNNER_SCOPE: repo
+      REPO_URL: https://github.com/leftcoastgames/home-lab
+      RUNNER_NAME: home-lab
+      RUNNER_TOKEN: ${HOMELAB_TOKEN}
+      RUNNER_WORKDIR: /work
+    volumes:
+      - ${LCG_RUNNERS_ROOT:?required}/home-lab/work:/work
+
   runner-vector-swarm:
     image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
     restart: unless-stopped
