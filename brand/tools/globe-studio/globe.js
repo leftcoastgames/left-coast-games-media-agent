@@ -1,12 +1,7 @@
-/* globe.js — LCG monogram planet + tidally-locked chevron orbit.
- *
- * The logo maps as ONE plaque: the actual master SVG rasterized onto the
- * sphere's face (ground fill + logo square), rotating through view. The ship
- * is a verbatim port of the hub player: drawHull (5-point platinumbelt
- * chevron) + drawEngineFlame (stroked triangle, 3-size flicker @ 12.5Hz).
- *
- * SPACE_VECTOR contract: makeColorways / loadLogo / paintPlaqueEquirect /
- * paintFrame / hullPoints / shipPose / hash are scene-agnostic.
+/**
+ * globe.js — LCG monogram planet + tidally-locked chevron orbit.
+ * Produces: the Phaser scene — bake/render loop, ship draw, CRT post, export — pure in (params, T).
+ * Consumes: LCG (lcg-core.js) and the canvas-2D export twins.
  */
 /* The LCG module lives in lcg-core.js (loaded before this script). */
 'use strict';
@@ -37,6 +32,7 @@ const FILL = 0.84;       // planet fills 84% of the bake canvas — glow fits
 let game;
 const state = { T: 0, paused: false, eData: null, ew: 0, eh: 0, baking: false };
 
+/** The mulberry32 seeded PRNG — deterministic per seed. */
 function mulberry32(a) {
   return function () {
     a |= 0; a = (a + 0x6D2B79F5) | 0;
@@ -45,6 +41,7 @@ function mulberry32(a) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+/** Bake the starfield once onto a canvas texture and lay it at depth 0. */
 function makeStars(scene) {
   const cv = document.createElement('canvas');
   cv.width = VIEW; cv.height = VIEW;
@@ -60,7 +57,7 @@ function makeStars(scene) {
   return scene.add.image(VIEW / 2, VIEW / 2, 'stars').setDepth(0);
 }
 
-/* verbatim hub drawHull + drawEngineFlame on Phaser Graphics (per-frame) */
+/** The hub's drawHull on Phaser Graphics — the per-frame ship outline. */
 function drawHullG(g, x, y, angle, scale, color) {
   const c = Math.cos(angle), s = Math.sin(angle);
   const pts = LCG.hullPoints(scale);
@@ -72,6 +69,7 @@ function drawHullG(g, x, y, angle, scale, color) {
       x + b[0] * c - b[1] * s, y + b[0] * s + b[1] * c);
   }
 }
+/** The hub's drawEngineFlame on Graphics — 3-size flicker at 12.5Hz. */
 function drawEngineFlameG(g, x, y, angle, scale, spool, t) {
   if (spool <= 0.02) return;
   const c = Math.cos(angle), s = Math.sin(angle);
@@ -84,7 +82,7 @@ function drawEngineFlameG(g, x, y, angle, scale, spool, t) {
   g.lineBetween(a[0], a[1], apex[0], apex[1]);
   g.lineBetween(apex[0], apex[1], b[0], b[1]);
 }
-/* canvas-2D twins for exports — identical math */
+/** The canvas-2D twin of drawHullG for exports — identical math. */
 function drawHullC(ctx, x, y, angle, scale, color) {
   const c = Math.cos(angle), s = Math.sin(angle);
   const pts = LCG.hullPoints(scale);
@@ -97,6 +95,7 @@ function drawHullC(ctx, x, y, angle, scale, color) {
   ctx.closePath();
   ctx.stroke();
 }
+/** The canvas-2D twin of drawEngineFlameG for exports. */
 function drawEngineFlameC(ctx, x, y, angle, scale, spool, t) {
   if (spool <= 0.02) return;
   const c = Math.cos(angle), s = Math.sin(angle);
@@ -115,7 +114,7 @@ function drawEngineFlameC(ctx, x, y, angle, scale, spool, t) {
   ctx.stroke();
   ctx.globalAlpha = 1;
 }
-/* ---------- scene ---------- */
+/** Build the scene: stars, the 32 bake canvases, the planet image, the ship graphics. */
 function sceneCreate() {
   const S = this;
   S.stars = makeStars(S);
@@ -136,6 +135,7 @@ function sceneCreate() {
 
 /* CRT post for fullcrt colorways: clean paintFrame → tube-face effect → cut.
  * Planet radius within a bake canvas: BAKE/2 - 2 (paintFrame's margin). */
+/** The CRT post for fullcrt colorways: clean paint → tube-face → put back. */
 function applyCrtToCanvas(cv, cw, rOverride) {
   const ctx = cv.getContext('2d');
   const id = ctx.getImageData(0, 0, cv.width, cv.height);
@@ -148,6 +148,7 @@ function applyCrtToCanvas(cv, cw, rOverride) {
   ctx.putImageData(id, 0, 0);
 }
 
+/** Rebake all FRAMES from the logo equirect for the current colorway. */
 async function bakeAll(S) {
   if (state.baking) return;
   state.baking = true;
@@ -176,7 +177,7 @@ async function bakeAll(S) {
   }
 }
 
-/* ---------- update: pure function of (params, T) ---------- */
+/** Advance T, swap the frame texture, draw the ship, sync the time bar. */
 function sceneUpdate(time, delta) {
   const S = this;
   if (!state.paused && !state.baking) state.T += (delta / 1000) * PARAMS.speed;
@@ -204,7 +205,7 @@ function sceneUpdate(time, delta) {
   document.getElementById('tread').textContent = `T ${tLoc.toFixed(2)} / ${P.toFixed(2)}`;
 }
 
-/* ---------- export: re-bake the exact frame at full size, transparent ----- */
+/** Re-bake the exact frame at full size, transparent, and download it. */
 function exportPNG() {
   if (!state.eData) { toast('still baking — one sec'); return; }
   const size = parseInt(document.getElementById('c_exsize').value, 10);
@@ -243,13 +244,14 @@ function exportPNG() {
   toast(`exported ${a.download}`);
 }
 
+/** Show a 2.2-second toast. */
 function toast(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg; el.style.display = 'block';
   clearTimeout(toast._h);
   toast._h = setTimeout(() => { el.style.display = 'none'; }, 2200);
 }
-/* ---------- UI wiring ---------- */
+/** Wire every control to PARAMS through dotted paths. */
 function wireUI(S) {
   const $ = id => document.getElementById(id);
   const setKey = (obj, path, v) => {           // dotted paths → nested ('crt.split')

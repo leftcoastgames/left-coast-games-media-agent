@@ -1,6 +1,9 @@
-/* canvas-stub.mjs — minimal canvas/2D-context stubs for headless execution.
- * Used by smoke.mjs (assertions) and render-loop.mjs (frame rendering).
- * putImageData records the ImageData on the ctx (`ctx._img`) for inspection. */
+/**
+ * canvas-stub.mjs — minimal canvas/2D-context stubs for headless execution.
+ * Produces: a stub 2D context (putImageData records on `_img`), a stub canvas, and the StubImage placeholder.
+ * Consumes: nothing — pure stubs for smoke.mjs and render-loop.mjs.
+ */
+/** The stub 2D context — every draw method no-ops; putImageData records on `_img`. */
 export function makeCtx() {
   const grad = { addColorStop() {} };
   return {
@@ -16,11 +19,13 @@ export function makeCtx() {
     translate() {}, rotate() {},
   };
 }
+/** A stub canvas whose getContext hands back the stub context. */
 export function makeCanvas(w = 300, h = 150) {
   const cv = { width: w, height: h, _ctx: null };
   cv.getContext = () => (cv._ctx ||= makeCtx());
   return cv;
 }
+/** A placeholder image — the src is stored, the dimensions are fixed stubs. */
 export class StubImage {
   constructor() { this.width = 100; this.height = 100; }
   set src(v) { this._src = v; }

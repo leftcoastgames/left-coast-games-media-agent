@@ -39,6 +39,7 @@ if [ -x "$BKDIR/bin/restic" ]; then RESTIC="$BKDIR/bin/restic"; else RESTIC="$(c
 export RESTIC_REPOSITORY="$REPO"
 export RESTIC_PASSWORD_FILE="$PWFILE"
 
+# Log a timestamped line with the backup tag.
 say() { echo "$LOGTAG $(date '+%F %T') $*"; }
 
 # --- single instance ---------------------------------------------------------

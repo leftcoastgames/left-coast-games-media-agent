@@ -1,15 +1,9 @@
-#!/usr/bin/env node
-/* render-loop.mjs — headless looping-animation renderer for the LCG globe.
- *
- * Renders every colorway from brand/globe-recipe.json as a frame sequence
- * (transparent background), then assembles APNG + alpha-WebM via ffmpeg.
- *
- *   node render-loop.mjs [--size 1024] [--frames 60] [--apng-size 512]
- *
- * Pipeline per colorway: inkscape rasterizes the logo SVG → pure-Node PNG
- * decode → equirect buffer (ground + plaque) → LCG.paintFrame (ray-cast,
- * identical math to the browser) → pure-Node PNG encode → ffmpeg.
+/**
+ * render-loop.mjs — headless looping-animation renderer for the LCG globe.
+ * Produces: per-colorway frame sequences plus the APNG and alpha-WebM assemblies.
+ * Consumes: brand/globe-recipe.json, the inkscape-rasterized logo SVG, LCG.paintFrame, canvas-stub, png.mjs, ffmpeg.
  */
+//   node render-loop.mjs [--size 1024] [--frames 60] [--apng-size 512]
 import fs from 'fs';
 import path from 'path';
 import vm from 'vm';
@@ -50,7 +44,7 @@ vm.runInContext(core + '\n;globalThis.__LCG__ = LCG;', sandbox, { filename: 'lcg
 const LCG = sandbox.__LCG__;
 const hexToRgb = LCG.hexToRgb;
 
-/* ---- equirect builder: ground + plaque blit (1:1, alpha over ground) ---- */
+/** Bake the 2048×1024 equirect: ground fill + the plaque blitted at its lon/lat, wrapping at the seam. */
 function buildEquirect(plaque, cw, p) {
   const W = 2048, H = 1024;
   const out = new Uint8ClampedArray(W * H * 4);
@@ -90,6 +84,7 @@ function buildEquirect(plaque, cw, p) {
 /* ---- one rotation frame at SIZE, planet scaled like the studio view ---- */
 const FILL = RECIPE.fill ?? 0.84;        // planet fills 84% of the bake canvas —
                                          // the glow ramp (→ 1.16R) fits inside
+/** One rotation frame at SIZE — the planet scaled like the studio view. */
 function renderFrame(eData, cw, spin, size) {
   /* planet DISPLAY radius in the output frame (unchanged framing): */
   const displayR = size * (2 * 300 * RECIPE.zoom) / 1024 / 2 - 2;

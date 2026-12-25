@@ -1,12 +1,7 @@
 #!/usr/bin/env python3
-"""Export PNGs for the lcg4 set: button (squircle) + transparent versions.
-
-Writes into brand/exports/<palette>/:
-    <code>-button-<size>.png        (squircle bg, opaque)
-    <code>-transparent-<size>.png   (alpha; small sizes for favicon use)
-Transparent SVG sources land in brand/logo/<palette>/ alongside the buttons.
-
-Run:  cd brand/tools/lcg4 && python3 gen-exports.py
+"""gen-exports.py — the lcg4 PNG exports: buttons and transparents.
+Produces: brand/exports/<palette>/ buttons, transparents, and transparent SVGs in brand/logo/.
+Consumes: the PALETTES/KEEPERS tables from gen.py and inkscape for the rasterization.
 """
 import os
 import subprocess
@@ -22,12 +17,14 @@ EXPORTS = os.path.abspath(os.path.join(HERE, '..', '..', 'exports'))
 
 
 def rasterize(svg_path, size, out):
+    """Inkscape-rasterize an SVG to a square PNG at the given size."""
     subprocess.run(['inkscape', svg_path, '--export-type=png',
                     f'--export-width={size}', f'--export-height={size}',
                     f'--export-filename={out}'], check=True)
 
 
 def main():
+    """Render every palette × keeper × size into brand/exports/."""
     for pal_name, pal in PALETTES.items():
         outdir = os.path.join(EXPORTS, pal_name)
         os.makedirs(outdir, exist_ok=True)

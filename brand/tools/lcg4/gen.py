@@ -1,16 +1,7 @@
 #!/usr/bin/env python3
 """LCG monogram v4 — absorbed generator for the four canonical variants.
-
-Frozen geometry: v3 cell 36 (Baloo 2 ExtraBold, Z-LCG stack, LH/BOTTOM 300,
-keyline SW 17), extracted from the v4 outputs — the font file and fontTools
-are NOT required to regenerate. Pure stdlib.
-
-Keeps exactly four treatments per palette (original cell numbers):
-    01 flat  ·  02 outline  ·  03 fillstroke  ·  13 fullcrt
-Output: brand/logo/<palette>/lcg4_NN_<code>_<palette>.svg
-        brand/logo/sheets/sheet_<palette>.svg (+ .png via inkscape)
-
-Regenerate:  cd brand/tools/lcg4 && python3 gen.py
+Produces: brand/logo/<palette>/ tiles and brand/logo/sheets/ (+ .png via inkscape).
+Consumes: the frozen v3 geometry (cell 36, Baloo 2 stack) — pure stdlib, no font file required.
 """
 import os
 import subprocess
@@ -72,17 +63,20 @@ def scanline_rects():
     return out
 
 def scanlines(uid):
+    """The CRT scanline group clipped to the tile."""
     out = [f'<g clip-path="url(#{uid}tile)">']
     out += scanline_rects()
     out.append('</g>')
     return out
 
 def vignette_defs(uid):
+    """The radial vignette gradient def for the fullcrt treatment."""
     return (f'<radialGradient id="{uid}vg" cx="50%" cy="46%" r="72%">'
             f'<stop offset="55%" stop-color="#000000" stop-opacity="0"/>'
             f'<stop offset="100%" stop-color="#000000" stop-opacity="0.5"/></radialGradient>')
 
 def tile_clip_defs(uid):
+    """The squircle clip-path def bounding a tile."""
     return f'<clipPath id="{uid}tile"><rect width="{TILE:.0f}" height="{TILE:.0f}" rx="{RX}"/></clipPath>'
 
 # ---------------- keeper dispatch (01 / 02 / 03 / 13) ----------------
@@ -91,6 +85,7 @@ KEEPERS = ['flat', 'outline', 'fillstroke', 'fullcrt']
 CELL_NO = {'flat': '01', 'outline': '02', 'fillstroke': '03', 'fullcrt': '13'}
 
 def mark_elements(pal, uid, code):
+    """The mark's SVG elements for one treatment — flat, outline, fillstroke, or fullcrt."""
     body = []
     if code == 'flat':
         body = stack(pal)
@@ -109,6 +104,7 @@ def mark_elements(pal, uid, code):
     return [], body
 
 def overlay_elements(pal, uid, code):
+    """The CRT overlay defs and elements — only the fullcrt treatment has them."""
     defs, body = [], []
     if code == 'fullcrt':
         defs.append(tile_clip_defs(uid))
@@ -118,6 +114,7 @@ def overlay_elements(pal, uid, code):
     return defs, body
 
 def tile_svg(pal, uid, code):
+    """Assemble one 512×512 tile SVG from the mark and its overlays."""
     mdefs, marks = mark_elements(pal, uid, code)
     odefs, overlays = overlay_elements(pal, uid, code)
     parts = []
@@ -138,6 +135,7 @@ def tile_svg(pal, uid, code):
 # ink + keyline moat, matching the button version's intensity natively.
 
 def _ink_mask_defs(uid):
+    """The ink mask: white letter fills cut by the next letter's black keyline stroke."""
     # paint order: white fill(letter) → black stroke of the NEXT letter's
     # keyline (that stroke is what cuts the gap into what's behind it)
     m = f'<mask id="{uid}ink" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
@@ -150,6 +148,7 @@ def _ink_mask_defs(uid):
     return m + '</mask>'
 
 def _ink_inverse_defs(uid):
+    """The inverse ink mask — the phosphor bloom feathers outside the ink + keyline moat."""
     m = f'<mask id="{uid}inv" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
     m += f'<rect width="{TILE:.0f}" height="{TILE:.0f}" fill="#ffffff"/>'
     for i, ch in enumerate(ORDER):
@@ -199,6 +198,7 @@ def transparent_mark(pal, uid, code):
     return defs, body
 
 def tile_svg_transparent(pal, uid, code):
+    """Assemble a transparent-background tile SVG via the ink masks."""
     defs, marks = transparent_mark(pal, uid, code)
     parts = []
     if defs:
@@ -217,6 +217,7 @@ CELL_META = [
 ]
 
 def sheet_svg(pal, pal_name):
+    """Assemble the 2×2 keeper sheet SVG for one palette."""
     W, H = 1160, 660
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="DejaVu Sans Mono, monospace">',
          f'<rect width="{W}" height="{H}" fill="#07070C"/>',
@@ -236,6 +237,7 @@ def sheet_svg(pal, pal_name):
 # ---------------- main ----------------
 
 def main():
+    """Write every palette's tiles and sheets into brand/logo/."""
     here = os.path.dirname(os.path.abspath(__file__))
     root = os.path.abspath(os.path.join(here, '..', '..', 'logo'))
     for pal_name, pal in PALETTES.items():

@@ -1,6 +1,8 @@
-/* png.mjs — minimal 8-bit RGBA PNG encode/decode for the headless renderer.
- * Encode: filter-0 rows + zlib.deflateSync. Decode: inflate + full unfilter
- * (None/Sub/Up/Average/Paeth), RGBA (color type 6) and RGB (type 2). */
+/**
+ * png.mjs — minimal 8-bit RGBA PNG encode/decode for the headless renderer.
+ * Produces: encode (filter-0 rows + deflate) and decode (inflate + full unfilter; RGBA and RGB).
+ * Consumes: node:zlib and Node Buffers.
+ */
 import zlib from 'node:zlib';
 
 const CRC_TABLE = (() => {
@@ -12,11 +14,13 @@ const CRC_TABLE = (() => {
   }
   return t;
 })();
+/** The CRC-32 of a buffer via the prebuilt table. */
 function crc32(buf) {
   let c = 0xffffffff;
   for (let i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
   return (c ^ 0xffffffff) >>> 0;
 }
+/** Wrap typed data into a PNG chunk — length, type, data, CRC. */
 function chunk(type, data) {
   const out = Buffer.alloc(12 + data.length);
   out.writeUInt32BE(data.length, 0);
@@ -26,6 +30,7 @@ function chunk(type, data) {
   return out;
 }
 
+/** Encode width/height/RGBA into a complete PNG buffer — 8-bit RGBA, filter None. */
 export function encode(width, height, rgba) {
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(width, 0);
@@ -44,6 +49,7 @@ export function encode(width, height, rgba) {
   ]);
 }
 
+/** Decode a PNG buffer — RGBA (type 6) and RGB (type 2), all five filters. */
 export function decode(buf) {
   const sig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   if (!buf.subarray(0, 8).equals(sig)) throw new Error('not a PNG');
