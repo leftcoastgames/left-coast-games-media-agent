@@ -211,3 +211,15 @@ services:
       RUNNER_WORKDIR: /work
     volumes:
       - ${LCG_RUNNERS_ROOT:?required}/vector-swarm/work:/work
+
+  runner-leftcoastgames:
+    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
+    restart: unless-stopped
+    environment:
+      RUNNER_SCOPE: repo
+      REPO_URL: https://github.com/leftcoastgames/leftcoastgames
+      RUNNER_NAME: leftcoastgames
+      RUNNER_TOKEN: ${LEFTCOASTGAMES_TOKEN}
+      RUNNER_WORKDIR: /work
+    volumes:
+      - ${LCG_RUNNERS_ROOT:?required}/leftcoastgames/work:/work
