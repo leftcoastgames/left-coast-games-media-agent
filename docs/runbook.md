@@ -172,7 +172,7 @@ Checks (in order):
 ## The Actions runners (homelab CI)
 
 The fleet's compute: `infra/actions-runner/` runs one self-hosted
-GitHub runner per repo (16 services in `compose.yml`). Bring-up:
+GitHub runner per repo (15 services in `compose.yml`). Bring-up:
 
 1. On the workstation, mint a token per repo:
    `gh api -X POST repos/leftcoastgames/<repo>/actions/runners/registration-token --jq .token`

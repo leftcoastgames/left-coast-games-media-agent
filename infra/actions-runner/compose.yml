@@ -164,18 +164,6 @@ services:
     volumes:
       - ${LCG_RUNNERS_ROOT:?required}/chess-the-rts/work:/work
 
-  runner-crossroads:
-    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
-    restart: unless-stopped
-    environment:
-      RUNNER_SCOPE: repo
-      REPO_URL: https://github.com/leftcoastgames/crossroads
-      RUNNER_NAME: crossroads
-      RUNNER_TOKEN: ${CROSSROADS_TOKEN}
-      RUNNER_WORKDIR: /work
-    volumes:
-      - ${LCG_RUNNERS_ROOT:?required}/crossroads/work:/work
-
   runner-kotoralike:
     image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
     restart: unless-stopped
@@ -188,17 +176,6 @@ services:
     volumes:
       - ${LCG_RUNNERS_ROOT:?required}/kotoralike/work:/work
 
-  runner-pixelgame:
-    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
-    restart: unless-stopped
-    environment:
-      RUNNER_SCOPE: repo
-      REPO_URL: https://github.com/leftcoastgames/pixelgame
-      RUNNER_NAME: pixelgame
-      RUNNER_TOKEN: ${PIXELGAME_TOKEN}
-      RUNNER_WORKDIR: /work
-    volumes:
-      - ${LCG_RUNNERS_ROOT:?required}/pixelgame/work:/work
   runner-pywar:
     image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
     restart: unless-stopped
