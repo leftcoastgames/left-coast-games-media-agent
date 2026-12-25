@@ -1,7 +1,7 @@
-/* lcg-core.js — the scene-agnostic LCG planet module.
- * Browser: plain script (globe.js consumes global LCG).
- * Node: vm.runInContext under stub globals (see smoke.mjs / render-loop.mjs).
- * SPACE_VECTOR imports this file for its own loading animation.
+/**
+ * lcg-core.js — the scene-agnostic LCG planet module.
+ * Produces: the LCG global — colorways, the painter, the asset resolver — for browser, vm-sandboxed Node, and SPACE_VECTOR.
+ * Consumes: document/location for asset URLs in the browser; nothing at load in Node.
  */
 const LCG = (() => {
 

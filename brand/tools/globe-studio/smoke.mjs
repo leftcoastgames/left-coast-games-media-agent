@@ -1,9 +1,8 @@
-#!/usr/bin/env node
-/* smoke.mjs — EXECUTES the pure logic of globe.js under stub globals and
- * asserts real pixel/geometry math. The pre-commit gate for the studio:
- *   node --check globe.js && node smoke.mjs
- * Catches ReferenceErrors, NaN poisoning, orientation flips, and composition
- * bugs that syntax checks cannot see. Exits non-zero on the first failure. */
+/**
+ * smoke.mjs — executes globe.js's pure logic under stub globals, asserting real math.
+ * Produces: the pre-commit verdict — ok/fail lines per assertion, exit 1 on the first failure.
+ * Consumes: globe.js and lcg-core.js under vm stub globals, plus the canvas-stub trio.
+ */
 import fs from 'fs';
 import vm from 'vm';
 import { makeCanvas, makeCtx, StubImage } from './canvas-stub.mjs';
@@ -36,7 +35,9 @@ const px = (img, x, y) => {
   return [img.data[i], img.data[i + 1], img.data[i + 2], img.data[i + 3]];
 };
 let n = 0;
+/** Log an ok line — or fail loudly on a broken condition. */
 function ok(cond, msg) { if (!cond) fail('FAIL: ' + msg); console.log(`  ok ${++n} — ${msg}`); }
+/** Print the failure and exit 1. */
 function fail(msg) { console.error(msg); process.exit(1); }
 
 /* ---- 1. module surface ---- */
