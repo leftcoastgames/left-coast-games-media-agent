@@ -6,6 +6,10 @@ home lab (`server`, lab-host). The plan and ground rules live in
 reality — **one service at a time, with a passing test gate between each**
 (standing rule, applies to every session).
 
+[![Documentation Status](https://readthedocs.org/projects/left-coast-games-media-agent/badge/?version=latest)](https://left-coast-games-media-agent.readthedocs.io/en/latest/)
+
+Status: infrastructure · the LCG marketing/automation stack on the home lab
+
 ## Ground rules (docs/strategy.md §1, restated)
 $0/month · fully self-hosted · free/open licenses. AI is **infrastructure only**
 (pipeline code, workflow JSON, FFmpeg command generation, transcription timing,
@@ -47,7 +51,7 @@ media/                 spec for the <media-mount> media tree
 | 1 | postgres (shared instance, per-service DBs) | `psql` lists postiz/n8n/temporal/temporal_visibility; data survives restart |
 | 2 | redis (AOF) | `PING`→`PONG`; appendonly file present; survives restart |
 | 3 | n8n (pinned, postgres-backed) | owner account via `ssh -L`; test workflow runs; credentials survive restart |
-| 3b | tunnel hostname `n8n.dunaway.io` | loads over HTTPS via tunnel |
+| 3b | n8n's tunnel hostname (configured in the tunnel dashboard) | loads over HTTPS via tunnel |
 | 4 | postiz (adapted from canonical compose + Temporal) | HTTPS login (no cookie loop); onboarding; Bluesky connected; **draft only** |
 | 5 | backups hook (pg_dump + restic) | restore test on a dump |
 
