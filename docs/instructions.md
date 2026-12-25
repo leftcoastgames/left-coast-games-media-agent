@@ -1,8 +1,6 @@
 # instructions.md — Agent Rules for left-coast-games-media-agent
 
-**mode: build**
-
-class: infra
+class: infrastructure
 
 gates: tests on, map on, comments on, a11y stub(#19), credits on
 
