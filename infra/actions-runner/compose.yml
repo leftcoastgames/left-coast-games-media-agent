@@ -199,6 +199,17 @@ services:
       RUNNER_WORKDIR: /work
     volumes:
       - ${LCG_RUNNERS_ROOT:?required}/pixelgame/work:/work
+  runner-pywar:
+    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
+    restart: unless-stopped
+    environment:
+      RUNNER_SCOPE: repo
+      REPO_URL: https://github.com/leftcoastgames/pywar
+      RUNNER_NAME: pywar
+      RUNNER_TOKEN: ${PYWAR_TOKEN}
+      RUNNER_WORKDIR: /work
+    volumes:
+      - ${LCG_RUNNERS_ROOT:?required}/pywar/work:/work
 
   runner-vector-swarm:
     image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
