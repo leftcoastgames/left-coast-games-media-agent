@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: leftcoastgames/standards/.github/actions/sibling-tools@main
+      - uses: leftcoastgames/standards/.github/actions/sibling-tools@main
       - run: bash tools/check.sh
 
   secrets:
