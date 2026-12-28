@@ -35,11 +35,9 @@ gitea and github (push).
 
 ## Credits
 
-The media agent is built and operated by Corey Dunaway
-(corey@dunaway.io); every published creative is human-made, AI is
-infrastructure only (strategy §1). Third-party assets keep their own
-license (documented in LICENSE.ASSETS). The fleet conventions live in
-the [standards repo](https://github.com/leftcoastgames/standards).
+Third-party assets keep their own license (documented in LICENSE.ASSETS).
+
+AI tooling: [GLM](https://z.ai) by z-ai: code and tooling assistance throughout.
 
 ## Licenses
 
