@@ -96,18 +96,6 @@ services:
     volumes:
       - ${LCG_RUNNERS_ROOT:?required}/cd50/work:/work
 
-  runner-kon-kon:
-    image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
-    restart: unless-stopped
-    environment:
-      RUNNER_SCOPE: repo
-      REPO_URL: https://github.com/leftcoastgames/kon-kon
-      RUNNER_NAME: kon-kon
-      RUNNER_TOKEN: ${KONKON_TOKEN}
-      RUNNER_WORKDIR: /work
-    volumes:
-      - ${LCG_RUNNERS_ROOT:?required}/kon-kon/work:/work
-
   runner-space-vector:
     image: myoung34/github-runner:${RUNNER_VERSION:-2.339.1}
     restart: unless-stopped
