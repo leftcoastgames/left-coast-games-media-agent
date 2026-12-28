@@ -224,7 +224,7 @@ Playwright's built-in `recordVideo` is **debug-grade**: WebM/VP8 only, no page a
 - **Output = clips + manifest.** Every capture lands in `captures/<game>/<scenario>/` with a manifest entry. Manifest descriptions are the matcher's vocabulary — write them carefully.
 
 ```yaml
-# captures/manifest.yaml (one entry per clip)
+  # captures/manifest.yaml (one entry per clip)
 - id: harvester-demo-seed42
   game: project-oats
   feature: harvesting          # the tag scripts reference
