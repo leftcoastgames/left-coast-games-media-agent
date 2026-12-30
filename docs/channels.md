@@ -32,7 +32,7 @@ mode 600 — record in the Vaultwarden LCG collection when it exists, §3).
 |---|---|---|
 | TikTok for Developers | app `leftcoastgames`, client key `awr97usnpa7ehggw` | draft: icon (from logo session), name/category/description, TOS+Privacy URLs (`dunaway.io/list/…`), platform Web, Login Kit redirect `https://postiz.dunaway.io/integrations/social/tiktok`, Content Posting API → **Direct Post ON**, scopes `user.info.basic` + `video.upload` + `video.publish`; pull_by_url domain verification (options TBD); **audit submission after the first private post** |
 | Google Cloud (`left-coast-games`) | OAuth client → `YOUTUBE_CLIENT_ID/SECRET` in server `.env` | done 2026-12-08 — Data v3 + Analytics + Reporting enabled; redirect `https://postiz.dunaway.io/integrations/social/youtube`; **consent screen published to production 2026-12-29** (testing-mode tokens expire weekly; production persists — unverified is fine for a sole-user app). Lab-return: reconnect the YouTube channel in Postiz — the 12-08 testing token is long dead; a reconnect mints a production-lived one |
-| Meta (Facebook/Instagram) | pending business verification (selfie under review) | app creation → Instagram product + Facebook Login → `instagram_content_publish`, `instagram_basic`, `pages_show_list` → app review → `FACEBOOK_APP_ID/SECRET` |
+| Meta (Facebook/Instagram) | app `Left Coast Games` created 2026-12-29 (registration cleared — saga above) | products: Facebook Login + Instagram; redirect per Postiz's /integrations/social pattern; permissions `instagram_content_publish`, `instagram_basic`, `pages_show_list`; app review deferred (own-account posting runs dev mode/standard access) → `FACEBOOK_APP_ID/SECRET` captured in shared/ |
 | Steamworks | PartnerID 398536 | done — publisher name set on both apps |
 
 ## Google identity
@@ -45,10 +45,10 @@ and the Cloud project. Never attach personal mail to brand registrations (§2).
   the FFmpeg `steam-assets` preset (SVA spec + capsule dimensions = §12
   mini-project), capsule art via the §4 template, page copy owner-written,
   Steamworks posting manual with the automated reminder checklist.
-- Initial announcement post drafted in Postiz (Bluesky channel): *"Check out my
+- The first announcement post was drafted in Postiz (Bluesky channel): *"Check out my
   free web games at dunaway.io! Just fly to the game and press spacebar, the
-  interface supports web and mobile."* + solar-system screenshot. **DRAFT ONLY —
-  a human clicks publish** (strategy §1).
+  interface supports web and mobile."* + solar-system screenshot — **published
+  2026-12-08** (post/3n47q3yxoxa2t; the human click, strategy §1).
 
 ## Infra identities (private)
 - Postiz `https://postiz.dunaway.io` — owner onboarded, registration closed
@@ -58,12 +58,12 @@ and the Cloud project. Never attach personal mail to brand registrations (§2).
 
 ## Platform uploads from the brand kit
 The logo chapter is closed — `brand/exports/` has every size. One sitting of clicks:
-- [ ] **TikTok** — `exports/radialpop/flat-button-1024.png` (opaque, squircle) → complete the draft dev app (icon was the last required field) → then TOS/privacy URLs are live at `dunaway.io/list/terms.html` + `/list/privacy.html` → Direct Post toggle → domain verification → save
-- [ ] **YouTube** — avatar: `radialpop/flat-button-256.png` on the brand Google account's channel; banner later (2560×1440 = new asset)
+- [x] **TikTok dev app** — complete (icon, TOS/privacy URLs at `dunaway.io/list/…`, Direct Post ON, scopes set); the production audit was rejected 2026-12-29 (#8) — posting rides the inbox path; remaining: the `pull_by_url` domain verification for media reachability
+- [x] **YouTube avatar** — `radialpop/flat-button-256.png` live on the brand Google account's channel; banner later (2560×1440 = new asset)
 - [x] **TikTok app icon** — `flat-button-1024.png` uploaded to the dev app (history: Added App icon)
 - [ ] **Steam** — **no square publisher avatar exists in Steam's model** — the publisher homepage is auto-generated from released titles with a wide header banner; parked until first app ships
 - [x] **Website favicon** — `flat-transparent-32.png` + `apple-touch-icon.png` live on dunaway.io/list/ (SPACE_VECTOR `4b7a0bc`), all three pages linked
-- [ ] **itch.io** — `leftcoastgames.itch.io` profile avatar: `flat-button-256.png`
-- [ ] **Mastodon** — when the instance approves: avatar + capture the handle below
-- [ ] **Avatar sweep 2026-12-08: done** — Bluesky · IG · Threads · TikTok profile · Facebook Page · YouTube · itch.io all wearing `flat-button` PNGs; remaining: Mastodon (pending)
+- [x] **itch.io avatar** — `flat-button-256.png` live on `leftcoastgames.itch.io`
+- [ ] **Mastodon** — instance approved (2026-12-28): avatar + capture the handle in the presence table
+- [x] **Avatar sweep 2026-12-08: done** — Bluesky · IG · Threads · TikTok profile · Facebook Page · YouTube · itch.io all wearing `flat-button` PNGs; remaining: Mastodon avatar (owner click)
 - [ ] **Wide-assets session** — FB Page cover (820×312+) · YouTube banner (2560×1440) · Steam publisher homepage header (exists after first release): landscape compositions from globe stills + wordmark

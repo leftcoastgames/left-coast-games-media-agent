@@ -129,16 +129,16 @@ One Inkscape template (fixed lighting direction, ring/moon slots, palette slots)
 |---|---|---|---|
 | **YouTube** | Anchor. Long devlogs + Shorts mirror | 1 long/mo, shorts mirrored | YouTube Data API v3 (via Postiz/n8n) |
 | **YouTube Shorts** | Discovery engine | 2–3/wk | Same API. **≤3 minutes, 9:16 or 1:1, 1080×1920** |
-| **TikTok** | Discovery engine | 2–3/wk | Content Posting API — requires `video.publish` scope app audit; unaudited apps cap ~5 creators/24h (fine for solo), 15-post daily cap, 6 req/min. Submit early; manual-post meanwhile |
+| **TikTok** | Discovery engine | 2–3/wk | Content Posting API — the production audit is closed to personal apps by policy (rejected 2026-12-29); unaudited Direct Post stays private-only. Posting goes through the audit-free inbox/draft path: Postiz stages into the TikTok inbox, the owner finishes in the app within 24h (#8 ruling) |
 | **Instagram Reels** | Discovery + portfolio | 2–3/wk | Graph API — needs Meta app review + professional account; 100 posts/24h cap. Approval takes days–weeks; submit early |
 | **Bluesky** | Dev community + announcement mirror | 3–5/wk | **Fully open API, app passwords — the easiest automatable platform. Automate this one first.** |
 | **X/Twitter** | Announcement mirror | 2–3/wk | **API free tier discontinued (Feb 2026). Pay-per-use: $0.015/post, $0.20 per post with a link.** At $0 budget: post manually (2 min/week) or skip initially |
 | **Reddit** | Credibility + feedback | 1–2/wk, thread-style | **Manual only.** r/IndieDev, r/IndieGaming, r/playmygame, r/gamedevscreens, r/DestroyMyGame. Respect ~9:1 participation-to-promo norms; automation here burns the brand |
-| **Discord** | Community home | Day 1 | Incoming webhook — free, trivial, fully automatable |
+| **Discord** | dropped 2026-12-08 (owner decision; docs/channels.md) | — | — |
 | **Steam** | Sales storefront | Milestone-driven | **No marketing API.** Steamworks news/announcements are manual — automate a *reminder checklist*, not the posting |
 | **itch.io** | Free games home + devlog mirror | Per release | Manual; hosting + API for game data |
 
-**The $0 insight:** platforms split into three tiers — *fully automatable free* (YouTube, Bluesky, Discord), *automatable after one-time app review* (TikTok, Instagram), and *manual-by-design* (Reddit, Steam, itch, X-until-budget-changes). Build the pipeline for tier 1 immediately, submit tier-2 API applications in week 1, and never automate tier 3.
+**The $0 insight:** platforms split into three tiers — *fully automatable free* (YouTube, Bluesky), *automatable after one-time app review* (Instagram; TikTok's review turned out closed to personal apps), and *manual-by-design* (Reddit, Steam, itch, X-until-budget-changes). Build the pipeline for tier 1 immediately, submit tier-2 API applications in week 1, and never automate tier 3. TikTok landed between the tiers on 2026-12-29: the inbox/draft path automates the upload; the publish click stays human (#8).
 
 **Key API facts (verified 2026-12):**
 
@@ -308,7 +308,7 @@ Bonus: the capture bot's manifest doubles as the shorts clip library — the sam
 
 ### Flow C — announcements
 
-Website RSS → n8n → auto-post to Bluesky + Discord webhook → generates a *draft reminder* for Reddit/Steam/itch (the manual platforms).
+Website RSS → n8n → auto-post to Bluesky (the Discord leg was removed 2026-12-08) → generates a *draft reminder* for Reddit/Steam/itch (the manual platforms).
 
 **Design principle across all flows:** automation handles everything *mechanical* (formats, uploads, caption timing, scheduling, mirrors) and nothing *creative*. Every caption, title, and description field pauses for the owner. The z.ai Coding Plan stays strictly on the infrastructure side — pipeline scripts, n8n workflow JSONs, FFmpeg command builders, glue code.
 
@@ -378,7 +378,7 @@ Starting mid-December 2026.
 
 ## 12. Gotchas checklist
 
-- **App review timelines are the critical path.** Meta and TikTok approvals take days-to-weeks — submit in week 1 even though they're not used until month 2.
+- **App review timelines are the critical path.** Meta approval takes days-to-weeks — submit in week 1 even though it's not used until month 2. TikTok's production audit is closed to personal apps by policy (rejected 2026-12-29) — TikTok uses the audit-free inbox path instead (#8).
 - **YouTube quota:** don't build polling loops that burn units; ~6 uploads/day ceiling is plenty for this volume.
 - **Shorts classification is mechanical:** ≤3:00, square or vertical. Re-trim and re-upload if a file misses the feed.
 - **Reddit norms beat Reddit API.** Free OAuth exists, but automated self-promo gets accounts banned faster than it gets wishlists.

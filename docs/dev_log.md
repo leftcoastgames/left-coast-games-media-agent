@@ -64,3 +64,9 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   click). Scopes confirmed complete. Lab-return: media reachability
   for pull_from_url (reverse proxy or R2), the connect (incognito
   workaround), and the one-shot SELF_ONLY flip test.
+- #12's sweep landed: the runbook tunnel port matched the compose, the
+  Discord webhook step struck (dropped 2026-12-08), the runner count
+  became drift-proof phrasing; channels.md carries the Meta app build,
+  the post-rejection TikTok checklist, and the avatar-sweep truths;
+  strategy.md records the Discord drop and the TikTok ruling in the
+  canon; MASTODON_URL sources from env with the current default.
