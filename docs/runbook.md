@@ -124,9 +124,10 @@ Zero Trust dashboard; set `N8N_PROTOCOL=https` in server `.env`;
 
 ## Step 4 — postiz (the careful one)
 
-**4a (tunnel first):** dashboard hostname `postiz.dunaway.io` → `http://postiz:4007`
-(verify the port against the canonical file below — it has drifted across
-releases: 3000/4200 → 5000 → 4007).
+**4a (tunnel first):** dashboard hostname `postiz.dunaway.io` → `http://postiz:5000`
+(the compose service's internal port — the compose comment is the authority;
+`127.0.0.1:4007:5000` is the host-loopback map, not the tunnel target). The
+app port drifted across releases: 3000/4200 → 5000.
 
 **4b (canonical first, adapt second):**
 ```
@@ -143,7 +144,7 @@ Checks (in order):
 - `docker compose ps` → postiz (+ temporal) healthy; logs clean
 - `https://postiz.dunaway.io` loads **over HTTPS** (plain http breaks login —
   Secure cookie), register the owner account
-- connect **Bluesky** (strategy §5 tier-1) and the Discord webhook
+- connect **Bluesky** (strategy §5 tier-1 — Discord dropped 2026-12-08; no webhook step)
 - create a post as **DRAFT** — nothing publishes without the owner's click
 
 **Gate 4:** HTTPS login · onboarding done · Bluesky connected · draft-only post.
@@ -172,7 +173,7 @@ Checks (in order):
 ## The Actions runners (homelab CI)
 
 The fleet's compute: `infra/actions-runner/` runs one self-hosted
-GitHub runner per repo (13 services in `compose.yml`). Bring-up:
+GitHub runner per repo — the compose service list is the count. Bring-up:
 
 1. On the workstation, mint a token per repo:
    `gh api -X POST repos/leftcoastgames/<repo>/actions/runners/registration-token --jq .token`

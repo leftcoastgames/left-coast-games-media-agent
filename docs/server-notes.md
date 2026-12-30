@@ -32,3 +32,6 @@ now lives in `shared/home-lab/server-notes.md` (mode 600, rides
   include it.
 - **redis as a single-user queue:** no maxmemory limit — eviction could
   silently drop scheduled-post jobs.
+- **Generic container names** (`postgres`, `redis`, `n8n`, `postiz`,
+  `temporal*`) sit on the shared `web` network — a second stack joining the
+  network collides by name. Renaming is its own migration; don't rush it.
