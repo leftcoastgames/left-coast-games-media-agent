@@ -9,3 +9,8 @@ fleet's law. The stack lives in `infra/` — see the
 - [the roadmap](ROADMAP.md)
 - [the dev log](dev_log.md)
 - [the decisions](decisions.md)
+- [the instructions](instructions.md)
+- [the runbook](runbook.md)
+- [the strategy](strategy.md)
+- [the channel registry](channels.md)
+- [the server notes](server-notes.md)
