@@ -187,7 +187,7 @@ services:
       TZ: ${TZ}
       NX_ADD_PLUGINS: "false"
       API_LIMIT: "30"
-      MASTODON_URL: https://mastodon.social
+      MASTODON_URL: ${MASTODON_URL:-https://mastodon.social}
     volumes:
       - ${LCG_DATA_ROOT}/postiz-config:/config
       - ${LCG_DATA_ROOT}/postiz-uploads:/uploads
