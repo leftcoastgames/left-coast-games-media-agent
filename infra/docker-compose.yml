@@ -151,7 +151,9 @@ services:
   # restart policy convention, production single-hostname URLs, token encryption
   # enabled, registration gated by .env so the door closes after owner signup.
   postiz:
-    image: ghcr.io/gitroomhq/postiz-app:latest
+    # pinned 2026-12-29 to the then-latest digest — upgrades are a deliberate
+    # bump of this line (rsync + compose up on the server)
+    image: ghcr.io/gitroomhq/postiz-app@sha256:60ea50479116d319b1feda4a74398492c251a5cae0cc1b9a1889ca64aa017397
     container_name: postiz
     restart: unless-stopped
     networks: [web]
@@ -172,6 +174,8 @@ services:
       YOUTUBE_CLIENT_SECRET: ${YOUTUBE_CLIENT_SECRET}
       TIKTOK_CLIENT_ID: ${TIKTOK_CLIENT_ID}
       TIKTOK_CLIENT_SECRET: ${TIKTOK_CLIENT_SECRET}
+      FACEBOOK_APP_ID: ${FACEBOOK_APP_ID}
+      FACEBOOK_APP_SECRET: ${FACEBOOK_APP_SECRET}
       IS_GENERAL: "true"
       RUN_CRON: "true"                          # scheduled-post workers
       DISABLE_REGISTRATION: ${POSTIZ_DISABLE_REGISTRATION}
