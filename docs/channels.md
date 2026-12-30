@@ -15,7 +15,7 @@ mode 600 — record in the Vaultwarden LCG collection when it exists, §3).
 | TikTok | https://www.tiktok.com/@leftcoastgames3 | account live ("3" — @leftcoastgames taken, accepted) · **sandbox connected to Postiz 2026-12-08, pipeline proven** · production app **audit in review** (demo video uploaded) — public posting unlocks on approval · avatar live |
 | Instagram | https://www.instagram.com/leftcoastgames/ | live · **linked to the LCG Facebook Page + Business Suite 2026-12-09** · manual tier (Business Suite Planner) until the Meta dev app clears the new-account risk window · avatar live |
 | Threads | https://www.threads.com/@leftcoastgames | live · **linked in Business Suite 2026-12-09** · manual tier · avatar live |
-| Mastodon | TBD — instance approval pending | account created 2026-12-08; capture handle@instance here when approved |
+| Mastodon | TBD | instance approved (the 2026-12-28 ruling on #13); avatar is an owner click; account created 2026-12-08 — capture handle@instance here |
 | itch.io | https://leftcoastgames.itch.io/ | company page live |
 | Steam | Pandora's Arcade — app **4766820** (store page live, itch-demo screenshots) · Numero — app **5834490** | partner onboarding complete (PartnerID 398536); publisher = "Left Coast Games"; $100/app fee at first submission |
 
