@@ -38,3 +38,29 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   Reddit stays an open item; the Mastodon instance is approved; the
   first free game's itch page is ready. The itch pages + deploy
   workflows for all existing free games spun out to #48.
+
+## 2026-12-29 — the lab-free clicks session
+
+- The lab stayed down all day, so the P0 owner-clicks block ran
+  remotely against the external dashboards, with the repo contracts
+  (channels.md, .env.example) as the ground truth.
+- Google: the OAuth consent screen is published to production —
+  testing-mode tokens die weekly, production tokens persist. The
+  YouTube channel reconnects in Postiz at lab-return (the 12-08
+  testing token is dead regardless).
+- Meta: the developer-registration risk block (12-11) cleared on the
+  phone-account retry; the "Left Coast Games" app exists (Business
+  type, Facebook Login + Instagram, redirect per the Postiz pattern)
+  with keys captured to shared/. Recovery hardened first (brand Gmail
+  added, password set from the trusted session — the account had been
+  phone-only since 12-09, which is why the login was unfindable). App
+  review deferred: own-account posting runs in dev mode/standard
+  access unless Meta demands review at connect.
+- TikTok: the production audit is REJECTED — policy: personal/internal
+  apps are ineligible for production. Direct Post is private-only
+  (SELF_ONLY forced). The ruling (#8): posting rides the audit-free
+  inbox/draft path (Postiz "upload without posting"; the owner
+  finishes in the TikTok app within 24h — strategy §1's publish
+  click). Scopes confirmed complete. Lab-return: media reachability
+  for pull_from_url (reverse proxy or R2), the connect (incognito
+  workaround), and the one-shot SELF_ONLY flip test.

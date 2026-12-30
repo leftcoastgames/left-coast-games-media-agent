@@ -12,7 +12,7 @@ mode 600 — record in the Vaultwarden LCG collection when it exists, §3).
 | Legal | `dunaway.io/list/terms.html` · `/list/privacy.html` | live 2026-12-08 (TikTok dev-app requirement; owner-reviewed boilerplate) |
 | Bluesky | https://bsky.app/profile/leftcoastgames.bsky.social | ✅ **connected to Postiz** — automation live · **first public post published 2026-12-08** (post/3n47q3yxoxa2t) · avatar live |
 | YouTube | https://www.youtube.com/@LeftCoastGames | **connected to Postiz** — video posts only (text+image not supported by the API) · avatar live |
-| TikTok | https://www.tiktok.com/@leftcoastgames3 | account live ("3" — @leftcoastgames taken, accepted) · **sandbox connected to Postiz 2026-12-08, pipeline proven** · production app **audit in review** (demo video uploaded) — public posting unlocks on approval · avatar live |
+| TikTok | https://www.tiktok.com/@leftcoastgames3 | account live ("3" — @leftcoastgames taken, accepted) · **sandbox connected to Postiz 2026-12-08, pipeline proven** · production audit **rejected 2026-12-29** (reviewer: personal/internal apps ineligible for production — policy, no resubmission) · Direct Post stays private-only (SELF_ONLY forced); **posting rides the audit-free inbox/draft path** (Postiz "upload without posting", owner finishes in the TikTok app within 24h — ruling on #8) · scopes complete · avatar live |
 | Instagram | https://www.instagram.com/leftcoastgames/ | live · **linked to the LCG Facebook Page + Business Suite 2026-12-09** · manual tier (Business Suite Planner) until the Meta dev app clears the new-account risk window · avatar live |
 | Threads | https://www.threads.com/@leftcoastgames | live · **linked in Business Suite 2026-12-09** · manual tier · avatar live |
 | Mastodon | TBD | instance approved (the 2026-12-28 ruling on #13); avatar is an owner click; account created 2026-12-08 — capture handle@instance here |
@@ -23,7 +23,7 @@ mode 600 — record in the Vaultwarden LCG collection when it exists, §3).
 
 ## Dropped / skipped
 - **Discord** — dropped 2026-12-08 (owner decision). Flow C's Discord leg removed.
-- **Meta developer program** — saga: business-verification selfie rejected → FB account disabled → decided to write off Meta → **relented**: new FB account created via phone number (dunaway.io email tripped the spam filter), Page + IG linked in Business Suite; **developer registration currently blocked by the new-account risk engine** (~48h seasoning, retry ~2026-12-11). Postiz IG/Threads automation resumes when it clears.
+- **Meta developer program** — saga: business-verification selfie rejected → FB account disabled → decided to write off Meta → **relented**: new FB account created via phone number (dunaway.io email tripped the spam filter), Page + IG linked in Business Suite. **Registration cleared 2026-12-29** (the 12-11 risk block needed 18 days, not 2 — retry from the trusted session): the "Left Coast Games" app exists (Business type + business portfolio, Facebook Login + Instagram products, redirect per Postiz's /integrations/social pattern); keys captured to shared/ (never committed); recovery hardened (brand Gmail added, password set from the trusted session — the account had been phone-only since 12-09). The connect test + FACEBOOK_APP_ID/SECRET env landing ride the lab's return; app review deferred — own-account posting runs in dev mode/standard access unless Meta demands review at connect.
 - **X/Twitter** — skipped per strategy §5 (pay-per-use API; manual or nothing).
 - **Reddit** — manual-only per strategy §5 (account warming TBD).
 
@@ -31,7 +31,7 @@ mode 600 — record in the Vaultwarden LCG collection when it exists, §3).
 | App | Key / ID | Remaining |
 |---|---|---|
 | TikTok for Developers | app `leftcoastgames`, client key `awr97usnpa7ehggw` | draft: icon (from logo session), name/category/description, TOS+Privacy URLs (`dunaway.io/list/…`), platform Web, Login Kit redirect `https://postiz.dunaway.io/integrations/social/tiktok`, Content Posting API → **Direct Post ON**, scopes `user.info.basic` + `video.upload` + `video.publish`; pull_by_url domain verification (options TBD); **audit submission after the first private post** |
-| Google Cloud (`left-coast-games`) | OAuth client → `YOUTUBE_CLIENT_ID/SECRET` in server `.env` | done 2026-12-08 — Data v3 + Analytics + Reporting enabled; redirect `https://postiz.dunaway.io/integrations/social/youtube`; testing mode, sole test user |
+| Google Cloud (`left-coast-games`) | OAuth client → `YOUTUBE_CLIENT_ID/SECRET` in server `.env` | done 2026-12-08 — Data v3 + Analytics + Reporting enabled; redirect `https://postiz.dunaway.io/integrations/social/youtube`; **consent screen published to production 2026-12-29** (testing-mode tokens expire weekly; production persists — unverified is fine for a sole-user app). Lab-return: reconnect the YouTube channel in Postiz — the 12-08 testing token is long dead; a reconnect mints a production-lived one |
 | Meta (Facebook/Instagram) | pending business verification (selfie under review) | app creation → Instagram product + Facebook Login → `instagram_content_publish`, `instagram_basic`, `pages_show_list` → app review → `FACEBOOK_APP_ID/SECRET` |
 | Steamworks | PartnerID 398536 | done — publisher name set on both apps |
 
