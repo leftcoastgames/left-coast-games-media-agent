@@ -16,11 +16,11 @@ brand registry · this file = the horizon · the tracker = the atoms.
 - [ ] P0: route TikTok through the inbox path (the audit is policy-rejected) (#8)
 - [ ] P0: the Mastodon MASTODON_URL capture (the instance is approved) (#9)
 - [ ] P0: the backup posture — cap, derivatives, offsite (#10)
-- [ ] P0: pin Postiz to the digest (#11)
+- [x] P0: pin Postiz to the digest (#11)
 
 ## Next
 
-- [ ] P1: the config/doc drift sweep (#12)
+- [x] P1: the config/doc drift sweep (#12)
 - [ ] P1: the itch pages + the deploy workflows for all existing free games (#48)
 - [ ] P1: the Steam Coming-Soon page + Next Fest registration (#14)
 - [ ] P1: the pipeline — capture, whisper, ffmpeg, assembler, matcher, n8n, postiz (#15)
