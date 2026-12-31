@@ -11,6 +11,8 @@ brand registry · this file = the horizon · the tracker = the atoms.
 ## Now
 
 - [x] migrate to the tracker: this ROADMAP, the issues, the stub (#5)
+- [ ] P0: ship the January 2027 shorts slate (#60)
+- [ ] P0: add the shorts toolchain v0 (capture, voice, finish, publish) (#61)
 - [ ] P0: publish the YouTube OAuth consent screen to Production (#6)
 - [ ] P0: the Meta developer registration + the IG app (#7)
 - [ ] P0: route TikTok through the inbox path (the audit is policy-rejected) (#8)
