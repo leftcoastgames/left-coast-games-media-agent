@@ -24,6 +24,7 @@ brand registry · this file = the horizon · the tracker = the atoms.
 - [ ] P1: the itch pages + the deploy workflows for all existing free games (#48)
 - [ ] P1: the Steam Coming-Soon page + Next Fest registration (#14)
 - [ ] P1: the pipeline — capture, whisper, ffmpeg, assembler, matcher, n8n, postiz (#15)
+- [ ] P1: ship the 90-day editorial calendar — three flagship posts, weekly Bluesky, monthly devlog (#28)
 
 ## Later
 

@@ -5,7 +5,7 @@ No service goes up out of order; no gate is skipped or marked done from memory.
 
 Deploy a change to the server:
 ```
-rsync -av --exclude .env ~/left-coast-games-media-agent/infra/ server:~/opt/web/media/
+rsync -av --exclude .env <repo-checkout>/infra/ server:~/opt/web/media/
 ```
 First-time on the server: `cp .env.example .env && chmod 600 .env`, fill secrets
 (`openssl rand -base64 24` / `48` per the comments), then bring up only the
@@ -149,6 +149,10 @@ Checks (in order):
 
 **Gate 4:** HTTPS login · onboarding done · Bluesky connected · draft-only post.
 
+**Upgrades:** bump the pinned digest line in `infra/docker-compose.yml`,
+rsync, `docker compose up -d postiz`; verify HTTPS login and the channel
+list survive (`JWT_SECRET` never rotates).
+
 ---
 
 ## Step 5 — backups hook (before any real data matters)
@@ -187,10 +191,11 @@ GitHub runner per repo — the compose service list is the count. Bring-up:
 Operations:
 
 - Registration lives inside each runner container — plain restarts keep
-  it. A RECREATE (compose up after a down) needs a fresh registration
-  token per repo: re-mint, update `.env`, `docker compose up -d
-  --force-recreate`. If a runner was REMOVED from its repo on github,
-  delete it there first, then re-mint.
+  it, but an UNCLEAN shutdown (host power loss) fires the entrypoint's
+  deregister trap and wipes it: after any reboot or recreate, re-mint a
+  fresh registration token per repo, update `.env`, then `docker compose
+  up -d --force-recreate`. If a runner was REMOVED from its repo on
+  github, delete it there first, then re-mint.
 - Logs: `docker compose logs -f runner-<name>`.
 - **Escape hatch** — if the runners are down, merges block on required
   checks. Clear them temporarily by emptying `required_status_checks`
