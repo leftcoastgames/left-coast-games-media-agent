@@ -70,3 +70,22 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   the post-rejection TikTok checklist, and the avatar-sweep truths;
   strategy.md records the Discord drop and the TikTok ruling in the
   canon; MASTODON_URL sources from env with the current default.
+
+## 2026-12-31: the January shorts slate
+
+- The slate became the fleet's top priority: four pinned-project shorts
+  (Numero, Space Vector, Pykrieg, Standards) plus a sponsored short in
+  the January 15 window, one a week, a 3 hour cap per short for
+  January only. The specific plan lives outside the repo (shared/,
+  private); the tracker carries the atoms under the slate epic (#60).
+- Filed the epic and its atoms: the shorts toolchain v0 (#61, the
+  first rungs of #15), the 9:16 end-card (#62, the first slice of
+  #16), the publishing channels live (#63, with #6/#7/#8 as its legs),
+  the loudness ruling (#64: shorts at -14 LUFS integrated and
+  -1.5 dBTP true peak, devlogs keeping -16, pending ratification
+  there), and the five publish gates wearing the authorship label
+  (#65 through #70).
+- The lab is back up (postiz and n8n answer over the tunnel); the
+  remaining channel legs are owner clicks, tracked on #63.
+- Style note: new entries here avoid the em dash ahead of the
+  authorship gate's strict flip.
